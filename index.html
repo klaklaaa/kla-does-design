@@ -68,6 +68,27 @@
     ::-webkit-scrollbar-track { background: #F8FAFC; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Force left-aligned native date/month inputs across all portals (overrides iOS/iPadOS Safari UA centering) */
+    input[type="date"],
+    input[type="month"] {
+      text-align: left !important;
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+    }
+    input[type="date"]::-webkit-date-and-time-value,
+    input[type="month"]::-webkit-date-and-time-value {
+      text-align: left !important;
+      margin-left: 0 !important;
+      width: 100%;
+    }
+    input[type="date"]::-webkit-datetime-edit,
+    input[type="month"]::-webkit-datetime-edit {
+      text-align: left !important;
+      padding-left: 0 !important;
+    }
   </style>
 </head>
 <body class="swiss-dot-canvas antialiased selection:bg-[#0F4C5C] selection:text-white min-h-screen flex flex-col">
