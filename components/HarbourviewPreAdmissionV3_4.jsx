@@ -347,11 +347,18 @@ function HarbourviewPreAdmissionV3_4() {
   );
 
   const inputClass =
-    'w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] focus-visible:border-[#0F4C5C]';
+    'w-full max-w-full box-border min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] focus-visible:border-[#0F4C5C]';
+  const selectClass = `${inputClass} h-[44px] appearance-none pr-9 bg-no-repeat`;
+  const selectChevronStyle = {
+    backgroundImage:
+      "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23475569' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E\")",
+    backgroundPosition: 'right 0.75rem center',
+    backgroundSize: '1rem 1rem',
+  };
   const labelClass = 'block text-xs font-semibold text-slate-800 mb-1';
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans pb-20">
+    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans pb-24">
       {/* Skip Link for Keyboard Accessibility (WCAG 2.4.1) */}
       <a
         href="#main-workspace"
@@ -662,7 +669,7 @@ function HarbourviewPreAdmissionV3_4() {
 
                   {/* Patient Demographics Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-given-name" className={labelClass}>
                         Legal Given Name <span className="text-rose-700">*</span>
                       </label>
@@ -676,7 +683,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-surname" className={labelClass}>
                         Current Legal Surname <span className="text-rose-700">*</span>
                       </label>
@@ -690,7 +697,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-aka" className={labelClass}>
                         Previous / Maiden Name (AKA)
                       </label>
@@ -706,7 +713,7 @@ function HarbourviewPreAdmissionV3_4() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-dob" className={labelClass}>
                         Date of Birth <span className="text-rose-700">*</span>
                       </label>
@@ -720,7 +727,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-medicare" className={labelClass}>
                         {entitlement === 'dva' ? 'DVA File Number [Sample]' : 'Medicare Number & IRN [Sample]'}
                       </label>
@@ -732,7 +739,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-expiry" className={labelClass}>
                         Card Expiry Date
                       </label>
@@ -747,7 +754,7 @@ function HarbourviewPreAdmissionV3_4() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-address" className={labelClass}>
                         Residential Address (NSQHS 3rd Identifier)
                       </label>
@@ -759,7 +766,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-completed-by" className={labelClass}>
                         Form Completed By (Proxy Governance)
                       </label>
@@ -770,7 +777,8 @@ function HarbourviewPreAdmissionV3_4() {
                           setCompletedBy(e.target.value);
                           announce(`Completed by set to ${e.target.value}.`);
                         }}
-                        className={inputClass}
+                        className={selectClass}
+                        style={selectChevronStyle}
                       >
                         <option value="Patient">Patient (Self)</option>
                         <option value="Carer / Family Member">Carer / Family Member (Locks Part B Consent)</option>
@@ -907,7 +915,7 @@ function HarbourviewPreAdmissionV3_4() {
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-allergies" className={labelClass}>
                         Verified Allergies &amp; Adverse Reactions
                       </label>
@@ -919,7 +927,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-medications" className={labelClass}>
                         Current Regular Medications
                       </label>
@@ -967,7 +975,7 @@ function HarbourviewPreAdmissionV3_4() {
 
                   {/* Missing Required Fields: STOP-Bang & Escort */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-stopbang" className={labelClass}>
                         STOP-Bang Sleep Apnoea Screen <span className="text-rose-700">*</span>
                       </label>
@@ -978,7 +986,8 @@ function HarbourviewPreAdmissionV3_4() {
                         aria-invalid={!stopBangScore}
                         value={stopBangScore}
                         onChange={(e) => setStopBangScore(e.target.value)}
-                        className={inputClass}
+                        className={selectClass}
+                        style={selectChevronStyle}
                       >
                         <option value="">-- Select Risk Score --</option>
                         <option value="Low Risk (0-2/8)">Low Risk (0–2/8)</option>
@@ -986,7 +995,7 @@ function HarbourviewPreAdmissionV3_4() {
                         <option value="High Risk (5-8/8) - CPAP Required">High Risk (5–8/8) — Bring CPAP</option>
                       </select>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-escort-name" className={labelClass}>
                         Mandatory Day-Surgery Escort Name <span className="text-rose-700">*</span>
                       </label>
@@ -1002,7 +1011,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="rn-escort-phone" className={labelClass}>
                         Escort Contact Mobile [Sample] <span className="text-rose-700">*</span>
                       </label>
@@ -1224,7 +1233,8 @@ function HarbourviewPreAdmissionV3_4() {
                             aria-label="ECLIPSE Online Eligibility Status"
                             value={eclipseStatus}
                             onChange={(e) => setEclipseStatus(e.target.value)}
-                            className="min-h-[44px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white"
+                            className="h-[44px] max-w-full box-border appearance-none pl-3 pr-9 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white bg-no-repeat focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] focus-visible:border-[#0F4C5C]"
+                            style={selectChevronStyle}
                           >
                             <option value="Verified">Verified (Hospital Cover Active • $250 Excess)</option>
                             <option value="Pending Billing Check">Pending Billing Check (Manual Fund Verification)</option>
@@ -1491,7 +1501,7 @@ function HarbourviewPreAdmissionV3_4() {
                           )}
                         </div>
 
-                        <div>
+                        <div className="min-w-0">
                           <label htmlFor="mob-entitlement" className={labelClass}>
                             Medicare or DVA Card
                           </label>
@@ -1499,14 +1509,15 @@ function HarbourviewPreAdmissionV3_4() {
                             id="mob-entitlement"
                             value={entitlement}
                             onChange={(e) => setEntitlement(e.target.value)}
-                            className={inputClass}
+                            className={selectClass}
+                            style={selectChevronStyle}
                           >
                             <option value="medicare">Medicare + Private Health Fund</option>
                             <option value="dva">DVA Gold Card ($0 No-Gap)</option>
                           </select>
                         </div>
 
-                        <div>
+                        <div className="min-w-0">
                           <label htmlFor="mob-proxy" className={labelClass}>
                             Who is completing this form?
                           </label>
@@ -1514,7 +1525,8 @@ function HarbourviewPreAdmissionV3_4() {
                             id="mob-proxy"
                             value={completedBy}
                             onChange={(e) => setCompletedBy(e.target.value)}
-                            className={inputClass}
+                            className={selectClass}
+                            style={selectChevronStyle}
                           >
                             <option value="Patient">I am the Patient</option>
                             <option value="Carer / Family Member">Carer / Family Member</option>
@@ -1763,12 +1775,12 @@ function HarbourviewPreAdmissionV3_4() {
       {/* =====================================================================
           COLLAPSIBLE BOTTOM-RIGHT PROTOTYPE CONTROLS DRAWER
       ===================================================================== */}
-      <div className="fixed bottom-4 right-4 z-30">
+      <div className="sticky bottom-3 z-30 flex justify-end px-4 mt-4 pointer-events-none">
         {controlsOpen ? (
           <div
             role="dialog"
             aria-label="Prototype Demo Controls"
-            className="w-80 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 p-4 space-y-3.5 text-xs"
+            className="pointer-events-auto w-80 bg-slate-900 text-white rounded-2xl shadow-2xl border border-slate-700 p-4 space-y-3.5 text-xs"
           >
             <div className="flex items-center justify-between border-b border-slate-700 pb-2">
               <span className="font-bold text-sm">Prototype Controls (v3.4)</span>
@@ -1856,7 +1868,7 @@ function HarbourviewPreAdmissionV3_4() {
           <button
             type="button"
             onClick={() => setControlsOpen(true)}
-            className="min-h-[44px] px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-lg border border-slate-700 flex items-center gap-2"
+            className="pointer-events-auto min-h-[44px] px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-lg border border-slate-700 flex items-center gap-2"
           >
             <span>Prototype Controls</span>
           </button>
