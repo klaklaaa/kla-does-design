@@ -793,7 +793,7 @@
 
       const copyEmail = () => {
         const temp = document.createElement('input');
-        temp.value = 'klarisse.talacay@example.com';
+        temp.value = 'klarissetalacay@gmail.com';
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
@@ -2384,99 +2384,287 @@
           {/* ================================================================= */}
           {activeView === 'about' && (
             <section className="view-panel max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20 space-y-6" aria-labelledby="about-heading">
-              {/* Top Profile Hero Card */}
+              {/* 1. Header & Personal Bio ("Kla") */}
               <div className="bento-card p-6 sm:p-10 space-y-6">
                 <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-6">
-                  <div>
-                    <div className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-1.5">
-                      ABOUT // SENIOR UI/UX &amp; PRODUCT SYSTEMS DESIGNER
+                  <div className="space-y-2 max-w-2xl">
+                    <div className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      ABOUT // LEAD / SENIOR PRODUCT &amp; UI/UX DESIGNER
                     </div>
                     <h1 id="about-heading" className="font-jakarta text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
-                      Klarisse Talacay
+                      Klarisse &ldquo;Kla&rdquo; Talacay
                     </h1>
-                    <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 mt-3 max-w-2xl leading-relaxed">
-                      Senior UI/UX &amp; Product Systems Designer based in Sydney, Australia—specializing in high-compliance enterprise finance workflows, regulated Australian healthcare intake systems, scalable multi-brand design systems, and AI-assisted rapid prototyping.
+                    <p className="font-jakarta text-sm sm:text-base font-semibold text-slate-700 dark:text-slate-200">
+                      Lead / Senior Product &amp; UI/UX Designer
+                    </p>
+                    <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 pt-1 leading-relaxed">
+                      A collaborative Lead UI/UX Designer with 5+ years of experience across fintech, Australian wealth management, and recruitment platforms. Driven by deep empathy, I specialise in facilitating cross-functional discovery and ideation with Business Analysts, Developers, Product Owners, and senior stakeholders to bridge complex business requirements and user needs into validated, high-impact digital products. While my recent work is at a Lead level, I love diving hands-on into the craft—pairing iterative user testing with AI-assisted prototyping (Gemini) to solve complex system problems.
                     </p>
                   </div>
-                  <span className="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-mono-jb text-xs font-bold shrink-0">
-                    Sydney, Australia
-                  </span>
+                  <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">
+                    <span className="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-mono-jb text-xs font-bold">
+                      Sydney, NSW, Australia
+                    </span>
+                    <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                      Relocated from the Philippines to Australia
+                    </span>
+                  </div>
                 </div>
 
-                {/* Direct Contact & Actions */}
-                <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">DIRECT CONTACT &amp; RESUME INQUIRIES</div>
-                    <div className="font-mono-jb text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">klarisse.talacay@example.com</div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={copyEmail}
-                      className={`min-h-[44px] px-4 py-2 rounded-xl text-white font-mono-jb text-xs font-semibold transition cursor-pointer ${SHELL_FOCUS} ${
-                        copiedEmail ? 'bg-emerald-700 dark:bg-emerald-400 dark:text-[#090D16]' : 'bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 dark:text-[#090D16]'
-                      }`}
-                    >
-                      {copiedEmail ? 'Email Copied ✓' : 'Copy Email'}
-                    </button>
-                    <a
-                      href="mailto:klarisse.talacay@example.com?subject=Senior%20UI%2FUX%20%26%20Product%20Systems%20Inquiry"
-                      className={`min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] font-mono-jb text-xs font-semibold transition inline-flex items-center ${SHELL_FOCUS}`}
-                    >
-                      Email / Request Resume ↗
-                    </a>
+                {/* Direct Contact & Links (>= 44px touch targets) */}
+                <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                        DIRECT CONTACT &amp; LINKS
+                      </div>
+                      <div className="font-mono-jb text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
+                        klarissetalacay@gmail.com <span className="text-slate-400 dark:text-slate-500 mx-1.5" aria-hidden="true">·</span> +61 424 353 912
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href="mailto:klarissetalacay@gmail.com"
+                        className={`min-h-[44px] px-4 py-2 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] font-mono-jb text-xs font-semibold transition inline-flex items-center justify-center ${SHELL_FOCUS}`}
+                      >
+                        Email Me ↗
+                      </a>
+                      <button
+                        type="button"
+                        onClick={copyEmail}
+                        className={`min-h-[44px] px-4 py-2 rounded-xl font-mono-jb text-xs font-semibold transition cursor-pointer inline-flex items-center justify-center border ${SHELL_FOCUS} ${
+                          copiedEmail
+                            ? 'bg-emerald-700 dark:bg-emerald-400 text-white dark:text-[#090D16] border-emerald-700 dark:border-emerald-400'
+                            : 'bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border-[#CBD5E1] dark:border-[#334155]'
+                        }`}
+                      >
+                        {copiedEmail ? 'Email Copied ✓' : 'Copy Email'}
+                      </button>
+                      <a
+                        href="tel:+61424353912"
+                        className={`min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] font-mono-jb text-xs font-semibold transition inline-flex items-center justify-center ${SHELL_FOCUS}`}
+                      >
+                        +61 424 353 912
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/kdtalacay/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] font-mono-jb text-xs font-semibold transition inline-flex items-center justify-center ${SHELL_FOCUS}`}
+                      >
+                        LinkedIn ↗
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* 2-Column Regulated Domain Experience + Design Methodology */}
+              {/* 2. Experience Timeline (Clean Architectural Cards) */}
+              <div className="bento-card p-6 sm:p-8 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                    01 // EXPERIENCE TIMELINE
+                  </h2>
+                  <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                    5+ Years Product &amp; UI/UX
+                  </span>
+                </div>
+
+                <div className="space-y-4">
+                  {/* Role 1: Lead UI / UX Designer — Elemnta */}
+                  <article className="p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Lead UI / UX Designer <span className="font-normal text-slate-600 dark:text-slate-400">(Full-time)</span> — Elemnta
+                        </h3>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px]">
+                        <span className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-semibold">
+                          Feb 2024 – Present
+                        </span>
+                        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-slate-700 dark:text-slate-300">
+                          Australia HQ
+                        </span>
+                      </div>
+                    </div>
+                    <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <li>Responsible for maintaining usability across a major Australian wealth management platform for an enterprise client.</li>
+                      <li>Facilitate cross-team collaboration during discovery and maintenance phases for upcoming enterprise clients.</li>
+                      <li>Surface project blockers early to ensure the design team is equipped for complex, high-stakes delivery.</li>
+                    </ul>
+                  </article>
+
+                  {/* Role 2: Senior UI / UX Designer — Elemnta */}
+                  <article className="p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Senior UI / UX Designer <span className="font-normal text-slate-600 dark:text-slate-400">(Full-time)</span> — Elemnta
+                        </h3>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px]">
+                        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-slate-700 dark:text-slate-300 font-semibold">
+                          Feb 2023 – Feb 2024
+                        </span>
+                        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-slate-700 dark:text-slate-300">
+                          Australia HQ
+                        </span>
+                      </div>
+                    </div>
+                    <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <li>Designed end-to-end UI/UX strategies for strategic wealth management platforms.</li>
+                      <li>Translated stakeholder visions into pixel-perfect interfaces for major financial institutions.</li>
+                      <li>Implemented rigorous user testing and organised design processes to increase team efficiency.</li>
+                    </ul>
+                  </article>
+
+                  {/* Role 3: UI / UX Designer — FastCo */}
+                  <article className="p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          UI / UX Designer <span className="font-normal text-slate-600 dark:text-slate-400">(Full-time)</span> — FastCo
+                        </h3>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px]">
+                        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-slate-700 dark:text-slate-300 font-semibold">
+                          Oct 2021 – Feb 2023
+                        </span>
+                        <span className="px-2.5 py-1 rounded-md bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-slate-700 dark:text-slate-300">
+                          Singapore HQ
+                        </span>
+                      </div>
+                    </div>
+                    <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <li>Managed UI/UX for flagship mobile and web recruitment platforms across Singapore, Malaysia, and the Philippines.</li>
+                      <li>Led a major app facelift and spearheaded the company&apos;s first exploratory research initiatives.</li>
+                      <li>Facilitated stakeholder interviews and presented actionable insights to guide product roadmaps.</li>
+                    </ul>
+                  </article>
+
+                  {/* Earlier Roles (Compact summary block) */}
+                  <div className="p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-dashed border-[#CBD5E1] dark:border-[#334155] space-y-3">
+                    <h3 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                      Earlier Roles
+                    </h3>
+                    <div className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-slate-200 dark:border-[#1E293B] pb-2.5">
+                        <div>
+                          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">UX Designer (Intern) — Sprout Solutions</strong>
+                          <p className="mt-0.5">Spearheaded end-to-end Push Notification strategy research, usability testing, and high-fidelity prototyping.</p>
+                        </div>
+                        <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Jun 2021 – Oct 2021</span>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-slate-200 dark:border-[#1E293B] pb-2.5">
+                        <div>
+                          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">UI/UX Designer (Intern) — Varidus</strong>
+                          <p className="mt-0.5">Managed initial UX flows and brand-consistent web design for a venture-backed Singaporean startup.</p>
+                        </div>
+                        <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Feb 2021 – May 2021</span>
+                      </div>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                        <div>
+                          <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Account Manager — Estima Inc.</strong>
+                          <p className="mt-0.5">Supervised end-to-end client creative delivery and annual competitive analysis reports (background in client strategy before transitioning into UX).</p>
+                        </div>
+                        <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Oct 2013 – Jun 2017</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. Core Competencies & Toolkit (Clean Structured Grid) */}
+              <div className="bento-card p-6 sm:p-8 space-y-5">
+                <h2 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                  02 // CORE COMPETENCIES &amp; TOOLKIT
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-1.5">
+                    <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Design Leadership
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Stakeholder facilitation, cross-functional workshops, design mentoring, team alignment.
+                    </p>
+                  </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-1.5">
+                    <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      UX Research &amp; Strategy
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      End-to-end research management, thematic analysis, user journey mapping, persona development, usability testing.
+                    </p>
+                  </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-1.5">
+                    <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      UI &amp; Interaction Design
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      High-fidelity prototyping, design system maintenance, responsive mobile &amp; web design, WCAG 2.2 AA accessibility.
+                    </p>
+                  </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-2.5">
+                    <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Tools &amp; Languages
+                    </h3>
+                    <div className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]">
+                      <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]">Figma</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]">Miro</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]">Jira</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]">Confluence</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC]">Google Analytics</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-[#FBBF24]">Gemini</span>
+                    </div>
+                    <p className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                      English &amp; Filipino (Native)
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4. Education & Certifications */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bento-card p-6 sm:p-8 space-y-4">
                   <h2 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    01 // REGULATED DOMAIN EXPERIENCE
+                    03 // EDUCATION
                   </h2>
-                  <div className="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
-                      <div className="font-jakarta font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-1">Enterprise Financial Operations (NDA)</div>
-                      <p>
-                        Untangling multi-stakeholder institutional finance workflows—designing maker/checker Role-Based Access Control (RBAC), human-in-the-loop reconciliation diff queues, and legacy database integration patterns under strict compliance.
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
-                      <div className="font-jakarta font-bold text-[#0F172A] dark:text-[#F8FAFC] mb-1">Australian Private Specialist Healthcare</div>
-                      <p>
-                        Architected the Harbourview Digital Pre-Admission &amp; Triage ecosystem aligned to NSQHS Safety Standards, Medicare/DVA, ECLIPSE Online Eligibility, APP privacy, and 1 July 2026 AoB electronic rules—retrofitted to WCAG 2.2 AA &amp; DDA compliance.
-                      </p>
-                    </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-1">
+                    <h3 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Bachelor&apos;s Degree in Mass Communications
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                      Minor in Advertising
+                    </p>
+                    <p className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 pt-1">
+                      St. Scholastica&apos;s College, Manila
+                    </p>
                   </div>
                 </div>
 
                 <div className="bento-card p-6 sm:p-8 space-y-4">
                   <h2 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    02 // DESIGN METHODOLOGY &amp; CAPABILITIES
+                    04 // UX CERTIFICATIONS
                   </h2>
-                  <ul className="list-disc pl-5 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    <li>
-                      <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Systems Thinking &amp; Dual-Surface Blueprinting:</strong> Mapping end-to-end timelines across external customer touchpoints and internal RBAC operational portals.
+                  <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    <li className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">UX Research at Scale</span>
+                      <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Coursera</span>
                     </li>
-                    <li>
-                      <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Shift-Left WCAG 2.2 AA Accessibility:</strong> Embedding &gt;= 4.5:1 contrast, 44px tap targets, semantic landmarks, and keyboard/screen-reader parity directly into BRD specs.
+                    <li className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">Understanding User Needs</span>
+                      <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Coursera</span>
                     </li>
-                    <li>
-                      <strong className="text-[#0F172A] dark:text-[#F8FAFC]">AI DesignOps &amp; Governance:</strong> Architecting zero-spend Figma MCP + Claude Code + Playwright workflows backed by explicit Ways of Working charters for 6-person design teams.
+                    <li className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">UX Design: From Concept to Prototype</span>
+                      <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">Coursera</span>
                     </li>
-                    <li>
-                      <strong className="text-[#0F172A] dark:text-[#F8FAFC]">Rapid Prototyping &amp; Real User Validation:</strong> Pairing AI-simulated domain critics with real-world usability testing (including weekend iPad playtesting with a 9-year-old QA lead).
+                    <li className="p-3 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] flex items-center justify-between gap-2">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F8FAFC]">Evaluating Designs with Users</span>
+                      <span className="font-mono-jb text-[11px] text-slate-600 dark:text-slate-400 shrink-0">FutureLearn</span>
                     </li>
                   </ul>
-
-                  <div className="flex flex-wrap gap-1.5 font-mono-jb text-[11px] pt-2">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]">Systems Thinking</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]">Service Blueprinting</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]">RBAC &amp; Enterprise UX</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC]">WCAG 2.2 AA &amp; DDA</span>
-                    <span className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-[#FBBF24]">AI DesignOps &amp; Prototyping</span>
-                  </div>
                 </div>
               </div>
 
@@ -2513,15 +2701,18 @@
           <footer className="border-t border-[#CBD5E1] dark:border-[#1E293B] bg-white/85 dark:bg-[#111827]/90 backdrop-blur-xs py-4 px-4 sm:px-8 relative z-20 transition-colors">
             <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-jakarta font-bold text-[#0F172A] dark:text-[#F8FAFC]">Klarisse Talacay</span>
+                <span className="font-jakarta font-bold text-[#0F172A] dark:text-[#F8FAFC]">Klarisse &ldquo;Kla&rdquo; Talacay</span>
                 <span aria-hidden="true">·</span>
-                <span>Senior UI/UX &amp; Product Systems Designer · Sydney, Australia</span>
+                <span>Lead / Senior Product &amp; UI/UX Designer · Sydney, NSW, Australia</span>
               </div>
               <nav className="flex flex-wrap items-center gap-1 sm:gap-2" aria-label="Footer Navigation">
                 <button type="button" onClick={() => navigateToView('overview')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>Overview</button>
                 <button type="button" onClick={() => navigateToView('case-studies')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>Case Studies</button>
                 <button type="button" onClick={() => navigateToView('blog')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>Blog</button>
                 <button type="button" onClick={() => navigateToView('about')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>About</button>
+                <span className="text-slate-300 dark:text-slate-700 px-1" aria-hidden="true">|</span>
+                <a href="mailto:klarissetalacay@gmail.com" className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition inline-flex items-center justify-center ${SHELL_FOCUS}`}>Email</a>
+                <a href="https://www.linkedin.com/in/kdtalacay/" target="_blank" rel="noopener noreferrer" className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition inline-flex items-center justify-center ${SHELL_FOCUS}`}>LinkedIn ↗</a>
               </nav>
             </div>
           </footer>
