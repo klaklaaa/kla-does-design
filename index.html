@@ -703,6 +703,7 @@
 
       // Active Writing & Notes Article ('ai-design-operating-model' | 'harbourview' | 'cat-chaos-arcade')
       const [activeArticle, setActiveArticle] = useState('ai-design-operating-model');
+      const [ringoImgError, setRingoImgError] = useState(false);
 
       // Secondary Slide-over Drawer ('about' | 'fintech' | 'meta' | null)
       const [drawerType, setDrawerType] = useState(null);
@@ -1972,6 +1973,9 @@
                         <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Co-Creator &amp; Designated QA Partner:</strong> My 9-Year-Old Daughter</span>
                       </div>
                       <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Chief Muse &amp; Default Hero Cat:</strong> Ringo (Our Siamese Cat)</span>
+                      </div>
+                      <div>
                         <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">AI Engineering Stack:</strong> Gemini (Prompt &amp; UX Architecture) + Antigravity (Code &amp; Git Deployment)</span>
                       </div>
                     </div>
@@ -1997,7 +2001,7 @@
                   </div>
 
                   <p>
-                    This weekend’s AI Lab started with a simple goal: build something fun, tactile, and cat-obsessed for my 9-year-old daughter to play on her iPad.
+                    This weekend’s AI Lab started with a simple goal: build something fun, tactile, and cat-obsessed for my 9-year-old daughter to play on her iPad—and pay tribute to the true chaos agent of our household, <strong>Ringo, our Siamese cat</strong>, who serves as the arcade's default Hero Cat.
                   </p>
 
                   <p>
@@ -2010,29 +2014,29 @@
 
                   <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
                     <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                      Step 1: Build 6 Distinct Mini-Games Around Real-World Playtesting
+                      Step 1: Ideate From Real Cat Behavior &amp; Refine Through Kid Playtesting
                     </h2>
                     <p>
-                      We started by getting playable mechanics onto the iPad fast. Rather than shipping generic arcade clones, every single game was shaped by watching a 9-year-old play on a touchscreen and iterating on her real-time reactions:
+                      Instead of starting with generic arcade templates, we tapped directly into lived experience as cat owners—brainstorming the funniest, most recognizable things Ringo actually does around the house, exaggerating each quirk into a playable mechanic, and fine-tuning them on an iPad touchscreen:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Alley Cat Screamer (Button-Mashing Tug-of-War):</strong> Players build puffiness past 80% before triggering randomized comic finishing moves (<em>Swat, Claw, Hiss, Bite</em>).
+                        <strong>Alley Cat Screamer (Territorial Puff-Ups → Button-Mashing Tug-of-War):</strong> Inspired by dramatic hallway standoffs, players mash to puff up their cat past 80% before triggering randomized comic finishing moves (<em>Swat, Claw, Hiss, Bite</em>).
                       </li>
                       <li>
-                        <strong>Cat Play Date (Two-Stage State Flow):</strong> Originally built as a cramped split-screen layout, iPad testing showed the 10-cat roster felt squished. I redesigned it into a two-stage full-screen flow—picking a trio in <em>The Cat Cafe</em>, followed by a theatrical velvet curtain-opening reveal on <em>The Play Rug</em>.
+                        <strong>Cat Play Date (Feline Chemistry → Two-Stage State Flow):</strong> Inspired by unpredictable multi-cat introductions. Originally built as a cramped split-screen layout, iPad testing showed the 10-cat roster felt squished—so I redesigned it into a two-stage full-screen flow: picking a trio in <em>The Cat Cafe</em>, followed by a theatrical velvet curtain-opening reveal on <em>The Play Rug</em>.
                       </li>
                       <li>
-                        <strong>3:00 AM Zoomies (Paced Endless Runner):</strong> Tuned difficulty pacing by giving young players a 12-second low-obstacle warm-up (<em>Roomba, slippers, sleeping puppy</em>) before introducing tall double-jump obstacles (<em>Cactus Cat Tree</em>) paired with a contextual <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">"TAP TWICE!"</code> prompt.
+                        <strong>3:00 AM Zoomies (Midnight Sprints → Paced Endless Runner):</strong> Gamifying the universal 3:00 AM hallway sprint. We tuned difficulty pacing by giving young players a 12-second low-obstacle warm-up (<em>Roomba, slippers, sleeping puppy</em>) before introducing tall double-jump obstacles (<em>Cactus Cat Tree</em>) paired with a contextual <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">"TAP TWICE!"</code> prompt.
                       </li>
                       <li>
-                        <strong>The Forbidden Belly Rub (Risk/Reward Timing):</strong> Adjusted warning telegraphs (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">"TAIL TWITCHING... LET GO!"</code>) and added full keyboard (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Spacebar</code>) parity alongside touch controls.
+                        <strong>The Forbidden Belly Rub (The Trap → Risk/Reward Timing):</strong> Every cat owner knows two belly rubs are heaven and the third is a trap. We tuned warning telegraphs (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">"TAIL TWITCHING... LET GO!"</code>) and added full keyboard (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Spacebar</code>) parity alongside touch controls.
                       </li>
                       <li>
-                        <strong>Gravity Tester (Camera Framing &amp; "Cat Logic"):</strong> Screen-recording reviews caught a floating cat avatar and an awkward mid-air catch arm. We zoomed the camera in 40%, grounded the Hero Cat right on the counter edge, randomized the target bar every round, and replaced the floating arm with a classic off-screen cartoon human hand swooping in from the viewport edge.
+                        <strong>Gravity Tester (Pushing Things Off Counters → Camera Framing &amp; "Cat Logic"):</strong> Based on a cat's pure compulsion to bat items off high surfaces just to watch them fall. Screen-recording reviews caught a floating cat avatar and an awkward mid-air catch arm—so we zoomed the camera in 40%, grounded Ringo right on the counter edge, randomized the target bar every round, and replaced the floating arm with a classic off-screen cartoon human hand swooping in from the viewport edge.
                       </li>
                       <li>
-                        <strong>Laser Dot Lunatic (Bounded Win/Loss Loop):</strong> Replaced an endless timer with 3 Yarn Ball Lives, teleport fake-outs, and a clear 12-catch victory condition.
+                        <strong>Laser Dot Lunatic (Obsessive Pouncing → Bounded Win/Loss Loop):</strong> Replaced an endless timer with 3 Yarn Ball Lives, teleport fake-outs, and a clear 12-catch victory condition.
                       </li>
                     </ul>
                   </div>
@@ -2101,14 +2105,14 @@
                       Step 3: Solve the "3D Clay" Performance Bottleneck Without Heavy Engines
                     </h2>
                     <p>
-                      With the mechanics and system tokens standardized, we tackled the signature aesthetic. Looking closely at early builds on the iPad helped us define what true "3D clay" needed to feel like—without relying on heavy WebGL libraries (like Three.js) or <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">.gltf</code> model files that bloat bundle sizes and lag on mobile Safari.
+                      With the mechanics and system tokens standardized, we tackled the signature aesthetic. Looking closely at early builds of Ringo on the iPad helped us define what true "3D clay" needed to feel like—without relying on heavy WebGL libraries (like Three.js) or <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">.gltf</code> model files that bloat bundle sizes and lag on mobile Safari.
                     </p>
                     <p>
                       To keep load times instant while achieving a squishy, Nintendo-style <strong>Claymorphic</strong> look, we engineered a pure <strong>2D-to-3D SVG Shading System</strong>:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Layered Lighting &amp; Volume:</strong> Instead of flat vector fills, every cat breed (10 playable Hero Cats, from <em>Ringo the Siamese</em> to <em>Marshmallow the Ragdoll</em>) shares a unified SVG <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">&lt;defs&gt;</code> lighting rig combining top-left radial highlights, inner <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">feDropShadow</code> volume glows, glossy eye glints, and grounded floor shadows.
+                        <strong>Layered Lighting &amp; Volume:</strong> Instead of flat vector fills, Ringo and all 9 other playable breeds (from <em>Biscuit the Tabby</em> to <em>Marshmallow the Ragdoll</em>) share a unified SVG <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">&lt;defs&gt;</code> lighting rig combining top-left radial highlights, inner <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">feDropShadow</code> volume glows, glossy eye glints, and grounded floor shadows.
                       </li>
                       <li>
                         <strong>Selective Realism:</strong> Playtesting also taught us when <em>not</em> to apply claymorphism—excluding the laser pointer in <em>Laser Dot Lunatic</em> from 3D shading so it renders as pure, glowing optical light rather than a solid red ball.
@@ -2130,9 +2134,42 @@
                       KEY TAKEAWAY FOR DESIGNERS
                     </div>
                     <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
-                      You don't need to be a software engineer to ship real software anymore—you need <strong className="text-white">art direction, systems thinking, and fast user feedback</strong>. Once AI handles the heavy lifting of code and deployment, designers can focus 100% of their energy on craft, design tokens, and testing ideas with real users (even if your toughest QA lead is 9 years old).
+                      You don't need to be a software engineer to ship real software anymore—you need <strong className="text-white">art direction, systems thinking, and fast user feedback</strong>. Once AI handles the heavy lifting of code and deployment, designers can focus 100% of their energy on craft, design tokens, and testing ideas with real users (even if your toughest QA lead is 9 years old—and your creative director is a gigantic Siamese cat named Ringo).
                     </p>
                   </div>
+
+                  <aside
+                    aria-label="P.S. Meet the Muse"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-slate-200/90 dark:border-[#1E293B] flex flex-col sm:flex-row items-start sm:items-center gap-4"
+                  >
+                    <div className="w-[88px] h-[88px] sm:w-24 sm:h-24 rounded-xl shrink-0 overflow-hidden bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] flex items-center justify-center">
+                      {!ringoImgError ? (
+                        <img
+                          src="/images/ringo-real.jpg"
+                          alt="Ringo, our Siamese cat and Chief Muse"
+                          onError={() => setRingoImgError(true)}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center bg-amber-50/70 dark:bg-amber-950/40 text-amber-900/80 dark:text-[#FBBF24] p-2 text-center">
+                          <svg className="w-7 h-7 mb-1 text-amber-700/80 dark:text-[#FBBF24]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M5 10V5l3.5 2.5A7.5 7.5 0 0 1 12 7a7.5 7.5 0 0 1 3.5.5L19 5v5a6.5 6.5 0 0 1-14 0Z" />
+                            <path d="M9.5 11.5h.01M14.5 11.5h.01" />
+                            <path d="M10.5 14.5c.45.35 1 .5 1.5.5s1.05-.15 1.5-.5" />
+                          </svg>
+                          <span className="font-mono-jb text-[9px] font-semibold uppercase tracking-wider leading-tight">Ringo Photo</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                        P.S. MEET THE MUSE
+                      </div>
+                      <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+                        Ringo came into our lives right in the middle of the pandemic and immediately made life brighter for both me and my daughter. He is the ultimate snuggle buddy—and like any self-respecting cat, he insists on sleeping on your lap even though he is legitimately gigantic (not my words—his vet’s!). Full of mischief, anything he knocks over or breaks around the house is instantly "fixed" the second he looks up, blinks slowly, and starts purring—meaning he is forgiven on the spot.
+                      </p>
+                    </div>
+                  </aside>
 
                   <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
                     <div>
