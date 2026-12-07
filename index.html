@@ -1861,29 +1861,29 @@
 
                   <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
                     <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
-                      Step 1: Build 6 Distinct Mini-Games Around Real-World Playtesting
+                      Step 1: Ideate From Real Cat Behavior &amp; Refine Through Kid Playtesting
                     </h2>
                     <p>
-                      We started by getting playable mechanics onto the iPad fast. Rather than shipping generic arcade clones, every single game was shaped by watching a 9-year-old play on a touchscreen and iterating on her real-time reactions:
+                      Instead of starting with generic arcade templates, we tapped directly into lived experience as cat owners—brainstorming the funniest, most recognizable things Ringo actually does around the house, exaggerating each quirk into a playable mechanic, and fine-tuning them on an iPad touchscreen:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Alley Cat Screamer (Button-Mashing Tug-of-War):</strong> Players build puffiness past 80% before triggering randomized comic finishing moves (<em>Swat, Claw, Hiss, Bite</em>).
+                        <strong>Alley Cat Screamer (Territorial Puff-Ups → Button-Mashing Tug-of-War):</strong> Inspired by dramatic hallway standoffs, players mash to puff up their cat past 80% before triggering randomized comic finishing moves (<em>Swat, Claw, Hiss, Bite</em>).
                       </li>
                       <li>
-                        <strong>Cat Play Date (Two-Stage State Flow):</strong> Originally built as a cramped split-screen layout, iPad testing showed the 10-cat roster felt squished. I redesigned it into a two-stage full-screen flow—picking a trio in <em>The Cat Cafe</em>, followed by a theatrical velvet curtain-opening reveal on <em>The Play Rug</em>.
+                        <strong>Cat Play Date (Feline Chemistry → Two-Stage State Flow):</strong> Inspired by unpredictable multi-cat introductions. Originally built as a cramped split-screen layout, iPad testing showed the 10-cat roster felt squished—so I redesigned it into a two-stage full-screen flow: picking a trio in <em>The Cat Cafe</em>, followed by a theatrical velvet curtain-opening reveal on <em>The Play Rug</em>.
                       </li>
                       <li>
-                        <strong>3:00 AM Zoomies (Paced Endless Runner):</strong> Tuned difficulty pacing by giving young players a 12-second low-obstacle warm-up (<em>Roomba, slippers, sleeping puppy</em>) before introducing tall double-jump obstacles (<em>Cactus Cat Tree</em>) paired with a contextual <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">"TAP TWICE!"</code> prompt.
+                        <strong>3:00 AM Zoomies (Midnight Sprints → Paced Endless Runner):</strong> Gamifying the universal 3:00 AM hallway sprint. We tuned difficulty pacing by giving young players a 12-second low-obstacle warm-up (<em>Roomba, slippers, sleeping puppy</em>) before introducing tall double-jump obstacles (<em>Cactus Cat Tree</em>) paired with a contextual <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">"TAP TWICE!"</code> prompt.
                       </li>
                       <li>
-                        <strong>The Forbidden Belly Rub (Risk/Reward Timing):</strong> Adjusted warning telegraphs (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">"TAIL TWITCHING... LET GO!"</code>) and added full keyboard (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">Spacebar</code>) parity alongside touch controls.
+                        <strong>The Forbidden Belly Rub (The Trap → Risk/Reward Timing):</strong> Every cat owner knows two belly rubs are heaven and the third is a trap. We tuned warning telegraphs (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">"TAIL TWITCHING... LET GO!"</code>) and added full keyboard (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">Spacebar</code>) parity alongside touch controls.
                       </li>
                       <li>
-                        <strong>Gravity Tester (Camera Framing &amp; "Cat Logic"):</strong> Screen-recording reviews caught a floating cat avatar and an awkward mid-air catch arm. We zoomed the camera in 40%, grounded the Hero Cat right on the counter edge, randomized the target bar every round, and replaced the floating arm with a classic off-screen cartoon human hand swooping in from the viewport edge.
+                        <strong>Gravity Tester (Pushing Things Off Counters → Camera Framing &amp; "Cat Logic"):</strong> Based on a cat's pure compulsion to bat items off high surfaces just to watch them fall. Screen-recording reviews caught a floating cat avatar and an awkward mid-air catch arm—so we zoomed the camera in 40%, grounded Ringo right on the counter edge, randomized the target bar every round, and replaced the floating arm with a classic off-screen cartoon human hand swooping in from the viewport edge.
                       </li>
                       <li>
-                        <strong>Laser Dot Lunatic (Bounded Win/Loss Loop):</strong> Replaced an endless timer with 3 Yarn Ball Lives, teleport fake-outs, and a clear 12-catch victory condition.
+                        <strong>Laser Dot Lunatic (Obsessive Pouncing → Bounded Win/Loss Loop):</strong> Replaced an endless timer with 3 Yarn Ball Lives, teleport fake-outs, and a clear 12-catch victory condition.
                       </li>
                     </ul>
                   </div>
@@ -1952,7 +1952,7 @@
                       Step 3: Solve the "3D Clay" Performance Bottleneck Without Heavy Engines
                     </h2>
                     <p>
-                      With the mechanics and system tokens standardized, we tackled the signature aesthetic. Looking closely at early builds on the iPad helped us define what true "3D clay" needed to feel like—without relying on heavy WebGL libraries (like Three.js) or <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">.gltf</code> model files that bloat bundle sizes and lag on mobile Safari.
+                      With the mechanics and system tokens standardized, we tackled the signature aesthetic. Looking closely at early builds of Ringo on the iPad helped us define what true "3D clay" needed to feel like—without relying on heavy WebGL libraries (like Three.js) or <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">.gltf</code> model files that bloat bundle sizes and lag on mobile Safari.
                     </p>
                     <p>
                       To keep load times instant while achieving a squishy, Nintendo-style <strong>Claymorphic</strong> look, we engineered a pure <strong>2D-to-3D SVG Shading System</strong>:
