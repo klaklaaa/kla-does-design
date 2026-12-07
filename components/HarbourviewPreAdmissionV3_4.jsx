@@ -355,6 +355,14 @@ function HarbourviewPreAdmissionV3_4() {
     backgroundPosition: 'right 0.75rem center',
     backgroundSize: '1rem 1rem',
   };
+  const dateInputClass = `${inputClass} block min-w-0 h-[44px] appearance-none text-left`;
+  const dateInputStyle = {
+    WebkitAppearance: 'none',
+    appearance: 'none',
+    minWidth: 0,
+    maxWidth: '100%',
+    width: '100%',
+  };
   const labelClass = 'block text-xs font-semibold text-slate-800 mb-1';
 
   return (
@@ -712,8 +720,8 @@ function HarbourviewPreAdmissionV3_4() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="min-w-0">
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div className="min-w-0 overflow-hidden">
                       <label htmlFor="rn-dob" className={labelClass}>
                         Date of Birth <span className="text-rose-700">*</span>
                       </label>
@@ -724,10 +732,11 @@ function HarbourviewPreAdmissionV3_4() {
                         aria-required="true"
                         value={dob}
                         onChange={(e) => setDob(e.target.value)}
-                        className={inputClass}
+                        className={dateInputClass}
+                        style={dateInputStyle}
                       />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 overflow-hidden">
                       <label htmlFor="rn-medicare" className={labelClass}>
                         {entitlement === 'dva' ? 'DVA File Number [Sample]' : 'Medicare Number & IRN [Sample]'}
                       </label>
@@ -739,7 +748,7 @@ function HarbourviewPreAdmissionV3_4() {
                         className={inputClass}
                       />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 overflow-hidden">
                       <label htmlFor="rn-expiry" className={labelClass}>
                         Card Expiry Date
                       </label>
@@ -748,7 +757,8 @@ function HarbourviewPreAdmissionV3_4() {
                         type="month"
                         value={medicareExpiry}
                         onChange={(e) => setMedicareExpiry(e.target.value)}
-                        className={inputClass}
+                        className={dateInputClass}
+                        style={dateInputStyle}
                       />
                     </div>
                   </div>
