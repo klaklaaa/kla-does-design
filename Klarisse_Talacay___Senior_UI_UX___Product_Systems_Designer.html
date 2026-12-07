@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klarisse Talacay · Senior UI/UX &amp; Product Systems Designer</title>
+  <!-- Tailwind CSS, React 18 & Babel Standalone via CDN for zero-build GitHub Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Typography: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-mono-jb { font-family: 'JetBrains Mono', monospace; }
+
+    /* Architectural Swiss Dot-Grid Canvas */
+    .swiss-dot-canvas {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+    }
+
+    /* Elevated Architectural Bento Card */
+    .bento-card {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.24s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -12px rgba(15, 23, 42, 0.08);
+      border-color: #94A3B8;
+    }
+
+    /* Smooth View Entrance */
+    .view-panel {
+      animation: viewEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Non-blocking Live Multiplayer Figma Cursors */
+    .figma-cursor {
+      transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      will-change: transform;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F8FAFC; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+  </style>
+</head>
+<body class="swiss-dot-canvas antialiased selection:bg-[#0F4C5C] selection:text-white min-h-screen flex flex-col">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo, useRef, useEffect } = React;
+
+    // =========================================================================
+    // 1. INLINE SVG ICON HELPER (ZERO EXTERNAL BUILD DEPENDENCIES)
+    // =========================================================================
+    const Icon = ({ name, className = "w-4 h-4" }) => {
+      const paths = {
+        checkCircle: <><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></>,
+        alertTriangle: <><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></>,
+        alertCircle: <><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></>,
+        clock: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>,
+        chevronDown: <path d="m6 9 6 6 6-6"/>,
+        chevronUp: <path d="m18 15-6-6-6 6"/>,
+        chevronRight: <path d="m9 18 6-6-6-6"/>,
+        lock: <><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></>,
+        check: <polyline points="20 6 9 17 4 12"/>,
+        sliders: <><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></>,
+        x: <><path d="M18 6 6 18"/><path d="m6 6 12 12"/></>,
+        building: <><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></>,
+        arrowLeft: <><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></>
+      };
+      return (
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`${className} shrink-0`}
+        >
+          {paths[name]}
+        </svg>
+      );
+    };
+
+    // =========================================================================
+    // 2. HARBOURVIEW v3.4 PROTOTYPE DATA PRESETS (SYNTHETIC DEMO DATA ONLY)
+    // =========================================================================
+    const STATE_PRESETS = {
+      default: {
+        id: 'default',
+        label: '1. Default / Fresh PMS Pull (RN Phone Triage)',
+        patientHeader: {
+          dob: '14/06/1972 (54y)',
+          mrn: 'HV-SAMPLE-01',
+          procedure: 'Left Knee Arthroscopy (MBS 49561)',
+          surgeon: 'Dr. Marcus Thorne',
+          theatreDate: 'Thu 17 Dec 2026 • 08:30 AM',
+          theatreRoom: 'Theatre #2',
+          bookingId: 'BK-4082'
+        },
+        sec1: {
+          completedBy: 'Patient',
+          entitlementType: 'medicare_private',
+          fullName: 'David Vance',
+          maidenNameAka: '',
+          nameMismatchResolved: true,
+          hasNameMismatch: false,
+          pmsCachedName: 'David Vance',
+          dob: '14/06/1972',
+          medicareNumber: '0000 00000 0 [Sample]',
+          irn: '2',
+          dvaCardNumber: 'DVA-SAMPLE-01',
+          referringGp: 'Dr. Priya Patel (Mosman Family Practice)',
+          referralExpiry: '12/08/2027',
+          appPrivacyAccepted: true,
+          myHealthRecordConsent: true,
+          saved: false
+        },
+        sec2: {
+          medications: 'Atorvastatin 20mg daily',
+          anticoagulantStatus: 'none',
+          anticoagulantHoldCleared: true,
+          cessationNote: '',
+          allergies: 'No Known Drug Allergies (NKDA)',
+          hasAllergyDiff: false,
+          pmsAllergyRecord: 'No Known Drug Allergies (NKDA)',
+          sleepApnoeaScreen: '',
+          escortName: '',
+          escortMobile: '',
+          saved: false
+        },
+        sec3: {
+          bloodTransfusionConsent: '',
+          partBAcknowledged: false,
+          partAConfirmedBySurgeon: true,
+          saved: false
+        },
+        sec4: {
+          surgeonMbsQuote: '$1,450.00 (MBS 49561)',
+          anaesthetistFeeQuote: '$680.00 (MBS 23025)',
+          healthFund: 'Bupa Top Hospital (Gold)',
+          eclipseStatus: 'verified',
+          outOfPocketGap: 250,
+          ifcAcknowledged: false,
+          aob2026Signed: false,
+          saved: false
+        },
+        mobileMeta: { submitted: false, submittedAt: '', microCheckSelection: 'none' }
+      },
+      outdatedName: {
+        id: 'outdatedName',
+        label: '2. Maiden vs. Married Name (AKA) + Apixaban Hold',
+        patientHeader: {
+          dob: '22/03/1989 (37y)',
+          mrn: 'HV-SAMPLE-02',
+          procedure: 'Left Knee Arthroscopy (MBS 49561)',
+          surgeon: 'Dr. Marcus Thorne',
+          theatreDate: 'Thu 17 Dec 2026 • 08:30 AM',
+          theatreRoom: 'Theatre #2',
+          bookingId: 'BK-4082'
+        },
+        sec1: {
+          completedBy: 'Patient',
+          entitlementType: 'medicare_private',
+          fullName: 'Sarah Mitchell',
+          maidenNameAka: 'Jenkins',
+          nameMismatchResolved: false,
+          hasNameMismatch: true,
+          pmsCachedName: 'Sarah Jenkins',
+          dob: '22/03/1989',
+          medicareNumber: '0000 00000 0 [Sample]',
+          irn: '1',
+          dvaCardNumber: 'DVA-SAMPLE-01',
+          referringGp: 'Dr. Priya Patel (Issued under Sarah Jenkins)',
+          referralExpiry: '04/09/2027',
+          appPrivacyAccepted: true,
+          myHealthRecordConsent: true,
+          saved: false
+        },
+        sec2: {
+          medications: 'Apixaban 5mg twice daily',
+          anticoagulantStatus: 'apixaban',
+          anticoagulantHoldCleared: false,
+          cessationNote: '',
+          allergies: 'Iodine Contrast Dye (Hives & Facial Swelling)',
+          hasAllergyDiff: true,
+          pmsAllergyRecord: 'No Known Drug Allergies (NKDA)',
+          sleepApnoeaScreen: 'No (STOP-Bang Score: 1 — Low Risk)',
+          escortName: 'Liam Mitchell (Husband)',
+          escortMobile: '0400 000 111 [Sample]',
+          saved: false
+        },
+        sec3: {
+          bloodTransfusionConsent: 'yes',
+          partBAcknowledged: true,
+          partAConfirmedBySurgeon: true,
+          saved: true
+        },
+        sec4: {
+          surgeonMbsQuote: '$1,450.00 (MBS 49561)',
+          anaesthetistFeeQuote: '$680.00 (MBS 23025)',
+          healthFund: 'HCF Hospital Gold',
+          eclipseStatus: 'verified',
+          outOfPocketGap: 250,
+          ifcAcknowledged: true,
+          aob2026Signed: true,
+          saved: true
+        },
+        mobileMeta: { submitted: false, submittedAt: '', microCheckSelection: 'none' }
+      },
+      dvaVeteran: {
+        id: 'dvaVeteran',
+        label: '3. DVA Gold Card Veteran ($0 No-Gap Direct Claim)',
+        patientHeader: {
+          dob: '08/04/1952 (74y)',
+          mrn: 'HV-SAMPLE-03',
+          procedure: 'Left Knee Arthroscopy (MBS 49561)',
+          surgeon: 'Dr. Marcus Thorne',
+          theatreDate: 'Thu 17 Dec 2026 • 08:30 AM',
+          theatreRoom: 'Theatre #2',
+          bookingId: 'BK-4082'
+        },
+        sec1: {
+          completedBy: 'Patient',
+          entitlementType: 'dva_gold',
+          fullName: 'Arthur Henderson',
+          maidenNameAka: '',
+          nameMismatchResolved: true,
+          hasNameMismatch: false,
+          pmsCachedName: 'Arthur Henderson',
+          dob: '08/04/1952',
+          medicareNumber: '0000 00000 0 [Sample]',
+          irn: '1',
+          dvaCardNumber: 'DVA-SAMPLE-01',
+          referringGp: 'Dr. Priya Patel (Mosman Family Practice)',
+          referralExpiry: '19/10/2027',
+          appPrivacyAccepted: true,
+          myHealthRecordConsent: true,
+          saved: true
+        },
+        sec2: {
+          medications: 'Perindopril 5mg daily',
+          anticoagulantStatus: 'none',
+          anticoagulantHoldCleared: true,
+          cessationNote: '',
+          allergies: 'No Known Drug Allergies (NKDA)',
+          hasAllergyDiff: false,
+          pmsAllergyRecord: 'No Known Drug Allergies (NKDA)',
+          sleepApnoeaScreen: 'No (STOP-Bang Score: 2 — Low Risk)',
+          escortName: 'Helen Henderson (Spouse)',
+          escortMobile: '0400 000 222 [Sample]',
+          saved: true
+        },
+        sec3: {
+          bloodTransfusionConsent: 'yes',
+          partBAcknowledged: true,
+          partAConfirmedBySurgeon: true,
+          saved: true
+        },
+        sec4: {
+          surgeonMbsQuote: '$1,450.00 (MBS 49561)',
+          anaesthetistFeeQuote: '$680.00 (MBS 23025)',
+          healthFund: 'DVA Gold Card — All Conditions',
+          eclipseStatus: 'verified',
+          outOfPocketGap: 0,
+          ifcAcknowledged: true,
+          aob2026Signed: true,
+          saved: true
+        },
+        mobileMeta: { submitted: true, submittedAt: '06 Dec 2026, 15:12 AEDT', microCheckSelection: 'none' }
+      },
+      completed: {
+        id: 'completed',
+        label: '4. Completed & Theatre Ready (Medicare + Private)',
+        patientHeader: {
+          dob: '14/06/1972 (54y)',
+          mrn: 'HV-SAMPLE-01',
+          procedure: 'Left Knee Arthroscopy (MBS 49561)',
+          surgeon: 'Dr. Marcus Thorne',
+          theatreDate: 'Thu 17 Dec 2026 • 08:30 AM',
+          theatreRoom: 'Theatre #2',
+          bookingId: 'BK-4082'
+        },
+        sec1: {
+          completedBy: 'Patient',
+          entitlementType: 'medicare_private',
+          fullName: 'David Vance',
+          maidenNameAka: '',
+          nameMismatchResolved: true,
+          hasNameMismatch: false,
+          pmsCachedName: 'David Vance',
+          dob: '14/06/1972',
+          medicareNumber: '0000 00000 0 [Sample]',
+          irn: '2',
+          dvaCardNumber: 'DVA-SAMPLE-01',
+          referringGp: 'Dr. Priya Patel (Mosman Family Practice)',
+          referralExpiry: '12/08/2027',
+          appPrivacyAccepted: true,
+          myHealthRecordConsent: true,
+          saved: true
+        },
+        sec2: {
+          medications: 'Atorvastatin 20mg daily',
+          anticoagulantStatus: 'none',
+          anticoagulantHoldCleared: true,
+          cessationNote: '',
+          allergies: 'No Known Drug Allergies (NKDA)',
+          hasAllergyDiff: false,
+          pmsAllergyRecord: 'No Known Drug Allergies (NKDA)',
+          sleepApnoeaScreen: 'No (STOP-Bang Score: 2 — Low Risk)',
+          escortName: 'Claire Vance (Spouse)',
+          escortMobile: '0400 000 333 [Sample]',
+          saved: true
+        },
+        sec3: {
+          bloodTransfusionConsent: 'yes',
+          partBAcknowledged: true,
+          partAConfirmedBySurgeon: true,
+          saved: true
+        },
+        sec4: {
+          surgeonMbsQuote: '$1,450.00 (MBS 49561)',
+          anaesthetistFeeQuote: '$680.00 (MBS 23025)',
+          healthFund: 'Bupa Top Hospital (Gold)',
+          eclipseStatus: 'verified',
+          outOfPocketGap: 250,
+          ifcAcknowledged: true,
+          aob2026Signed: true,
+          saved: true
+        },
+        mobileMeta: { submitted: true, submittedAt: '06 Dec 2026, 11:05 AEDT', microCheckSelection: 'none' }
+      }
+    };
+
+    const STATIC_THEATRE_CASES = [
+      {
+        id: 'case-2',
+        time: '10:30 AM',
+        name: 'Eleanor Brooks',
+        aka: '',
+        dob: '09/11/1964 (62y)',
+        mrn: 'HV-SAMPLE-04',
+        entitlementBadge: 'Medicare + Bupa',
+        medicare: '0000 00000 0 [Sample] (IRN 1)',
+        procedure: 'Right Rotator Cuff Repair (MBS 48906)',
+        laterality: 'RIGHT SHOULDER',
+        bookingId: 'BK-4084',
+        clinicalState: 'ready',
+        clinicalLabel: 'Clinically Cleared',
+        clinicalDetail: 'NKDA • No anticoagulants • Escort: Peter Brooks (0400 000 444 [Sample])',
+        consentLabel: 'Part A & B Locked',
+        billingLabel: 'IFC ($250) & 2026 AoB Signed',
+        surgeonMbs: '$2,180.00 (MBS 48906)',
+        anaesthetistMbs: '$890.00 (MBS 21630)',
+        eclipseStatus: 'Verified — Medibank Gold ($250 Excess)',
+        overallState: 'ready',
+        overallLabel: 'THEATRE READY'
+      },
+      {
+        id: 'case-3',
+        time: '12:15 PM',
+        name: 'Kenneth O’Sullivan',
+        aka: '',
+        dob: '03/02/1951 (75y)',
+        mrn: 'HV-SAMPLE-05',
+        entitlementBadge: 'DVA Gold Card',
+        medicare: 'DVA Gold Card — DVA-SAMPLE-02',
+        procedure: 'Left Carpal Tunnel Release (MBS 39331)',
+        laterality: 'LEFT WRIST',
+        bookingId: 'BK-4085',
+        clinicalState: 'info',
+        clinicalLabel: 'Carer Proxy Complete',
+        clinicalDetail: 'Penicillin (Rash) • Completed by Daughter (Fiona O’Sullivan)',
+        consentLabel: 'Ward Sign-Off on Arrival',
+        billingLabel: '$0.00 Gap (DVA Direct Claim)',
+        surgeonMbs: '$640.00 (MBS 39331)',
+        anaesthetistMbs: '$420.00 (MBS 21820)',
+        eclipseStatus: 'DVA Gold Card Direct Claim — $0.00 Out-of-Pocket',
+        overallState: 'info',
+        overallLabel: 'WARD SIGN-OFF'
+      },
+      {
+        id: 'case-4',
+        time: '02:00 PM',
+        name: 'Mei-Ling Zhou',
+        aka: 'Chen',
+        dob: '19/08/1978 (48y)',
+        mrn: 'HV-SAMPLE-06',
+        entitlementBadge: 'Medicare + NIB',
+        medicare: '0000 00000 0 [Sample] (IRN 1)',
+        procedure: 'Right Hallux Valgus Correction (MBS 49821)',
+        laterality: 'RIGHT FOOT',
+        bookingId: 'BK-4086',
+        clinicalState: 'ready',
+        clinicalLabel: 'Clinically Cleared',
+        clinicalDetail: 'NKDA • AKA "Chen" verified against GP Referral • Escort: David Zhou',
+        consentLabel: 'Part A & B Locked',
+        billingLabel: 'IFC ($500) & 2026 AoB Signed',
+        surgeonMbs: '$1,590.00 (MBS 49821)',
+        anaesthetistMbs: '$710.00 (MBS 21460)',
+        eclipseStatus: 'Verified — NIB Hospital ($500 Excess)',
+        overallState: 'ready',
+        overallLabel: 'THEATRE READY'
+      }
+    ];
+
+    const BRD_SPECS_VERBATIM = [
+      { id: 'FR-00', title: 'Dual-Surface Architecture', text: 'External Patient/Carer SMS magic-link form + One unified internal clinical portal with RBAC views for Intake RN and Surgeon.' },
+      { id: 'FR-01', title: 'Access & Draft Persistence', text: 'SMS magic link at T-14 Days with auto-save for paused financial steps.' },
+      { id: 'FR-02', title: 'Proxy / Carer Governance', text: 'Completed By selector (Patient, Carer / Family Member, Legal Guardian); non-guardian Carers lock Part B consent for Day-0 ward sign-off.' },
+      { id: 'FR-03', title: 'PMS Auto-Fill & Provenance', text: 'Pre-populated demographics, Medicare/DVA, and 12-month GP referral checks with provenance tags.' },
+      { id: 'FR-04', title: 'Human-in-the-Loop PMS Sync', text: 'Side-by-side RN diff approval queue protecting master PMS data.' },
+      { id: 'FR-05', title: 'Hard Clinical Safety Gates', text: 'Anticoagulant (Apixaban/Warfarin) and contrast allergy holds + mandatory day-surgery escort validation.' },
+      { id: 'FR-06', title: 'Surgeon-First Consent & APP Privacy', text: 'Surgeon-locked Part A scope/laterality + unbundled APP Privacy and My Health Record toggles.' },
+      { id: 'FR-07', title: 'Unified Billing, ECLIPSE/DVA & 2026 AoB', text: 'Surgeon + Anaesthetist MBS estimates, ECLIPSE OEC states, DVA Gold $0 no-gap routing, IFC (>$0), and 2026 episodic AoB sign-off.' },
+      { id: 'FR-08', title: 'T-1 Day Fasting & 24h Micro-Check', text: 'T-1 Day (2:00 PM) fasting window SMS + 1-tap wellness micro-check auto-downgrading "Yes" replies to LATE CHANGE.' },
+      { id: 'FR-09', title: 'Compact Interactive Readiness Bar', text: 'Single-line 4-pillar jump-bar scrolling directly to flagged accordions.' },
+      { id: 'FR-10', title: 'Progressive Accordions & RN Assisted Entry', text: 'Collapsible 4-section accordions supporting phone-assisted triage entry and live validation.' },
+      { id: 'FR-11', title: 'Outdated Identity / Maiden Name Governance', text: 'Retains prior surname as Previous / Maiden Name (AKA) while verifying updated Medicare/DVA cards.' },
+      { id: 'FR-12', title: 'Surgeon Theatre List & Pre-Op Drawer', text: 'Scannable Daily Theatre List with clickable rows opening a read-only Pre-Op Governance Drawer (Confirm Part A Surgical Scope).' },
+      { id: 'FR-13', title: 'WCAG 2.2 AA & DDA Accessibility', text: '>= 4.5:1 contrast ratios, >= 44x44px touch targets, full ARIA accordion/dialog/live-region semantics, keyboard Escape dismissal, and plain-English consent copy.' }
+    ];
+
+    const FOCUS_RING = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2';
+
+    // =========================================================================
+    // 3. NATIVE RUNNABLE HARBOURVIEW v3.4 PROTOTYPE COMPONENT
+    // =========================================================================
+    function HarbourviewNativePrototype() {
+      const [drawerOpen, setDrawerOpen] = useState(false);
+      const [activeSurface, setActiveSurface] = useState('rn');
+      const [presetKey, setPresetKey] = useState('default');
+      const [formData, setFormData] = useState(() => JSON.parse(JSON.stringify(STATE_PRESETS.default)));
+      const [lateChangeAlert, setLateChangeAlert] = useState(false);
+      const [lateChangeReason] = useState('Started new oral antibiotics (Amoxicillin) yesterday for chest cold');
+      const [openSections, setOpenSections] = useState({ sec1: false, sec2: true, sec3: false, sec4: false });
+      const [mobileTimelineMode, setMobileTimelineMode] = useState('intake');
+      const [selectedSurgeonCaseId, setSelectedSurgeonCaseId] = useState(null);
+      const [desktopToast, setDesktopToast] = useState('');
+      const [liveAnnouncement, setLiveAnnouncement] = useState('');
+
+      const secRefs = { sec1: useRef(null), sec2: useRef(null), sec3: useRef(null), sec4: useRef(null) };
+
+      const triggerDesktopToast = (msg) => {
+        setDesktopToast(msg);
+        setLiveAnnouncement(msg);
+        setTimeout(() => setDesktopToast(''), 4000);
+      };
+
+      const applyPreset = (key) => {
+        setPresetKey(key);
+        setFormData(JSON.parse(JSON.stringify(STATE_PRESETS[key])));
+        setLateChangeAlert(false);
+        setSelectedSurgeonCaseId(null);
+        if (key === 'default') setOpenSections({ sec1: false, sec2: true, sec3: false, sec4: false });
+        else if (key === 'outdatedName') setOpenSections({ sec1: true, sec2: false, sec3: false, sec4: false });
+        else setOpenSections({ sec1: false, sec2: false, sec3: false, sec4: false });
+      };
+
+      const handleEntitlementChange = (newType) => {
+        const isDva = newType === 'dva_gold';
+        setFormData((prev) => ({
+          ...prev,
+          sec1: { ...prev.sec1, entitlementType: newType, saved: false },
+          sec4: {
+            ...prev.sec4,
+            healthFund: isDva ? 'DVA Gold Card — All Conditions' : 'Bupa Top Hospital (Gold)',
+            eclipseStatus: 'verified',
+            outOfPocketGap: isDva ? 0 : 250,
+            saved: false
+          },
+          mobileMeta: { ...prev.mobileMeta, submitted: false }
+        }));
+      };
+
+      const handleFullNameUpdate = (newFullName) => {
+        setFormData((prev) => {
+          const trimmed = newFullName.trim();
+          const cachedTrimmed = prev.sec1.pmsCachedName.trim();
+          const changed = trimmed.length > 0 && trimmed !== cachedTrimmed;
+          const cachedSurname = cachedTrimmed.split(' ').slice(-1)[0] || '';
+          return {
+            ...prev,
+            sec1: {
+              ...prev.sec1,
+              fullName: newFullName,
+              hasNameMismatch: changed,
+              maidenNameAka: changed ? prev.sec1.maidenNameAka || cachedSurname : '',
+              nameMismatchResolved: !changed,
+              saved: false
+            },
+            mobileMeta: { ...prev.mobileMeta, submitted: false }
+          };
+        });
+      };
+
+      const jumpToSection = (secKey) => {
+        setOpenSections({
+          sec1: secKey === 'sec1',
+          sec2: secKey === 'sec2',
+          sec3: secKey === 'sec3',
+          sec4: secKey === 'sec4'
+        });
+        setTimeout(() => secRefs[secKey]?.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+      };
+
+      const pillarStatus = useMemo(() => {
+        const isDva = formData.sec1.entitlementType === 'dva_gold';
+        const p1Issues = [];
+        if (formData.sec1.hasNameMismatch && !formData.sec1.nameMismatchResolved) p1Issues.push('Name Mismatch (AKA)');
+        if (!formData.sec1.appPrivacyAccepted) p1Issues.push('APP Privacy Required');
+
+        let p1 = {
+          state: 'ready',
+          pillLabel: isDva ? '1. Identity: DVA Gold' : '1. Identity: Ready',
+          badge: formData.sec1.saved ? (isDva ? 'DVA Gold Verified' : 'Verified & Saved') : 'Synced from PMS',
+          shortLabel: isDva ? 'DVA Gold Verified' : 'Verified & Linked'
+        };
+        if (p1Issues.length > 0) p1 = { state: 'warning', pillLabel: `1. Identity: ${p1Issues[0]}`, badge: p1Issues[0], shortLabel: p1Issues[0] };
+
+        const p2MissingCount = [!formData.sec2.sleepApnoeaScreen.trim(), !formData.sec2.escortName.trim(), !formData.sec2.escortMobile.trim()].filter(Boolean).length;
+        const hasAnticoagulantHold = formData.sec2.anticoagulantStatus !== 'none' && !formData.sec2.anticoagulantHoldCleared;
+
+        let p2 = { state: 'ready', pillLabel: '2. Clinical: Cleared', badge: 'Verified & Saved', shortLabel: 'Clinically Cleared' };
+        if (lateChangeAlert) p2 = { state: 'danger', pillLabel: '2. Clinical: Late Change', badge: 'Late Change • RN Review', shortLabel: 'Late Change Alert' };
+        else if (hasAnticoagulantHold || formData.sec2.hasAllergyDiff) {
+          p2 = {
+            state: 'danger',
+            pillLabel: hasAnticoagulantHold ? '2. Clinical: Triage Hold' : '2. Clinical: Allergy Diff',
+            badge: hasAnticoagulantHold ? 'Triage Hold • Anticoagulant' : 'PMS Allergy Diff Pending',
+            shortLabel: hasAnticoagulantHold ? 'Blood-Thinner Hold' : 'Allergy Diff Review'
+          };
+        } else if (p2MissingCount > 0 || !formData.sec2.saved) {
+          p2 = {
+            state: 'warning',
+            pillLabel: p2MissingCount > 0 ? `2. Clinical: ${p2MissingCount} Missing` : '2. Clinical: Unsaved',
+            badge: p2MissingCount > 0 ? `${p2MissingCount} Required Fields Empty` : 'Unsaved Changes',
+            shortLabel: p2MissingCount > 0 ? `${p2MissingCount} Fields Missing` : 'Awaiting RN Save'
+          };
+        }
+
+        const isCarerProxy = formData.sec1.completedBy === 'Carer / Family Member';
+        let p3 = { state: 'ready', pillLabel: '3. Consent: Locked', badge: 'Part A & B Verified', shortLabel: 'Part A & B Locked' };
+        if (isCarerProxy) p3 = { state: 'info', pillLabel: '3. Consent: Ward Sign', badge: 'Carer Proxy • Ward Sign-Off', shortLabel: 'Awaiting Ward Sign-Off' };
+        else if (!formData.sec3.bloodTransfusionConsent || !formData.sec3.partBAcknowledged || !formData.sec3.saved) {
+          p3 = { state: 'warning', pillLabel: '3. Consent: Part B Open', badge: 'Part B Consent Incomplete', shortLabel: 'Part B Pending' };
+        }
+
+        let p4 = {
+          state: 'ready',
+          pillLabel: isDva ? '4. Billing: DVA $0 Gap' : '4. IFC & Billing: Signed',
+          badge: isDva ? 'DVA $0 Gap & AoB Signed' : 'IFC & 2026 AoB Signed',
+          shortLabel: isDva ? '$0.00 Gap (DVA Direct)' : 'IFC & 2026 AoB Signed'
+        };
+        if (!formData.sec4.ifcAcknowledged || !formData.sec4.aob2026Signed || !formData.sec4.saved) {
+          p4 = { state: 'warning', pillLabel: '4. Billing: Sign-Off Open', badge: 'Financial / AoB Unsigned', shortLabel: 'Financial Sign-Off Needed' };
+        }
+
+        const allStates = [p1.state, p2.state, p3.state, p4.state];
+        let overall = { state: 'ready', label: 'THEATRE READY' };
+        if (lateChangeAlert) overall = { state: 'danger', label: 'LATE CHANGE' };
+        else if (allStates.includes('danger')) overall = { state: 'danger', label: 'TRIAGE HOLD' };
+        else if (allStates.includes('warning')) overall = { state: 'warning', label: 'IN PROGRESS' };
+        else if (allStates.includes('info')) overall = { state: 'info', label: 'WARD SIGN-OFF' };
+
+        return { p1, p2, p3, p4, overall };
+      }, [formData, lateChangeAlert]);
+
+      const badgeClasses = (state) => {
+        switch (state) {
+          case 'ready': return 'bg-emerald-50 text-emerald-800 border-emerald-300';
+          case 'danger': return 'bg-rose-50 text-rose-800 border-rose-300';
+          case 'info': return 'bg-sky-50 text-sky-900 border-sky-300';
+          default: return 'bg-amber-50 text-amber-900 border-amber-300';
+        }
+      };
+
+      const renderStatusIcon = (state) => {
+        switch (state) {
+          case 'ready': return <Icon name="checkCircle" className="w-3.5 h-3.5 text-emerald-700" />;
+          case 'danger': return <Icon name="alertCircle" className="w-3.5 h-3.5 text-rose-700" />;
+          case 'info': return <Icon name="clock" className="w-3.5 h-3.5 text-sky-700" />;
+          default: return <Icon name="alertTriangle" className="w-3.5 h-3.5 text-amber-800" />;
+        }
+      };
+
+      const theatreCases = useMemo(() => {
+        const isDva = formData.sec1.entitlementType === 'dva_gold';
+        return [
+          {
+            id: 'case-1',
+            time: '08:30 AM',
+            name: formData.sec1.fullName,
+            aka: formData.sec1.maidenNameAka,
+            dob: formData.patientHeader.dob,
+            mrn: formData.patientHeader.mrn,
+            entitlementBadge: isDva ? 'DVA Gold Card' : 'Medicare + Bupa',
+            medicare: isDva ? `DVA Gold Card — ${formData.sec1.dvaCardNumber}` : `${formData.sec1.medicareNumber} (IRN ${formData.sec1.irn})`,
+            procedure: formData.patientHeader.procedure,
+            laterality: 'LEFT KNEE',
+            bookingId: formData.patientHeader.bookingId,
+            clinicalState: pillarStatus.p2.state,
+            clinicalLabel: pillarStatus.p2.shortLabel,
+            clinicalDetail: lateChangeAlert ? `T-1d Late Change: ${lateChangeReason}` : `${formData.sec2.allergies} • Meds: ${formData.sec2.medications}`,
+            consentLabel: pillarStatus.p3.shortLabel,
+            billingLabel: pillarStatus.p4.shortLabel,
+            surgeonMbs: formData.sec4.surgeonMbsQuote,
+            anaesthetistMbs: formData.sec4.anaesthetistFeeQuote,
+            eclipseStatus: isDva ? 'DVA Gold Card Direct Claim — $0.00 Gap' : `Verified — ${formData.sec4.healthFund} ($${formData.sec4.outOfPocketGap} Excess)`,
+            overallState: pillarStatus.overall.state,
+            overallLabel: pillarStatus.overall.label
+          },
+          ...STATIC_THEATRE_CASES
+        ];
+      }, [formData, pillarStatus, lateChangeAlert, lateChangeReason]);
+
+      const selectedSurgeonCase = theatreCases.find((c) => c.id === selectedSurgeonCaseId) || null;
+      const isDvaActive = formData.sec1.entitlementType === 'dva_gold';
+
+      return (
+        <div className="min-h-full bg-slate-50 text-slate-900 pb-20 relative">
+          <div className="sr-only" role="status" aria-live="polite">{liveAnnouncement}</div>
+
+          {/* Inline Role Surface & Scenario Switcher Bar */}
+          <div className="bg-slate-900 text-slate-100 px-4 sm:px-6 py-3 border-b border-slate-800">
+            <div className="max-w-5xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono-jb text-[10px] font-bold uppercase text-teal-300 mr-1">Surface:</span>
+                {[
+                  { id: 'rn', label: 'Chloe Nguyen (Intake RN)' },
+                  { id: 'surgeon', label: 'Dr. Marcus Thorne (Surgeon)' },
+                  { id: 'patient', label: 'Patient Mobile (390px)' }
+                ].map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => { setActiveSurface(s.id); setSelectedSurgeonCaseId(null); }}
+                    className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                      activeSurface === s.id
+                        ? 'bg-[#0F4C5C] text-white border border-teal-400/50 shadow-2xs'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label htmlFor="hv-preset-select" className="font-mono-jb text-[10px] font-bold uppercase text-teal-300 shrink-0">
+                  Scenario:
+                </label>
+                <select
+                  id="hv-preset-select"
+                  value={presetKey}
+                  onChange={(e) => applyPreset(e.target.value)}
+                  className="min-h-[34px] px-3 rounded-lg bg-slate-800 text-white border border-slate-700 text-xs font-semibold focus:outline-none focus:border-teal-400 max-w-full"
+                >
+                  {Object.values(STATE_PRESETS).map((pr) => (
+                    <option key={pr.id} value={pr.id}>{pr.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {desktopToast && activeSurface !== 'patient' && (
+            <div role="status" className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 border border-slate-700">
+              <Icon name="checkCircle" className="w-4 h-4 text-teal-300" />
+              <span>{desktopToast}</span>
+            </div>
+          )}
+
+          {/* Simulated Harbourview Clinical Portal Header */}
+          <header className="bg-white border-b border-slate-300 sticky top-0 z-20">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 min-h-[60px] py-2 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-lg bg-[#0F4C5C] text-white flex items-center justify-center">
+                  <Icon name="building" className="w-4 h-4" />
+                </div>
+                <div>
+                  <span className="font-bold text-slate-900 text-sm sm:text-base">Harbourview Specialist &amp; Day Surgery</span>
+                  <span className="hidden md:inline-block ml-2 text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 border border-slate-300 font-medium">
+                    WCAG 2.2 AA • PMS Connected
+                  </span>
+                </div>
+              </div>
+
+              <div className="bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-800 whitespace-nowrap">
+                {activeSurface === 'rn' && 'Chloe Nguyen, RN • Intake Triage'}
+                {activeSurface === 'surgeon' && 'Dr. Marcus Thorne • Orthopaedic VMO'}
+                {activeSurface === 'patient' && 'Patient SMS Magic-Link View'}
+              </div>
+            </div>
+          </header>
+
+          {/* SURFACE 1: PATIENT MOBILE MAGIC-LINK VIEW (390px) */}
+          {activeSurface === 'patient' && (
+            <div className="max-w-5xl mx-auto px-4 py-6">
+              <div className="max-w-[390px] mx-auto mb-4 bg-white border border-slate-300 p-1 rounded-xl grid grid-cols-2 gap-1">
+                <button
+                  type="button"
+                  onClick={() => setMobileTimelineMode('intake')}
+                  className={`min-h-[44px] rounded-lg text-xs font-semibold cursor-pointer ${FOCUS_RING} ${mobileTimelineMode === 'intake' ? 'bg-[#0F4C5C] text-white' : 'text-slate-800'}`}
+                >
+                  T-14d to T-3d: Intake Form
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMobileTimelineMode('t1_check')}
+                  className={`min-h-[44px] rounded-lg text-xs font-semibold cursor-pointer ${FOCUS_RING} ${mobileTimelineMode === 't1_check' ? 'bg-[#0F4C5C] text-white' : 'text-slate-800'}`}
+                >
+                  T-1d (2:00 PM): Fasting &amp; 24h
+                </button>
+              </div>
+
+              <div className="w-full max-w-[390px] mx-auto bg-white rounded-[2.25rem] border-[7px] border-slate-800 shadow-2xl overflow-hidden">
+                <div className="bg-slate-900 text-white px-5 py-2 flex justify-between text-[11px]">
+                  <span>2:00 PM</span>
+                  <span>intake.harbourviewsurgery.com.au</span>
+                  <span>5G • 96%</span>
+                </div>
+                <div className="bg-[#0F4C5C] text-white px-4 py-4">
+                  <div className="text-xs text-teal-100 font-semibold">Harbourview Day Surgery</div>
+                  <h3 className="text-base font-bold mt-1">
+                    {mobileTimelineMode === 't1_check' ? 'Tomorrow’s Fasting & Safety Check' : formData.mobileMeta.submitted ? 'Pre-Admission Submitted' : `Pre-Admission for ${formData.sec1.fullName}`}
+                  </h3>
+                  <p className="text-xs text-teal-50 mt-0.5">{formData.patientHeader.procedure}</p>
+                </div>
+
+                {mobileTimelineMode === 'intake' ? (
+                  formData.mobileMeta.submitted ? (
+                    <div className="p-4 space-y-3.5 bg-slate-50">
+                      <div className="bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-2">
+                        <div className="flex items-center gap-2 text-emerald-900 font-extrabold text-xs uppercase">
+                          <Icon name="checkCircle" className="w-5 h-5 text-emerald-700" />
+                          <span>Intake Received by Triage Queue</span>
+                        </div>
+                        <p className="text-xs text-emerald-950">
+                          Thank you, <strong>{formData.sec1.fullName}</strong>. Your responses are live in Nurse Chloe’s queue.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setFormData((p) => ({ ...p, mobileMeta: { ...p.mobileMeta, submitted: false } }))}
+                        className={`w-full min-h-[44px] bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 flex items-center justify-center gap-1.5 cursor-pointer ${FOCUS_RING}`}
+                      >
+                        <Icon name="arrowLeft" className="w-4 h-4" /> Review / Edit Responses
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="p-3.5 space-y-2.5 bg-slate-50">
+                      <div className="bg-white border border-slate-300 rounded-xl p-3.5 space-y-3 text-xs">
+                        <div className="font-bold text-slate-900">1. Health Entitlement &amp; Legal Name</div>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleEntitlementChange('medicare_private')}
+                            className={`min-h-[44px] rounded-lg border font-bold cursor-pointer ${!isDvaActive ? 'bg-teal-50 border-teal-700 text-teal-950' : 'border-slate-300'}`}
+                          >
+                            Medicare + Private
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleEntitlementChange('dva_gold')}
+                            className={`min-h-[44px] rounded-lg border font-bold cursor-pointer ${isDvaActive ? 'bg-amber-50 border-amber-500 text-amber-950' : 'border-slate-300'}`}
+                          >
+                            DVA Gold Card
+                          </button>
+                        </div>
+                        <div>
+                          <label htmlFor="mobile-legal-name" className="block font-bold text-slate-800 mb-1">Full Legal Name</label>
+                          <input
+                            id="mobile-legal-name"
+                            type="text"
+                            value={formData.sec1.fullName}
+                            onChange={(e) => handleFullNameUpdate(e.target.value)}
+                            className="w-full min-h-[44px] px-3 border border-slate-300 rounded-lg text-sm"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setFormData((p) => ({ ...p, mobileMeta: { ...p.mobileMeta, submitted: true, submittedAt: 'Just now' } }))}
+                          className="w-full min-h-[44px] bg-emerald-700 text-white font-bold rounded-lg cursor-pointer"
+                        >
+                          Submit Pre-Admission Intake
+                        </button>
+                      </div>
+                    </div>
+                  )
+                ) : (
+                  <div className="p-4 space-y-3 bg-slate-50 text-xs">
+                    <div className="bg-white border border-teal-300 rounded-xl p-3.5">
+                      <div className="font-bold text-teal-900 uppercase">Nil By Mouth (Fasting)</div>
+                      <p className="mt-1 text-slate-800">No food after <strong>01:30 AM</strong>. Clear water until <strong>05:30 AM</strong>.</p>
+                    </div>
+                    <div className="bg-white border border-slate-300 rounded-xl p-3.5 space-y-2">
+                      <div className="font-bold text-slate-900">Any health or medication changes in the last 24h?</div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setLateChangeAlert(false)}
+                          className={`min-h-[44px] rounded-lg border font-bold cursor-pointer ${!lateChangeAlert ? 'bg-emerald-700 text-white' : 'border-slate-300'}`}
+                        >
+                          No, Unchanged
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setLateChangeAlert(true)}
+                          className={`min-h-[44px] rounded-lg border font-bold cursor-pointer ${lateChangeAlert ? 'bg-rose-700 text-white' : 'border-rose-300 text-rose-800'}`}
+                        >
+                          Yes, Changed
+                        </button>
+                      </div>
+                      {lateChangeAlert && (
+                        <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 font-semibold">
+                          Alert propagated live to Nurse Chloe &amp; Dr. Thorne! Switch surfaces above to inspect.
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* SURFACE 2: SURGEON DAILY THEATRE LIST & PRE-OP GOVERNANCE DRAWER */}
+          {activeSurface === 'surgeon' && (
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-900">Daily Theatre List — Thu 17 Dec 2026</h3>
+                  <p className="text-xs sm:text-sm text-slate-600">Harbourview Day Surgery • Theatre #2 • Select any row for Pre-Op Drawer</p>
+                </div>
+                <div className="bg-white border border-slate-300 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-900">
+                  {theatreCases.length} Cases • {theatreCases.filter((c) => c.overallState === 'danger').length} Clinical Hold
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-300 rounded-2xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-slate-100 border-b border-slate-300 text-xs font-bold uppercase tracking-wider text-slate-700">
+                        <th className="py-3.5 px-4 whitespace-nowrap">Time</th>
+                        <th className="py-3.5 px-4">Patient &amp; Entitlement</th>
+                        <th className="py-3.5 px-4">Procedure &amp; Laterality</th>
+                        <th className="py-3.5 px-4">Clinical &amp; Billing</th>
+                        <th className="py-3.5 px-4 text-right min-w-[168px] whitespace-nowrap">Theatre Ready</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 text-sm">
+                      {theatreCases.map((tc) => (
+                        <tr
+                          key={tc.id}
+                          onClick={() => setSelectedSurgeonCaseId(tc.id)}
+                          className="hover:bg-teal-50/70 transition cursor-pointer"
+                        >
+                          <td className="py-3.5 px-4 whitespace-nowrap font-bold text-slate-900">
+                            {tc.time}
+                            <span className="block text-xs font-normal text-slate-600">{tc.bookingId}</span>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <div className="flex items-center gap-2 whitespace-nowrap font-bold text-slate-900">
+                              <span>{tc.name}</span>
+                              {tc.entitlementBadge === 'DVA Gold Card' && (
+                                <span className="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">DVA Gold Card</span>
+                              )}
+                            </div>
+                            <div className="flex items-center gap-1.5 mt-1 text-xs text-slate-600 whitespace-nowrap">
+                              {tc.aka && <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">AKA: {tc.aka}</span>}
+                              <span>DOB {tc.dob} • {tc.mrn}</span>
+                            </div>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span className="font-semibold text-slate-900 block">{tc.procedure}</span>
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-teal-900 mt-0.5 whitespace-nowrap">
+                              <Icon name="lock" className="w-3.5 h-3.5" /> {tc.laterality}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-4">
+                            <span className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap ${badgeClasses(tc.clinicalState)}`}>
+                              {renderStatusIcon(tc.clinicalState)}
+                              <span>{tc.clinicalLabel}</span>
+                            </span>
+                            <span className="block text-xs text-slate-700 mt-1 whitespace-nowrap">{tc.billingLabel}</span>
+                          </td>
+                          <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-2 whitespace-nowrap">
+                              <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border whitespace-nowrap ${badgeClasses(tc.overallState)}`}>
+                                {renderStatusIcon(tc.overallState)}
+                                <span>{tc.overallLabel}</span>
+                              </span>
+                              <Icon name="chevronRight" className="w-4 h-4 text-slate-600" />
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {selectedSurgeonCase && (
+                <div role="dialog" aria-modal="true" className="fixed inset-0 z-50 flex justify-end bg-slate-900/50">
+                  <div className="w-full max-w-lg bg-white h-full shadow-2xl border-l border-slate-300 p-6 flex flex-col justify-between overflow-y-auto">
+                    <div className="space-y-4 text-xs">
+                      <div className="flex items-start justify-between pb-4 border-b border-slate-200">
+                        <div>
+                          <span className="font-bold uppercase text-teal-900 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">Read-Only Pre-Op Drawer</span>
+                          <h4 className="text-lg font-bold text-slate-900 mt-1">{selectedSurgeonCase.name}</h4>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSurgeonCaseId(null)}
+                          className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-slate-100 cursor-pointer"
+                          aria-label="Close Drawer"
+                        >
+                          <Icon name="x" className="w-5 h-5" />
+                        </button>
+                      </div>
+                      <div className="p-4 bg-slate-100 rounded-xl border border-slate-300 space-y-1">
+                        <div className="font-bold uppercase text-slate-700">1. NSQHS 3-Point Identity</div>
+                        <div>Name: <strong>{selectedSurgeonCase.name}</strong> {selectedSurgeonCase.aka && `(AKA: ${selectedSurgeonCase.aka})`}</div>
+                        <div>Entitlement: <strong>{selectedSurgeonCase.medicare}</strong></div>
+                      </div>
+                      <div className="p-4 bg-white rounded-xl border border-slate-300 space-y-1">
+                        <div className="font-bold uppercase text-slate-700">2. Clinical Triage &amp; Meds</div>
+                        <div className="font-bold">{selectedSurgeonCase.clinicalLabel}</div>
+                        <div>{selectedSurgeonCase.clinicalDetail}</div>
+                      </div>
+                      <div className="p-4 bg-white rounded-xl border border-slate-300 space-y-1">
+                        <div className="font-bold uppercase text-slate-700">3. Billing &amp; Financial Consent</div>
+                        <div>{selectedSurgeonCase.eclipseStatus}</div>
+                        <div className="font-bold">{selectedSurgeonCase.billingLabel}</div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        triggerDesktopToast(`Confirmed Part A Surgical Scope for ${selectedSurgeonCase.name}`);
+                        setSelectedSurgeonCaseId(null);
+                      }}
+                      className="w-full min-h-[44px] bg-[#0F4C5C] text-white font-bold text-xs rounded-xl cursor-pointer mt-4"
+                    >
+                      Confirm Part A Surgical Scope
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* SURFACE 3: INTAKE RN TRIAGE WORKSPACE (4 ACCORDIONS + JUMP-BAR) */}
+          {activeSurface === 'rn' && (
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+              {lateChangeAlert && (
+                <div role="alert" className="bg-rose-50 border border-rose-300 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs">
+                  <div className="font-bold text-rose-900">FR-08 T-1d Micro-Check Alert: "{lateChangeReason}"</div>
+                  <button
+                    type="button"
+                    onClick={() => { setLateChangeAlert(false); triggerDesktopToast('Anaesthetist clearance logged.'); }}
+                    className="min-h-[44px] px-3.5 bg-rose-700 text-white font-bold rounded-lg cursor-pointer whitespace-nowrap"
+                  >
+                    Clear Alert
+                  </button>
+                </div>
+              )}
+
+              {/* Compact Header & >= 44px Interactive Readiness Jump-Bar */}
+              <section className="bg-white border border-slate-300 rounded-2xl px-4 py-3.5 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900">{formData.sec1.fullName}</h3>
+                    {formData.sec1.maidenNameAka && (
+                      <span className="text-xs font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">AKA: {formData.sec1.maidenNameAka}</span>
+                    )}
+                    <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${isDvaActive ? 'bg-amber-100 text-amber-950 border-amber-300' : 'bg-teal-50 text-teal-900 border-teal-300'}`}>
+                      {isDvaActive ? 'DVA Gold Card' : 'Medicare + Private'}
+                    </span>
+                    <span className="text-xs text-slate-600">DOB {formData.patientHeader.dob} • {formData.patientHeader.procedure}</span>
+                  </div>
+                  <span className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border whitespace-nowrap ${badgeClasses(pillarStatus.overall.state)}`}>
+                    {renderStatusIcon(pillarStatus.overall.state)}
+                    <span>{pillarStatus.overall.label}</span>
+                  </span>
+                </div>
+
+                <nav aria-label="4-Pillar Readiness Jump-Bar" className="flex items-center gap-2 overflow-x-auto pt-2.5 border-t border-slate-200">
+                  {[
+                    { key: 'sec1', status: pillarStatus.p1 },
+                    { key: 'sec2', status: pillarStatus.p2 },
+                    { key: 'sec3', status: pillarStatus.p3 },
+                    { key: 'sec4', status: pillarStatus.p4 }
+                  ].map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => jumpToSection(item.key)}
+                      className={`min-h-[44px] px-3.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer ${badgeClasses(item.status.state)} ${openSections[item.key] ? 'ring-2 ring-slate-900/20' : ''}`}
+                    >
+                      {renderStatusIcon(item.status.state)}
+                      <span>{item.status.pillLabel}</span>
+                    </button>
+                  ))}
+                </nav>
+              </section>
+
+              {/* Accordion 1 */}
+              <div ref={secRefs.sec1} className="bg-white border border-slate-300 rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={openSections.sec1}
+                  onClick={() => setOpenSections((p) => ({ ...p, sec1: !p.sec1 }))}
+                  className="w-full min-h-[56px] px-5 py-3.5 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-slate-900">1. Identity, Medicare/DVA Entitlement &amp; Proxy Governance</div>
+                    <div className="text-xs text-slate-600">{formData.sec1.fullName} • {isDvaActive ? 'DVA Gold Card ($0 No-Gap)' : `Medicare ${formData.sec1.medicareNumber}`}</div>
+                  </div>
+                  <Icon name={openSections.sec1 ? 'chevronUp' : 'chevronDown'} className="w-5 h-5 text-slate-600" />
+                </button>
+                {openSections.sec1 && (
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-200 space-y-4 text-xs">
+                    {formData.sec1.hasNameMismatch && !formData.sec1.nameMismatchResolved && (
+                      <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+                        <div className="font-bold text-amber-950">Outdated PMS Record: Maiden Name ({formData.sec1.pmsCachedName}) vs. Legal Name ({formData.sec1.fullName})</div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData((p) => ({ ...p, sec1: { ...p.sec1, nameMismatchResolved: true } }));
+                            triggerDesktopToast(`Retained "${formData.sec1.maidenNameAka}" as AKA & verified Medicare card.`);
+                          }}
+                          className="min-h-[44px] px-4 bg-amber-800 text-white font-bold rounded-xl cursor-pointer"
+                        >
+                          Retain "{formData.sec1.maidenNameAka}" as AKA &amp; Verify Card
+                        </button>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleEntitlementChange('medicare_private')}
+                        className={`min-h-[44px] px-3.5 rounded-xl border font-bold text-left cursor-pointer ${!isDvaActive ? 'bg-teal-50 border-teal-700 text-teal-950' : 'border-slate-300'}`}
+                      >
+                        Medicare + Private Health Fund
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleEntitlementChange('dva_gold')}
+                        className={`min-h-[44px] px-3.5 rounded-xl border font-bold text-left cursor-pointer ${isDvaActive ? 'bg-amber-50 border-amber-500 text-amber-950' : 'border-slate-300'}`}
+                      >
+                        DVA Gold Card ($0 No-Gap Direct Claim)
+                      </button>
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData((p) => ({ ...p, sec1: { ...p.sec1, saved: true } }));
+                          setOpenSections({ sec1: false, sec2: true, sec3: false, sec4: false });
+                          triggerDesktopToast('Section 1 verified & saved.');
+                        }}
+                        className="min-h-[44px] px-4 bg-[#0F4C5C] text-white font-bold rounded-xl cursor-pointer"
+                      >
+                        Save &amp; Validate Section 1
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Accordion 2 */}
+              <div ref={secRefs.sec2} className="bg-white border border-slate-300 rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={openSections.sec2}
+                  onClick={() => setOpenSections((p) => ({ ...p, sec2: !p.sec2 }))}
+                  className="w-full min-h-[56px] px-5 py-3.5 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-slate-900">2. Clinical History, Medications, Allergies &amp; Day-Surgery Escort</div>
+                    <div className="text-xs text-slate-600">{formData.sec2.allergies} • {formData.sec2.escortName || 'Escort details required'}</div>
+                  </div>
+                  <Icon name={openSections.sec2 ? 'chevronUp' : 'chevronDown'} className="w-5 h-5 text-slate-600" />
+                </button>
+                {openSections.sec2 && (
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-200 space-y-4 text-xs">
+                    {formData.sec2.hasAllergyDiff && (
+                      <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+                        <div className="font-bold text-amber-950">PMS Allergy Diff: Master "{formData.sec2.pmsAllergyRecord}" vs. New "{formData.sec2.allergies}"</div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData((p) => ({ ...p, sec2: { ...p.sec2, hasAllergyDiff: false, pmsAllergyRecord: p.sec2.allergies } }));
+                            triggerDesktopToast('Approved & synced allergy to master PMS.');
+                          }}
+                          className="min-h-[44px] px-3.5 bg-[#0F4C5C] text-white font-bold rounded-xl cursor-pointer whitespace-nowrap"
+                        >
+                          Approve &amp; Sync PMS
+                        </button>
+                      </div>
+                    )}
+                    {formData.sec2.anticoagulantStatus !== 'none' && !formData.sec2.anticoagulantHoldCleared && (
+                      <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 flex items-center justify-between gap-3">
+                        <div className="font-bold text-rose-950">Hard Clinical Stop: {formData.sec2.anticoagulantStatus.toUpperCase()} detected</div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormData((p) => ({ ...p, sec2: { ...p.sec2, anticoagulantHoldCleared: true } }));
+                            triggerDesktopToast('Anticoagulant cessation protocol logged.');
+                          }}
+                          className="min-h-[44px] px-3.5 bg-rose-700 text-white font-bold rounded-xl cursor-pointer whitespace-nowrap"
+                        >
+                          Log Cessation &amp; Clear Hold
+                        </button>
+                      </div>
+                    )}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label htmlFor="rn-sleep-apnoea" className="block font-bold text-slate-800 mb-1">Sleep Apnoea Screen *</label>
+                        <select
+                          id="rn-sleep-apnoea"
+                          value={formData.sec2.sleepApnoeaScreen}
+                          onChange={(e) => setFormData((p) => ({ ...p, sec2: { ...p.sec2, sleepApnoeaScreen: e.target.value } }))}
+                          className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl bg-white text-sm"
+                        >
+                          <option value="">-- Select --</option>
+                          <option value="No (STOP-Bang Score: 1 — Low Risk)">Low Risk (STOP-Bang 1)</option>
+                          <option value="Yes — Uses CPAP at Home">Uses CPAP at Home</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="rn-escort-name" className="block font-bold text-slate-800 mb-1">Day-Surgery Escort Name *</label>
+                        <input
+                          id="rn-escort-name"
+                          type="text"
+                          placeholder="e.g., Claire Vance (Spouse)"
+                          value={formData.sec2.escortName}
+                          onChange={(e) => setFormData((p) => ({ ...p, sec2: { ...p.sec2, escortName: e.target.value } }))}
+                          className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="rn-escort-mobile" className="block font-bold text-slate-800 mb-1">Escort Mobile *</label>
+                        <input
+                          id="rn-escort-mobile"
+                          type="tel"
+                          placeholder="0400 000 333 [Sample]"
+                          value={formData.sec2.escortMobile}
+                          onChange={(e) => setFormData((p) => ({ ...p, sec2: { ...p.sec2, escortMobile: e.target.value } }))}
+                          className="w-full min-h-[44px] px-3 border border-slate-300 rounded-xl text-sm"
+                        />
+                      </div>
+                    </div>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!formData.sec2.sleepApnoeaScreen || !formData.sec2.escortName || !formData.sec2.escortMobile) {
+                            triggerDesktopToast('Please complete all required clinical & escort fields.');
+                            return;
+                          }
+                          setFormData((p) => ({ ...p, sec2: { ...p.sec2, saved: true } }));
+                          setOpenSections({ sec1: false, sec2: false, sec3: true, sec4: false });
+                          triggerDesktopToast('Section 2 Clinical Triage validated & saved.');
+                        }}
+                        className="min-h-[44px] px-4 bg-[#0F4C5C] text-white font-bold rounded-xl cursor-pointer"
+                      >
+                        Save &amp; Validate Section 2
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Accordion 3 */}
+              <div ref={secRefs.sec3} className="bg-white border border-slate-300 rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={openSections.sec3}
+                  onClick={() => setOpenSections((p) => ({ ...p, sec3: !p.sec3 }))}
+                  className="w-full min-h-[56px] px-5 py-3.5 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-slate-900">3. Procedure Scope &amp; Surgeon-Locked Clinical Consent (Part A &amp; B)</div>
+                    <div className="text-xs text-slate-600">Part A Locked by {formData.patientHeader.surgeon} • Left Knee Arthroscopy</div>
+                  </div>
+                  <Icon name={openSections.sec3 ? 'chevronUp' : 'chevronDown'} className="w-5 h-5 text-slate-600" />
+                </button>
+                {openSections.sec3 && (
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-200 space-y-4 text-xs">
+                    <div className="p-3 bg-slate-100 rounded-xl border border-slate-300 font-bold text-slate-900">
+                      Part A Locked: {formData.patientHeader.procedure} — LEFT KNEE
+                    </div>
+                    <label className="min-h-[44px] flex items-center gap-2.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={formData.sec3.partBAcknowledged}
+                        onChange={(e) => setFormData((p) => ({ ...p, sec3: { ...p.sec3, partBAcknowledged: e.target.checked, bloodTransfusionConsent: 'yes' } }))}
+                        className="w-4 h-4 accent-teal-800"
+                      />
+                      <span>Part B Informed Clinical Consent digitally acknowledged and signed.</span>
+                    </label>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData((p) => ({ ...p, sec3: { ...p.sec3, saved: true } }));
+                          setOpenSections({ sec1: false, sec2: false, sec3: false, sec4: true });
+                          triggerDesktopToast('Section 3 Surgical Consent saved.');
+                        }}
+                        className="min-h-[44px] px-4 bg-[#0F4C5C] text-white font-bold rounded-xl cursor-pointer"
+                      >
+                        Save &amp; Validate Section 3
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Accordion 4 */}
+              <div ref={secRefs.sec4} className="bg-white border border-slate-300 rounded-2xl overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={openSections.sec4}
+                  onClick={() => setOpenSections((p) => ({ ...p, sec4: !p.sec4 }))}
+                  className="w-full min-h-[56px] px-5 py-3.5 flex items-center justify-between text-left cursor-pointer"
+                >
+                  <div>
+                    <div className="text-sm font-bold text-slate-900">4. MBS Codes, ECLIPSE / DVA Entitlement &amp; 2026 Medicare AoB</div>
+                    <div className="text-xs text-slate-600">{formData.sec4.healthFund} • Est. Gap: ${formData.sec4.outOfPocketGap.toFixed(2)} AUD</div>
+                  </div>
+                  <Icon name={openSections.sec4 ? 'chevronUp' : 'chevronDown'} className="w-5 h-5 text-slate-600" />
+                </button>
+                {openSections.sec4 && (
+                  <div className="px-5 pb-5 pt-3 border-t border-slate-200 space-y-4 text-xs">
+                    <label className="min-h-[44px] flex items-center gap-2.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={formData.sec4.ifcAcknowledged && formData.sec4.aob2026Signed}
+                        onChange={(e) => setFormData((p) => ({ ...p, sec4: { ...p.sec4, ifcAcknowledged: e.target.checked, aob2026Signed: e.target.checked } }))}
+                        className="w-4 h-4 accent-teal-800"
+                      />
+                      <span>Informed Financial Consent (IFC) &amp; 2026 Episodic Medicare/DVA Assignment of Benefit (AoB) executed.</span>
+                    </label>
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData((p) => ({ ...p, sec4: { ...p.sec4, saved: true } }));
+                          setOpenSections({ sec1: false, sec2: false, sec3: false, sec4: false });
+                          triggerDesktopToast('Section 4 Billing & 2026 AoB saved.');
+                        }}
+                        className="min-h-[44px] px-4 bg-[#0F4C5C] text-white font-bold rounded-xl cursor-pointer"
+                      >
+                        Save &amp; Validate Section 4
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Collapsible Floating Prototype Controls Drawer */}
+          <div className="fixed bottom-5 right-5 z-40">
+            {!drawerOpen ? (
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="min-h-[44px] bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-full shadow-xl border border-slate-700 flex items-center gap-2 cursor-pointer"
+              >
+                <Icon name="sliders" className="w-4 h-4 text-teal-300" />
+                <span>Prototype Controls</span>
+              </button>
+            ) : (
+              <div className="w-[330px] bg-slate-900 text-slate-100 rounded-2xl shadow-2xl border border-slate-700 p-4 space-y-3 text-xs">
+                <div className="flex items-center justify-between border-b border-slate-700 pb-2">
+                  <span className="font-bold uppercase tracking-wider text-teal-300">Prototype Controls (v3.4 AA)</span>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerOpen(false)}
+                    className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-slate-800 cursor-pointer"
+                    aria-label="Close Controls"
+                  >
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="font-bold text-slate-300 uppercase">1. Switch Surface</div>
+                  {[
+                    { id: 'rn', label: 'Chloe Nguyen (Intake RN)' },
+                    { id: 'surgeon', label: 'Dr. Marcus Thorne (Surgeon)' },
+                    { id: 'patient', label: 'Patient Mobile Magic-Link (390px)' }
+                  ].map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => { setActiveSurface(s.id); setSelectedSurgeonCaseId(null); }}
+                      className={`w-full min-h-[40px] px-3 rounded-xl text-left font-bold cursor-pointer ${activeSurface === s.id ? 'bg-teal-700 text-white' : 'bg-slate-800 text-slate-200'}`}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="space-y-1.5">
+                  <div className="font-bold text-slate-300 uppercase">2. Switch Scenario</div>
+                  {Object.values(STATE_PRESETS).map((pr) => (
+                    <button
+                      key={pr.id}
+                      type="button"
+                      onClick={() => applyPreset(pr.id)}
+                      className={`w-full min-h-[40px] px-3 rounded-xl text-left font-bold cursor-pointer ${presetKey === pr.id ? 'bg-indigo-700 text-white' : 'bg-slate-800 text-slate-200'}`}
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 4. PLAYABLE WEEKEND AI LAB MINI-GAME ("CAT LASER BAKERY")
+    // =========================================================================
+    function WeekendSnackGame({ onHighFive }) {
+      const canvasRef = useRef(null);
+      const containerRef = useRef(null);
+      const [playing, setPlaying] = useState(false);
+      const [score, setScore] = useState(0);
+      const [bestScore, setBestScore] = useState(0);
+      const stateRef = useRef({ running: false, playerX: 160, snacks: [], score: 0, best: 0 });
+
+      const startGame = () => {
+        const container = containerRef.current;
+        const canvas = canvasRef.current;
+        if (!container || !canvas) return;
+        canvas.width = container.clientWidth || 320;
+        canvas.height = container.clientHeight || 144;
+        stateRef.current.playerX = canvas.width / 2;
+        stateRef.current.snacks = [];
+        stateRef.current.score = 0;
+        stateRef.current.running = true;
+        setScore(0);
+        setPlaying(true);
+      };
+
+      useEffect(() => {
+        if (!playing) return;
+        let animId;
+        const canvas = canvasRef.current;
+        const ctx = canvas.getContext('2d');
+        const icons = ['🥐', '🍩', '🧁', '⭐'];
+
+        const loop = () => {
+          if (!stateRef.current.running) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+          for (let gx = 16; gx < canvas.width; gx += 26) {
+            for (let gy = 16; gy < canvas.height; gy += 26) {
+              ctx.fillRect(gx, gy, 1.5, 1.5);
+            }
+          }
+
+          if (Math.random() < 0.05) {
+            stateRef.current.snacks.push({
+              x: 18 + Math.random() * (canvas.width - 36),
+              y: -12,
+              speed: 1.7 + Math.random() * 1.4,
+              icon: icons[Math.floor(Math.random() * icons.length)]
+            });
+          }
+
+          const paddleW = 56;
+          const paddleH = 9;
+          const clampedX = Math.max(paddleW / 2, Math.min(canvas.width - paddleW / 2, stateRef.current.playerX));
+          const paddleY = canvas.height - 16;
+
+          ctx.fillStyle = '#D97706';
+          ctx.beginPath();
+          ctx.roundRect(clampedX - paddleW / 2, paddleY, paddleW, paddleH, 4.5);
+          ctx.fill();
+
+          ctx.font = '16px sans-serif';
+          ctx.textAlign = 'center';
+
+          for (let i = stateRef.current.snacks.length - 1; i >= 0; i--) {
+            const s = stateRef.current.snacks[i];
+            s.y += s.speed;
+            ctx.fillText(s.icon, s.x, s.y);
+
+            if (
+              s.y >= paddleY - 6 &&
+              s.y <= paddleY + paddleH + 8 &&
+              Math.abs(s.x - clampedX) <= paddleW / 2 + 10
+            ) {
+              stateRef.current.score += 1;
+              setScore(stateRef.current.score);
+              if (stateRef.current.score > stateRef.current.best) {
+                stateRef.current.best = stateRef.current.score;
+                setBestScore(stateRef.current.best);
+              }
+              if (stateRef.current.score === 5 && onHighFive) onHighFive();
+              stateRef.current.snacks.splice(i, 1);
+              continue;
+            }
+            if (s.y > canvas.height + 20) stateRef.current.snacks.splice(i, 1);
+          }
+          animId = requestAnimationFrame(loop);
+        };
+
+        animId = requestAnimationFrame(loop);
+        return () => {
+          stateRef.current.running = false;
+          cancelAnimationFrame(animId);
+        };
+      }, [playing]);
+
+      const handlePointerMove = (clientX) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        stateRef.current.playerX = clientX - rect.left;
+      };
+
+      return (
+        <div className="h-full flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between gap-2 mb-1.5">
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 font-mono-jb text-[10px] font-bold">
+                WEEKEND AI LAB · JUNIOR QA (AGE 9)
+              </span>
+              <div className="flex items-center gap-2 font-mono-jb text-[11px]">
+                <span className="text-slate-500">Best: <strong className="text-[#0F172A]">{bestScore}</strong></span>
+                <span className="text-slate-500">Score: <strong className="text-[#0F4C5C]">{score}</strong></span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between mb-2">
+              <h2 className="font-jakarta text-base font-extrabold text-[#0F172A]">
+                Cat Laser Bakery · Gravity Snack Catcher
+              </h2>
+              <button type="button" onClick={startGame} className="font-mono-jb text-[11px] font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
+                Restart ↻
+              </button>
+            </div>
+
+            <div ref={containerRef} className="relative w-full h-36 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden select-none">
+              <canvas
+                ref={canvasRef}
+                onMouseMove={(e) => handlePointerMove(e.clientX)}
+                onTouchMove={(e) => e.touches[0] && handlePointerMove(e.touches[0].clientX)}
+                className="w-full h-full block cursor-pointer"
+              />
+              {!playing && (
+                <div className="absolute inset-0 bg-slate-950/85 flex flex-col items-center justify-center text-center p-3">
+                  <span className="text-xl mb-1">🐱🥐✨</span>
+                  <p className="text-white text-xs font-semibold mb-2">Move cursor or touch to catch falling croissants</p>
+                  <button
+                    type="button"
+                    onClick={startGame}
+                    className="px-3.5 py-1.5 rounded-lg bg-[#D97706] hover:bg-amber-500 text-white font-mono-jb text-xs font-bold shadow transition cursor-pointer"
+                  >
+                    Play Weekend Prototype
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="mt-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+            <div className="font-mono-jb text-[10px] font-bold uppercase text-amber-900 mb-0.5">
+              Why This Matters for Enterprise UX
+            </div>
+            <p className="text-[11px] text-amber-950/90 leading-relaxed">
+              Testing weekend prototypes with a 9-year-old partner enforces zero-friction onboarding, immediate visual feedback, and forgiving touch targets—the exact mechanics that make complex clinical &amp; financial systems effortless.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    // =========================================================================
+    // 5. MAIN PORTFOLIO APPLICATION
+    // =========================================================================
+    function PortfolioApp() {
+      const [activeView, setActiveView] = useState('overview');
+      const [overviewMode, setOverviewMode] = useState('core');
+      const [cursorsOn, setCursorsOn] = useState(true);
+      const [leadPos, setLeadPos] = useState({ x: '5vw', y: '24vh', msg: '' });
+      const [juniorPos, setJuniorPos] = useState({ x: '88vw', y: '66vh', msg: '' });
+
+      // Harbourview Modal State
+      const [hvModalOpen, setHvModalOpen] = useState(false);
+      const [hvActiveTab, setHvActiveTab] = useState('casestudy');
+      const [brdSearch, setBrdSearch] = useState('');
+
+      // Selected Work Filter
+      const [workFilter, setWorkFilter] = useState('all');
+
+      // Secondary Slide-over Drawer ('about' | 'fintech' | 'meta' | null)
+      const [drawerType, setDrawerType] = useState(null);
+      const [copiedEmail, setCopiedEmail] = useState(false);
+
+      const labCardRef = useRef(null);
+
+      // Escape key closes active modals/drawers
+      useEffect(() => {
+        const onKey = (e) => {
+          if (e.key === 'Escape') {
+            if (hvModalOpen) setHvModalOpen(false);
+            if (drawerType) setDrawerType(null);
+          }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+      }, [hvModalOpen, drawerType]);
+
+      // Gentle margin drift for live multiplayer Figma cursors
+      useEffect(() => {
+        if (!cursorsOn) return;
+        const leadWaypoints = [
+          { x: '5vw', y: '24vh', msg: '' },
+          { x: '6vw', y: '56vh', msg: 'aligned!' },
+          { x: '4vw', y: '74vh', msg: '' },
+          { x: '7vw', y: '38vh', msg: 'WCAG 2.2 AA ✓' }
+        ];
+        const juniorWaypoints = [
+          { x: '88vw', y: '66vh', msg: '' },
+          { x: '90vw', y: '34vh', msg: 'smooth ✨' },
+          { x: '87vw', y: '78vh', msg: '' },
+          { x: '89vw', y: '48vh', msg: 'ship it!' }
+        ];
+        let step = 0;
+
+        const interval = setInterval(() => {
+          step = (step + 1) % leadWaypoints.length;
+          setLeadPos(leadWaypoints[step]);
+
+          if (activeView === 'overview' && overviewMode === 'ai' && labCardRef.current) {
+            const rect = labCardRef.current.getBoundingClientRect();
+            const safeX = Math.min(window.innerWidth - 155, Math.max(24, rect.right - 135));
+            const safeY = Math.min(window.innerHeight - 90, Math.max(92, rect.top + 32));
+            setJuniorPos({
+              x: `${safeX}px`,
+              y: `${safeY}px`,
+              msg: step % 2 === 0 ? 'smooth ✨' : ''
+            });
+          } else {
+            setJuniorPos(juniorWaypoints[step]);
+          }
+        }, 4400);
+
+        return () => clearInterval(interval);
+      }, [cursorsOn, activeView, overviewMode]);
+
+      const openHarbourviewModal = (tab = 'casestudy') => {
+        setHvActiveTab(tab);
+        setHvModalOpen(true);
+      };
+
+      const filteredBrd = useMemo(() => {
+        const q = brdSearch.trim().toLowerCase();
+        if (!q) return BRD_SPECS_VERBATIM;
+        return BRD_SPECS_VERBATIM.filter(
+          (s) => s.id.toLowerCase().includes(q) || s.title.toLowerCase().includes(q) || s.text.toLowerCase().includes(q)
+        );
+      }, [brdSearch]);
+
+      const copyEmail = () => {
+        const temp = document.createElement('input');
+        temp.value = 'klarisse.talacay@example.com';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        setCopiedEmail(true);
+        setTimeout(() => setCopiedEmail(false), 2000);
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col">
+          {/* ================================================================= */}
+          {/* LIVE MULTIPLAYER FIGMA CURSORS (NON-BLOCKING MARGIN WAYPOINTS)    */}
+          {/* ================================================================= */}
+          {cursorsOn && (
+            <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden hidden sm:block" aria-hidden="true">
+              {/* Lead UX Cursor */}
+              <div className="figma-cursor absolute top-0 left-0 flex flex-col items-start" style={{ transform: `translate(${leadPos.x}, ${leadPos.y})` }}>
+                <svg className="w-4 h-4 text-[#0F4C5C] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+                </svg>
+                <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#0F4C5C] text-white font-mono-jb text-[11px] font-semibold shadow-md whitespace-nowrap">
+                  Lead UX
+                </div>
+                {leadPos.msg && (
+                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-teal-50 border border-teal-200 text-teal-950 font-mono-jb text-[10px] font-medium shadow-xs whitespace-nowrap">
+                    {leadPos.msg}
+                  </div>
+                )}
+              </div>
+
+              {/* Junior QA · Age 9 Cursor */}
+              <div className="figma-cursor absolute top-0 left-0 flex flex-col items-start" style={{ transform: `translate(${juniorPos.x}, ${juniorPos.y})` }}>
+                <svg className="w-4 h-4 text-[#D97706] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+                </svg>
+                <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#D97706] text-white font-mono-jb text-[11px] font-bold shadow-md whitespace-nowrap">
+                  Junior QA · Age 9
+                </div>
+                {juniorPos.msg && (
+                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-amber-50 border border-amber-300 text-amber-950 text-[11px] font-medium shadow-xs whitespace-nowrap">
+                    {juniorPos.msg}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ================================================================= */}
+          {/* 1. STICKY TOP NAVIGATION BAR                                      */}
+          {/* ================================================================= */}
+          <header className="sticky top-0 z-40 bg-[#F8FAFC]/90 backdrop-blur-xl border-b border-[#CBD5E1]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+              {/* Left: Monogram KT + Klarisse Talacay · Senior UI/UX */}
+              <button
+                type="button"
+                onClick={() => { setActiveView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="flex items-center gap-2.5 text-left group shrink-0 cursor-pointer"
+              >
+                <span className="w-8 h-8 rounded-lg bg-[#0F172A] group-hover:bg-[#0F4C5C] text-white font-mono-jb text-xs font-bold flex items-center justify-center transition-colors shadow-2xs">
+                  KT
+                </span>
+                <div className="leading-tight">
+                  <span className="font-jakarta text-sm font-bold tracking-tight text-[#0F172A] block">
+                    Klarisse Talacay <span className="text-slate-400 font-medium hidden lg:inline">· Senior UI/UX</span>
+                  </span>
+                  <span className="font-mono-jb text-[10px] text-slate-500 hidden sm:block">Sydney, Australia</span>
+                </div>
+              </button>
+
+              {/* Center: Contextual Mode Switch (Visible on Overview) */}
+              {activeView === 'overview' && (
+                <div className="hidden md:flex bg-slate-200/80 p-1 rounded-full border border-[#CBD5E1] items-center shadow-inner" role="tablist" aria-label="Overview Mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={overviewMode === 'core'}
+                    onClick={() => setOverviewMode('core')}
+                    className={`px-4 py-1 rounded-full text-xs transition-all cursor-pointer ${
+                      overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                    }`}
+                  >
+                    Core UX
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={overviewMode === 'ai'}
+                    onClick={() => setOverviewMode('ai')}
+                    className={`px-4 py-1 rounded-full text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
+                      overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#D97706]"></span>
+                    <span>Weekend AI Lab</span>
+                  </button>
+                </div>
+              )}
+
+              {/* Right: Navigation Tabs + Cursors Toggle */}
+              <div className="flex items-center gap-1 sm:gap-2">
+                <nav className="flex items-center gap-1" aria-label="Primary Navigation">
+                  <button
+                    type="button"
+                    onClick={() => { setActiveView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                      activeView === 'overview' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
+                    }`}
+                  >
+                    Overview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 cursor-pointer ${
+                      activeView === 'work' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
+                    }`}
+                  >
+                    <span>Selected Work</span>
+                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">3</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition hidden lg:inline-flex items-center cursor-pointer ${
+                      activeView === 'writing' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
+                    }`}
+                  >
+                    Writing &amp; Notes
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerType('about')}
+                    className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 transition hidden sm:inline-flex cursor-pointer"
+                  >
+                    About
+                  </button>
+                </nav>
+
+                <button
+                  type="button"
+                  onClick={() => setCursorsOn((c) => !c)}
+                  aria-pressed={cursorsOn}
+                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] font-mono-jb text-[11px] font-semibold shadow-2xs transition flex items-center gap-2 shrink-0 cursor-pointer"
+                  title="Toggle live multiplayer Figma cursors"
+                >
+                  <span className="relative flex h-2 w-2">
+                    {cursorsOn ? (
+                      <>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F4C5C] opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0F4C5C]"></span>
+                      </>
+                    ) : (
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-slate-400"></span>
+                    )}
+                  </span>
+                  <span>{cursorsOn ? 'Cursors: On' : 'Cursors: Off'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Mobile Subbar */}
+            <div className="md:hidden border-t border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 flex items-center justify-between gap-2">
+              {activeView === 'overview' && (
+                <div className="bg-slate-200/80 p-1 rounded-full border border-[#CBD5E1] flex items-center flex-1 justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setOverviewMode('core')}
+                    className={`flex-1 py-1 rounded-full text-xs transition-all cursor-pointer ${
+                      overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600'
+                    }`}
+                  >
+                    Core UX
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOverviewMode('ai')}
+                    className={`flex-1 py-1 rounded-full text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                      overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#D97706]"></span>
+                    <span>Weekend AI Lab</span>
+                  </button>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] shrink-0 cursor-pointer"
+              >
+                Writing
+              </button>
+              <button
+                type="button"
+                onClick={() => setDrawerType('about')}
+                className="px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] shrink-0 cursor-pointer"
+              >
+                About
+              </button>
+            </div>
+          </header>
+
+          {/* ================================================================= */}
+          {/* 2. VIEW 1: OVERVIEW (ABOVE-THE-FOLD EXECUTIVE BENTO GRID)         */}
+          {/* ================================================================= */}
+          {activeView === 'overview' && (
+            <main className="view-panel max-w-7xl w-full mx-auto px-4 sm:px-8 py-5 sm:py-7 flex-1 flex flex-col justify-center relative z-20">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                {/* LEFT HERO CARD (7 COLS) */}
+                <section className="bento-card lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
+                  <div>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+                      </span>
+                      <span>Senior Product &amp; Systems Designer · Sydney, Australia</span>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] leading-[1.15] mb-3.5">
+                      Designing resilient enterprise workflows &amp; scalable design systems for regulated industries.
+                    </h1>
+
+                    <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-5 max-w-2xl">
+                      In my day job, I untangle high-compliance enterprise finance workflows protected under NDA. On weekends, I build AI-assisted prototypes and casual games with my 9-year-old partner to sharpen rapid validation and zero-friction UX.
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mb-6 font-mono-jb text-[11px]">
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">Enterprise Finance (NDA)</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">Australian Healthcare Systems</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">WCAG 2.2 AA &amp; DDA</span>
+                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">AI-Simulated SME Workflows</span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                    <button
+                      type="button"
+                      onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs flex items-center gap-2 cursor-pointer"
+                    >
+                      <span>Explore Selected Work</span>
+                      <span>→</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openHarbourviewModal('casestudy')}
+                      className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs sm:text-sm font-semibold transition cursor-pointer"
+                    >
+                      Read Harbourview Case Study
+                    </button>
+                  </div>
+                </section>
+
+                {/* RIGHT DUAL-MODE CARD (5 COLS — FEATURED CASE STUDY vs WEEKEND AI LAB) */}
+                <aside
+                  ref={labCardRef}
+                  className={`bento-card lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden ${
+                    overviewMode === 'ai' ? 'ring-2 ring-amber-400/70' : ''
+                  }`}
+                >
+                  {overviewMode === 'core' ? (
+                    <div className="h-full flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C]">
+                            FEATURED CASE STUDY
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">
+                            HARBOURVIEW DAY SURGERY
+                          </span>
+                        </div>
+
+                        <h2 className="font-jakarta text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug mb-2">
+                          Zero-Cancellation Digital Pre-Admission &amp; Triage Portal
+                        </h2>
+
+                        <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                          Australian Private Specialist Healthcare intake ecosystem governed by NSQHS, Medicare/DVA, ECLIPSE, and 1 July 2026 AoB rules—retrofitted to WCAG 2.2 AA.
+                        </p>
+
+                        {/* 3 Impact Highlights */}
+                        <div className="grid grid-cols-3 gap-2.5 mb-4">
+                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F172A]">Zero-Cancel</div>
+                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">T-14d → Day 0 Blueprint</div>
+                          </div>
+                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F4C5C]">3 Surfaces</div>
+                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">RN, Surgeon VMO &amp; Patient</div>
+                          </div>
+                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-emerald-700">WCAG 2.2</div>
+                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">AA &amp; DDA Compliant</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => openHarbourviewModal('casestudy')}
+                          className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <span>Full Case Study →</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openHarbourviewModal('prototype')}
+                          className="px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#0F4C5C] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                        >
+                          <span>Live Prototype v3.4 ↗</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <WeekendSnackGame
+                      onHighFive={() => {
+                        if (cursorsOn) {
+                          setJuniorPos((prev) => ({ ...prev, msg: 'ship it!' }));
+                        }
+                      }}
+                    />
+                  )}
+                </aside>
+
+                {/* BOTTOM ROW: 3 EQUAL BENTO CARDS (4 COLS EACH) */}
+                <div className="bento-card lg:col-span-4 p-5 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">01 // CORE CAPABILITIES</span>
+                      <span className="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">DESIGN SYSTEMS</span>
+                    </div>
+                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
+                      Core Capabilities &amp; Design Systems
+                    </h2>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                      Dual-surface service blueprinting, tokenized semantic states, strict RBAC permissions, and WCAG 2.2 AA accessible component primitives.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <span className="font-mono-jb text-[10px] text-slate-400">FR-00 → FR-13 Specs</span>
+                    <button type="button" onClick={() => openHarbourviewModal('brd')} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
+                      Inspect BRD v2.4 →
+                    </button>
+                  </div>
+                </div>
+
+                <div className="bento-card lg:col-span-4 p-5 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">02 // REGULATED DOMAINS</span>
+                      <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 font-mono-jb text-[10px] font-bold text-emerald-800">FINANCE &amp; HEALTH</span>
+                    </div>
+                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
+                      Regulated Domain Experience
+                    </h2>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                      Navigating institutional compliance in enterprise finance (NDA) alongside Australian NSQHS, Medicare/DVA, ECLIPSE, and APP privacy rules.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <span className="font-mono-jb text-[10px] text-slate-400">Human-in-the-Loop Sync</span>
+                    <button type="button" onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
+                      View Selected Work →
+                    </button>
+                  </div>
+                </div>
+
+                <div className={`bento-card lg:col-span-4 p-5 flex flex-col justify-between ${overviewMode === 'ai' ? 'ring-1 ring-amber-400/70' : ''}`}>
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">03 // AI-ASSISTED CRAFT</span>
+                      <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 font-mono-jb text-[10px] font-semibold text-amber-800">AI SME + QA</span>
+                    </div>
+                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
+                      AI-Assisted Design Workflow
+                    </h2>
+                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                      Pairing custom AI domain critics with 15-minute coffee-break sprints and human tablet QA to ship runnable prototypes fast.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <span className="font-mono-jb text-[10px] text-slate-400">Coffee-Break Sprints</span>
+                    <button type="button" onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
+                      Read Companion Article →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </main>
+          )}
+
+          {/* ================================================================= */}
+          {/* 3. VIEW 2: SELECTED WORK (DEDICATED CASE STUDIES PAGE)            */}
+          {/* ================================================================= */}
+          {activeView === 'work' && (
+            <section className="view-panel max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-11 flex-1 relative z-20">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                  <div className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] mb-1.5">
+                    SELECTED WORK // CASE STUDIES
+                  </div>
+                  <h1 className="font-jakarta text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
+                    Enterprise Systems, Regulated Healthcare &amp; AI Craft
+                  </h1>
+                  <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
+                    Inspect the complete, unedited Harbourview Specialist &amp; Day Surgery Group case study, test the live v3.4 WCAG 2.2 AA prototype, or review NDA-protected enterprise FinTech architecture.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter case studies">
+                  {[
+                    { id: 'all', label: 'All Work (3)' },
+                    { id: 'healthcare', label: 'Healthcare Systems' },
+                    { id: 'fintech', label: 'Enterprise FinTech (NDA)' },
+                    { id: 'meta', label: 'Meta Case Study' }
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setWorkFilter(f.id)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs transition cursor-pointer ${
+                        workFilter === f.id
+                          ? 'font-semibold bg-[#0F172A] text-white'
+                          : 'font-medium bg-white border border-[#CBD5E1] text-slate-600 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* FLAGSHIP CARD #1: HARBOURVIEW SPECIALIST & DAY SURGERY GROUP */}
+                {(workFilter === 'all' || workFilter === 'healthcare') && (
+                  <article className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col lg:flex-row gap-6 justify-between border-teal-300">
+                    <div className="lg:w-7/12 flex flex-col justify-between">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px] mb-3">
+                          <span className="px-2.5 py-0.5 rounded bg-[#0F4C5C] text-white font-bold">FLAGSHIP CASE STUDY · 1:1 VERBATIM</span>
+                          <span className="px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">v3.4 — WCAG 2.2 AA</span>
+                          <span className="text-slate-500">AUSTRALIAN PRIVATE DAY SURGERY</span>
+                        </div>
+
+                        <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-2.5">
+                          Harbourview Specialist &amp; Day Surgery Group — Designing a Zero-Cancellation Digital Pre-Admission &amp; Triage Portal for Australian Day Surgery
+                        </h2>
+
+                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                          End-to-end discovery, systems architecture, 7-stage service blueprinting (<span className="font-mono-jb text-xs">T-14 Days</span> to <span className="font-mono-jb text-xs">Day 0</span>), BRD v2.4 specifications (<span className="font-mono-jb text-xs">FR-00</span> – <span className="font-mono-jb text-xs">FR-13</span>), and runnable multi-surface React prototype validated through a custom AU Healthcare SME &amp; UX Validator workflow.
+                        </p>
+
+                        <div className="flex flex-wrap gap-1.5 mb-5 font-mono-jb text-[11px] text-slate-600">
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">NSQHS Safety Standards</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Medicare / DVA / ECLIPSE</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">1 July 2026 Medicare AoB</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">WCAG 2.2 AA &amp; DDA</span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => openHarbourviewModal('casestudy')}
+                          className="px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer"
+                        >
+                          1. Full Case Study (1:1) →
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openHarbourviewModal('prototype')}
+                          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <span>▶ 2. Live Prototype (v3.4 AA)</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openHarbourviewModal('brd')}
+                          className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] font-mono-jb text-xs font-semibold transition cursor-pointer"
+                        >
+                          3. BRD v2.4 Specs
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="lg:w-5/12 p-5 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col justify-between">
+                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80">
+                        <span className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase">DUAL SURFACES · SINGLE SOURCE OF TRUTH (FR-00)</span>
+                      </div>
+
+                      <div className="space-y-2.5 text-xs">
+                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
+                            <span className="font-bold text-[#0F4C5C]">SURFACE 1 // PATIENT / CARER SMS MAGIC-LINK</span>
+                            <span className="text-slate-400">390px Mobile-First</span>
+                          </div>
+                          <p className="text-slate-600 text-[11px]">Zero app downloads or passwords. Pre-filled PMS records, Part B Surgical Consent, IFC &amp; 2026 Medicare/DVA AoB, plus T-1d (2:00 PM) 24h micro-check.</p>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
+                            <span className="font-bold text-[#0F172A]">SURFACE 2 // UNIFIED INTERNAL CLINICAL PORTAL</span>
+                            <span className="text-rose-700 font-bold">Strict RBAC</span>
+                          </div>
+                          <p className="text-slate-600 text-[11px]"><strong>Chloe Nguyen (Senior Intake RN):</strong> 4-section accordions, PMS vs. Patient Diff Queues &amp; Apixaban holds. <strong>Dr. Marcus Thorne (VMO):</strong> Daily Theatre List &amp; Read-Only Pre-Op Drawer.</p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-200/80 text-center font-mono-jb">
+                        <div>
+                          <div className="text-sm font-extrabold text-[#0F172A]">7 Stages</div>
+                          <div className="text-[10px] text-slate-500">T-14d → Day 0</div>
+                        </div>
+                        <div>
+                          <div className="text-sm font-extrabold text-[#0F4C5C]">14 Rules</div>
+                          <div className="text-[10px] text-slate-500">FR-00 → FR-13</div>
+                        </div>
+                        <div>
+                          <div className="text-sm font-extrabold text-emerald-700">4 Presets</div>
+                          <div className="text-[10px] text-slate-500">Live v3.4 States</div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                )}
+
+                {/* CARD #2: ENTERPRISE FINANCIAL OPERATIONS PLATFORM (NDA) */}
+                {(workFilter === 'all' || workFilter === 'fintech') && (
+                  <article className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 font-mono-jb text-[11px] text-slate-500 mb-3">
+                        <span>02 // ENTERPRISE FINTECH</span>
+                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">NDA SUMMARY</span>
+                      </div>
+
+                      <div className="mb-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                        <div className="flex items-center justify-between font-mono-jb text-[10px] text-slate-500 mb-2">
+                          <span>HIGH-COMPLIANCE ENTERPRISE WORKFLOWS</span>
+                          <span className="text-emerald-700 font-bold">AUDIT &amp; RBAC</span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-2 font-mono-jb text-[10px] text-center">
+                          <div className="p-2 rounded bg-white border border-slate-200 text-slate-700">1. Multi-Role Intake</div>
+                          <div className="p-2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">2. Diff &amp; Approval</div>
+                          <div className="p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">3. Immutable Audit</div>
+                        </div>
+                      </div>
+
+                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] mb-2">
+                        Enterprise Financial Operations Platform (NDA)
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                        Solving complex, high-compliance enterprise workflows in finance—designing role-based approval matrices, human-in-the-loop reconciliation queues, and legacy database integration patterns protected under strict NDA.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                      <div className="flex flex-wrap gap-1.5 font-mono-jb text-[10px] text-slate-500">
+                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">RBAC Governance</span>
+                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">Legacy Data Integrity</span>
+                      </div>
+                      <button type="button" onClick={() => setDrawerType('fintech')} className="text-xs font-semibold text-[#0F4C5C] hover:underline shrink-0 cursor-pointer">
+                        View NDA Summary →
+                      </button>
+                    </div>
+                  </article>
+                )}
+
+                {/* CARD #3: META CASE STUDY */}
+                {(workFilter === 'all' || workFilter === 'meta') && (
+                  <article className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 font-mono-jb text-[11px] text-slate-500 mb-3">
+                        <span>03 // META CASE STUDY</span>
+                        <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">AI &amp; GITHUB PAGES</span>
+                      </div>
+
+                      <div className="mb-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                        <div className="flex items-center justify-between font-mono-jb text-[10px] text-slate-500 mb-2">
+                          <span>PORTFOLIO INFORMATION ARCHITECTURE</span>
+                          <span className="text-[#0F4C5C] font-bold">5 CONCEPTS → 1 HYBRID</span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 font-mono-jb text-[10px]">
+                          <div className="flex-1 p-2 rounded bg-white border border-slate-200 text-slate-700">Architectural Bento</div>
+                          <span className="text-slate-400">+</span>
+                          <div className="flex-1 p-2 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">Multiplayer Figma Cursors</div>
+                        </div>
+                      </div>
+
+                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] mb-2">
+                        Meta Case Study: Designing &amp; Shipping This Portfolio with AI
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                        How early recruiter feedback reshaped a 5-concept exploration into an executive Swiss Bento portfolio—blending senior enterprise authority with a top-bar mode switch, live Figma cursors, and a GitHub Pages deployment pipeline.
+                      </p>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+                      <div className="flex flex-wrap gap-1.5 font-mono-jb text-[10px] text-slate-500">
+                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">85/15 Positioning</span>
+                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">Zero-Build Single File</span>
+                      </div>
+                      <button type="button" onClick={() => setDrawerType('meta')} className="text-xs font-semibold text-[#0F4C5C] hover:underline shrink-0 cursor-pointer">
+                        Read Meta Case Study →
+                      </button>
+                    </div>
+                  </article>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* ================================================================= */}
+          {/* 4. VIEW 3: WRITING & NOTES (PART 2 COMPANION ARTICLE 1:1 VERBATIM) */}
+          {/* ================================================================= */}
+          {activeView === 'writing' && (
+            <section className="view-panel max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20">
+              <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                <div className="border-b border-slate-200 pb-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] font-bold mb-3">
+                    <span>COMPANION ARTICLE (MEDIUM / LINKEDIN) · 1:1 VERBATIM</span>
+                    <button
+                      type="button"
+                      onClick={() => openHarbourviewModal('prototype')}
+                      className="px-3 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0F4C5C] transition cursor-pointer"
+                    >
+                      Launch Harbourview v3.4 Prototype ↗
+                    </button>
+                  </div>
+
+                  <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] leading-tight">
+                    How I Designed an Enterprise Healthcare Portal Under NDA—Using "Coffee-Break Sprints" and a Custom AI Clinical SME
+                  </h1>
+                </div>
+
+                <p>
+                  Every senior product designer eventually hits the same portfolio paradox: <strong>the best systems work you've ever done is locked behind an NDA.</strong>
+                </p>
+
+                <p>
+                  In my day job, I solve complex, high-compliance enterprise workflows in finance. When it came time to refresh my portfolio, I couldn't show proprietary screens or internal data models. Creating a pretty "redesign" of a consumer app felt hollow—it wouldn't prove I could untangle multi-stakeholder rules, regulatory edge cases, and legacy database constraints.
+                </p>
+
+                <p>
+                  So I set myself a challenge: <strong>pick a completely different high-stakes domain, build a custom AI Subject Matter Expert (SME) to simulate real-world regulatory pressure, and ship an end-to-end, engineering-ready system in 15-minute "coffee-break" sprints.</strong>
+                </p>
+
+                <p>
+                  Here is how I designed the <strong>Harbourview Digital Pre-Admission &amp; Triage Portal</strong> for Australian private day surgery—and what building with an AI domain partner taught me about systems thinking, visual QA, and catching my own blind spots.
+                </p>
+
+                <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                  <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                    Step 1: Turning AI Into a Domain Critic, Not a Yes-Man
+                  </h2>
+                  <p>
+                    Before sketching a single wireframe, I built a reusable <strong>Australian Clinical Nurse &amp; Practice Operations SME</strong> prompt persona grounded in real local standards: <strong>NSQHS Safety Standards, Medicare/DVA billing rules, ECLIPSE Online Eligibility Checking, Australian Privacy Principles (APP), and the 1 July 2026 Medicare Assignment of Benefit (AoB) electronic rules</strong>.
+                  </p>
+                  <p>
+                    Instead of asking <em>"Is this form good?"</em>, I forced the AI SME to audit my drafts for <strong>how a real clinic would break them</strong>. Within two coffee breaks, it surfaced four critical operational traps:
+                  </p>
+                  <ul className="list-disc pl-5 space-y-2.5">
+                    <li>
+                      <strong>Never silently overwrite master Practice Management Software (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">Gentu/Genie</code>) records:</strong> If a patient types a new allergy or address on their phone, an Intake RN must approve it in a <strong>side-by-side diff queue</strong> before it writes back to the clinical database.
+                    </li>
+                    <li>
+                      <strong>Split surgical consent in two:</strong> Surgeons must lock <strong>Part A (Procedure &amp; Laterality)</strong> at booking (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">T-14 Days</code>) so a patient or admin can never accidentally alter <em>Left Knee</em> to <em>Right Knee</em>. Meanwhile, if a family <strong>Carer</strong> (without legal guardianship) fills out the form, <strong>Part B Surgical Consent</strong> must automatically lock for on-site patient signature on admission day.
+                    </li>
+                    <li>
+                      <strong>Separate clinical clearance (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">T-3 Days</code>) from fasting (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">T-1 Day</code>):</strong> Adding a <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">T-1 Day (2:00 PM)</code> <strong>1-tap 24-hour micro-check</strong> catches last-minute antibiotics or infections before admission morning.
+                    </li>
+                    <li>
+                      <strong>Respect real role boundaries:</strong> Australian clinics don't build two separate portals for nurses and surgeons—they use <strong>one unified internal workspace</strong> with strict Role-Based Access Control (RBAC).
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+                  <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                    Step 2: Testing Weird Real-World Edge Cases (Like Getting Married Two Weeks Before Surgery)
+                  </h2>
+                  <p>
+                    What happens when the clinic's database auto-fills a patient's <strong>maiden name</strong> (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Sarah Jenkins</code>), but she got married two weeks ago and updated her <strong>Medicare card</strong> (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Sarah Mitchell</code>)?
+                  </p>
+                  <p>
+                    If you simply overwrite <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Jenkins</code> with <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Mitchell</code>, you break the link to the GP referral written three months earlier; if you leave <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Jenkins</code>, Services Australia rejects the Medicare claim on theatre day. The UX solution: automatically retain the old surname in a <strong><code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-amber-200">Previous / Maiden Name (AKA)</code></strong> field to satisfy <strong>NSQHS 3-point patient identification</strong>, while triggering a Medicare card verification prompt before billing.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                  <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                    Step 3: Why Visual QA Still Needs Human Eyes
+                  </h2>
+                  <p>
+                    Spinning up a live, interactive React prototype across three surfaces—<strong>Patient Mobile Magic-Link (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">390px</code>)</strong>, <strong>Chloe's RN Triage Workspace</strong>, and <strong>Dr. Marcus Thorne's Daily Theatre List</strong>—exposed UI flaws you only catch when clicking through on a tablet:
+                  </p>
+                  <ol className="list-decimal pl-5 space-y-2.5">
+                    <li>
+                      <strong>Cognitive Overload:</strong> Tucking demo controls into a collapsible floating drawer and converting sections into <strong>progressive accordions</strong>—paired with a <strong>44px Interactive Readiness Jump-Bar</strong>—gave the clinical workspace room to breathe.
+                    </li>
+                    <li>
+                      <strong>An Accidental RBAC Leak:</strong> Removing a leaked <em>"Switch to RN Triage Workspace"</em> button from Dr. Thorne's header restored clean AHPRA/NSQHS audit boundaries.
+                    </li>
+                    <li>
+                      <strong>Tablet Badge Wrapping:</strong> Capping status taxonomy at 13 characters (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">THEATRE READY</code>, <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">WARD SIGN-OFF</code>, <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">TRIAGE HOLD</code>, <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">LATE CHANGE</code>) with strict single-line <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">whitespace-nowrap</code> rules kept every row scannable on iPad viewports without touch-hostile hover tooltips.
+                    </li>
+                  </ol>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                  <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                    Step 4: Shifting Accessibility Left
+                  </h2>
+                  <p>
+                    Right as I was outlining the engineering handoff, I realized I had placed <strong>WCAG 2.2 AA accessibility</strong> inside Phase 4 instead of <strong>BRD v1.0</strong>. In Australian day surgery, patients are routinely elderly, visually impaired, or filling out intake forms one-handed after an injury. I immediately amended the BRD (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">FR-13</code>) and ran a full accessibility retrofit (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">v3.4</code>): hardening contrast ratios to <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">&gt;= 4.5:1</code>, enforcing <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">&gt;= 44x44px</code> touch targets, and wiring up <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">aria-expanded</code> accordions and <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-emerald-200">aria-live</code> screen-reader alerts.
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <span className="font-mono-jb text-xs text-slate-500 block">EXPLORE THE COMPLETE SYSTEM</span>
+                    <span className="font-jakarta text-base font-bold text-[#0F172A]">Read the full Harbourview Case Study or test the v3.4 WCAG 2.2 AA prototype.</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openHarbourviewModal('casestudy')}
+                      className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition cursor-pointer"
+                    >
+                      Full Case Study (1:1)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openHarbourviewModal('prototype')}
+                      className="px-4 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs font-semibold transition shadow-2xs cursor-pointer"
+                    >
+                      Launch Prototype (v3.4 AA) →
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </section>
+          )}
+
+          {/* ================================================================= */}
+          {/* MINIMAL FOOTER                                                    */}
+          {/* ================================================================= */}
+          <footer className="border-t border-[#CBD5E1] bg-white/85 backdrop-blur-xs py-4 px-4 sm:px-8 relative z-20">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+              <div className="flex items-center gap-2">
+                <span className="font-jakarta font-bold text-[#0F172A]">Klarisse Talacay</span>
+                <span>·</span>
+                <span>Senior UI/UX &amp; Product Systems Designer · Sydney, Australia</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <button type="button" onClick={() => setActiveView('overview')} className="hover:text-[#0F172A] transition cursor-pointer">Overview</button>
+                <button type="button" onClick={() => setActiveView('work')} className="hover:text-[#0F172A] transition cursor-pointer">Selected Work</button>
+                <button type="button" onClick={() => setActiveView('writing')} className="hover:text-[#0F172A] transition cursor-pointer">Writing &amp; Notes</button>
+                <button type="button" onClick={() => setDrawerType('about')} className="hover:text-[#0F172A] transition cursor-pointer">About</button>
+              </div>
+            </div>
+          </footer>
+
+          {/* ================================================================= */}
+          {/* 5. HARBOURVIEW EXPANSIVE CASE STUDY MODAL (3 SEAMLESS TABS)       */}
+          {/* ================================================================= */}
+          {hvModalOpen && (
+            <div className="fixed inset-0 bg-slate-950/65 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4">
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="hv-modal-title"
+                className="bg-white border border-[#CBD5E1] rounded-2xl shadow-2xl w-full max-w-6xl h-[93vh] flex flex-col overflow-hidden"
+              >
+                {/* Modal Header & 3 Tabs */}
+                <div className="px-4 sm:px-6 py-3 bg-[#F8FAFC] border-b border-[#CBD5E1] flex flex-wrap items-center justify-between gap-3 shrink-0">
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#0F4C5C] text-white font-mono-jb text-[11px] font-bold">HARBOURVIEW</span>
+                    <h2 id="hv-modal-title" className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F172A] truncate max-w-[220px] sm:max-w-md">
+                      Harbourview Specialist &amp; Day Surgery Group
+                    </h2>
+                  </div>
+
+                  <div className="flex items-center bg-slate-200/80 p-1 rounded-xl border border-[#CBD5E1]" role="tablist">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={hvActiveTab === 'casestudy'}
+                      onClick={() => setHvActiveTab('casestudy')}
+                      className={`px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                        hvActiveTab === 'casestudy' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      1. Full Case Study (1:1)
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={hvActiveTab === 'prototype'}
+                      onClick={() => setHvActiveTab('prototype')}
+                      className={`px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 cursor-pointer ${
+                        hvActiveTab === 'prototype' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                      <span>2. Live Prototype (v3.4 AA)</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={hvActiveTab === 'brd'}
+                      onClick={() => setHvActiveTab('brd')}
+                      className={`px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${
+                        hvActiveTab === 'brd' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                      }`}
+                    >
+                      3. BRD v2.4 Specs
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setHvModalOpen(false)}
+                    aria-label="Close Harbourview Case Study"
+                    className="w-8 h-8 rounded-lg bg-white border border-[#CBD5E1] hover:bg-slate-100 text-[#0F172A] flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                {/* Modal Body */}
+                <div className="flex-1 overflow-y-auto bg-[#F8FAFC] relative">
+                  {/* TAB 1: FULL CASE STUDY (1:1 VERBATIM PART 1 IN BENTO CARDS) */}
+                  {hvActiveTab === 'casestudy' && (
+                    <div className="max-w-5xl mx-auto p-5 sm:p-8 space-y-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C]">
+                            PORTFOLIO CASE STUDY · 1:1 UNEDITED
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setHvActiveTab('prototype')}
+                            className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+                          >
+                            ▶ Launch Live Prototype (v3.4 AA)
+                          </button>
+                        </div>
+
+                        <h3 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight">
+                          Designing a Zero-Cancellation Digital Pre-Admission &amp; Triage Portal for Australian Day Surgery
+                        </h3>
+
+                        <ul className="space-y-2 text-xs sm:text-sm bg-[#F8FAFC] p-4 rounded-xl border border-[#CBD5E1]">
+                          <li><strong>Role:</strong> Senior Product / UX Designer (End-to-End Discovery, Systems Architecture, Prototyping &amp; Accessibility Audit)</li>
+                          <li><strong>Domain:</strong> Australian Private Specialist Healthcare &amp; Day Surgery (<em>Harbourview Specialist &amp; Day Surgery Group</em> — Concept Case Study)</li>
+                          <li><strong>Methodology:</strong> Systems Thinking • Dual-Surface Service Blueprinting • AI-Simulated Clinical SME Validation • WCAG 2.2 AA Accessibility Retrofit</li>
+                          <li><strong>Interactive Prototype:</strong> Included in <strong>Part 4</strong> as a standalone single-file HTML/React application (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">v3.4 — WCAG 2.2 AA</code>).</li>
+                        </ul>
+                      </div>
+
+                      {/* Section 1 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          1. Executive Summary &amp; The Challenge
+                        </h4>
+                        <p>
+                          Private specialist clinics and day surgeries across Australia lose thousands of dollars per theatre session to <strong>morning-of-surgery cancellations</strong>—driven by fragmented 14-page paper pre-admission packets, buried anticoagulant risks, expired 12-month GP referrals, and last-minute private health fund/Medicare claim mismatches.
+                        </p>
+
+                        <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-2.5">
+                          <h5 className="font-jakarta text-base font-bold text-[#0F172A]">
+                            The Strategic Constraint (Why This Project Exists)
+                          </h5>
+                          <p>
+                            Because my current enterprise finance work is protected under strict NDA, I designed this parallel case study to demonstrate <strong>domain-agnostic systems thinking</strong> in a high-stakes, heavily regulated environment. Rather than designing a generic "form," I engineered an end-to-end clinical intake ecosystem governed by real Australian healthcare regulations—<strong>NSQHS Safety Standards, Medicare/DVA billing rules, ECLIPSE Online Eligibility Checking, Australian Privacy Principles (APP), and the 1 July 2026 Medicare Assignment of Benefit (AoB) electronic rules</strong>—validated iteratively through a custom-built <strong>AU Healthcare SME &amp; UX Validator</strong> workflow.
+                          </p>
+                          <p className="text-xs sm:text-sm italic text-slate-600 pt-1">
+                            (Transparency Note: Clinical domain validation was conducted using a custom AI-simulated Australian Clinical Intake SME workflow rather than live hospital staff interviews.)
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Section 2 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          2. Discovery &amp; Research: Uncovering Where Paper &amp; Shallow Forms Fail
+                        </h4>
+                        <p>
+                          I paired a competitive teardown of Australian digital front-door tools (<em>HotDoc, HealthEngine, Altura Preadmit, MasterCare+</em>) with structured domain audits using a custom <strong>AU Healthcare SME skill</strong>.
+                        </p>
+
+                        <div className="font-jakarta font-bold text-base text-[#0F172A] pt-1">
+                          Four Systemic Failures Identified:
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <p className="text-xs sm:text-sm">
+                              <strong>1. The "Data Silo" Trap:</strong> Generic intake forms ask patients to re-type demographics, Medicare details, and medical histories already sitting inside the clinic's Practice Management Software (<code className="font-mono-jb text-xs bg-white px-1 py-0.5 rounded border border-slate-200">Gentu/Genie</code>), creating duplicate records and manual transcription errors for nurses.
+                            </p>
+                          </div>
+                          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <p className="text-xs sm:text-sm">
+                              <strong>2. Buried Clinical Red Flags:</strong> On paper packets, high-risk blood thinners (<em>Apixaban, Warfarin</em>) and iodine/latex allergies sit on Page 9—often discovered by nurses 24 hours before surgery, too late to execute a safe 5-to-7-day cessation protocol.
+                            </p>
+                          </div>
+                          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <p className="text-xs sm:text-sm">
+                              <strong>3. Clinical vs. Financial Disconnect:</strong> Patients receive a surgeon's MBS quote without anaesthetist estimates, private health fund excess verification (ECLIPSE), or explicit <strong>Informed Financial Consent (IFC)</strong>—leading to surprise gaps and morning-of cancellations.
+                            </p>
+                          </div>
+                          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                            <p className="text-xs sm:text-sm">
+                              <strong>4. Premature Fasting &amp; The 48-Hour Blind Spot:</strong> Sending fasting instructions 5 days early causes confusion when theatre lists shift, while clearing a patient at <code className="font-mono-jb text-xs bg-white px-1 py-0.5 rounded border border-slate-200">T-3 Days</code> misses acute infections or new antibiotics started 24 hours before surgery.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Section 3 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          3. Systems Architecture: Dual Surfaces, Not Fragmented Portals
+                        </h4>
+                        <p>
+                          Early architectural validation corrected a common healthcare UX misconception: Australian private clinics do not give nurses and surgeons separate software portals. Instead, the solution splits into <strong>two connected surfaces</strong> backed by a single source of truth (<code className="font-mono-jb text-xs bg-slate-100 px-1.5 py-0.5 rounded">FR-00</code>):
+                        </p>
+
+                        <div className="space-y-3">
+                          <div className="p-4 rounded-xl bg-teal-50/60 border border-teal-200">
+                            <p className="text-xs sm:text-sm">
+                              <strong>Surface 1 — External Patient / Carer SMS Magic-Link Portal (<code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200">390px</code> Mobile-First):</strong> Zero app downloads or passwords. Patients (or authorised carers) review pre-filled PMS records, sign Part B Surgical Consent, execute Informed Financial Consent &amp; 2026 Medicare/DVA AoB, and complete a <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-teal-200">T-1 Day</code> 24-hour health micro-check.
+                            </p>
+                          </div>
+
+                          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-2.5">
+                            <p className="text-xs sm:text-sm">
+                              <strong>Surface 2 — Unified Internal Clinical Portal (Role-Based Views):</strong>
+                            </p>
+                            <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                              <li>
+                                <strong>Chloe Nguyen (Senior Intake RN):</strong> Works inside a progressive 4-section accordion workspace to complete phone-assisted triage, resolve side-by-side <strong>PMS vs. Patient Diff Queues</strong> (human-in-the-loop sync so patient edits never silently overwrite master clinical records), and manage clinical holds.
+                              </li>
+                              <li>
+                                <strong>Dr. Marcus Thorne (Orthopaedic VMO Surgeon):</strong> Logs into the same platform with strict <strong>Role-Based Access Control (RBAC)</strong>—seeing a scannable <strong>Daily Theatre List</strong> for 5-second go/no-go checks and a <strong>Read-Only Pre-Op Governance Drawer</strong> to verify laterality, <code className="font-mono-jb text-xs bg-white px-1 py-0.5 rounded border border-slate-200">AKA</code> aliases, and anticoagulant clearance between cases.
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Section 4 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4 overflow-x-auto">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          4. End-to-End Service Blueprint (<code className="font-mono-jb text-base text-[#0F4C5C]">T-14 Days</code> to <code className="font-mono-jb text-base text-[#0F4C5C]">Day 0</code>)
+                        </h4>
+
+                        <table className="w-full text-left border-collapse min-w-[700px] text-xs sm:text-sm">
+                          <thead>
+                            <tr className="border-b-2 border-slate-200 bg-[#F8FAFC] font-jakarta text-xs font-bold text-[#0F172A]">
+                              <th className="p-3">Stage</th>
+                              <th className="p-3">Timeline</th>
+                              <th className="p-3">Key System &amp; Human Actions</th>
+                              <th className="p-3">Clinical / Regulatory Guardrail</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200 align-top">
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">1. Booking &amp; Part A Lock</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-14 Days</td>
+                              <td className="p-3">Surgeon locks exact procedure &amp; laterality (<em>Left Knee</em>); PMS pulls demographics, Medicare/DVA status, GP referral, and MBS codes.</td>
+                              <td className="p-3"><strong>FR-03 / FR-06:</strong> Prevents patient/RN edits to surgical site; blocks expired 12-month GP referrals early.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">2. Identity, Proxy &amp; <code className="font-mono-jb text-xs">AKA</code> Check</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-12 Days</td>
+                              <td className="p-3">Patient/Carer completes unbundled APP/My Health Record privacy toggles; surname changes (e.g., maiden to married name) trigger <code className="font-mono-jb text-xs">AKA</code> alias retention.</td>
+                              <td className="p-3"><strong>FR-02 / FR-11:</strong> Non-guardian <code className="font-mono-jb text-xs">Carer</code> locks Part B signature for Day-0 ward sign-off; retains maiden name as <code className="font-mono-jb text-xs">AKA</code> for NSQHS 3-point ID &amp; Medicare matching.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">3. Clinical Triage &amp; Safety Gates</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-10 Days</td>
+                              <td className="p-3">Branched anaesthetic/sleep-apnoea screen + mandatory day-surgery escort entry; Chloe completes missing fields via phone triage.</td>
+                              <td className="p-3"><strong>FR-05 / FR-10:</strong> Anticoagulants (<em>Apixaban</em>) or contrast allergies lock booking into <strong>RN Triage Hold</strong> 9 days early.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">4. Unified Billing, ECLIPSE &amp; 2026 AoB</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-7 Days</td>
+                              <td className="p-3">Combines Surgeon + Anaesthetist MBS fees, live ECLIPSE eligibility (<code className="font-mono-jb text-xs">Verified</code> vs. <code className="font-mono-jb text-xs">Pending</code>), DVA Gold zero-gap logic, IFC (<code className="font-mono-jb text-xs">&gt;$0</code>), and 2026 AoB.</td>
+                              <td className="p-3"><strong>FR-01 / FR-07:</strong> Auto-saves partial drafts; prevents false <code className="font-mono-jb text-xs">$0</code> gap quotes if ECLIPSE check is pending.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">5. Human-in-the-Loop PMS Sync</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-3 Days</td>
+                              <td className="p-3">Chloe reviews side-by-side diffs (<code className="font-mono-jb text-xs">PMS</code> vs. <code className="font-mono-jb text-xs">Patient</code>), commits verified updates to master PMS, and clears the 4-pillar readiness bar.</td>
+                              <td className="p-3"><strong>FR-04 / FR-09:</strong> Protects master PMS integrity; 44px Readiness Jump-Bar navigates directly to flagged accordions.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">6. Fasting &amp; 24h Micro-Check</td>
+                              <td className="p-3 font-mono-jb text-xs text-[#0F4C5C] whitespace-nowrap">T-1 Day (2pm)</td>
+                              <td className="p-3">SMS delivers exact Nil-By-Mouth window once theatre order locks + 1-tap <em>"Any health/medication changes?"</em> check.</td>
+                              <td className="p-3"><strong>FR-08:</strong> <em>"Yes"</em> reply auto-downgrades status to <code className="font-mono-jb text-xs">LATE CHANGE</code> and alerts Chloe &amp; Dr. Thorne immediately.</td>
+                            </tr>
+                            <tr>
+                              <td className="p-3 font-bold text-[#0F172A]">7. Day of Admission</td>
+                              <td className="p-3 font-mono-jb text-xs text-emerald-700 font-bold whitespace-nowrap">Day 0</td>
+                              <td className="p-3">Final 3-point ID, fasting, and adult escort check on arrival; ward tablet capture if Carer completed remote intake.</td>
+                              <td className="p-3"><strong>Outcome:</strong> Zero manual transcription and zero morning-of administrative cancellations.</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+
+                      {/* Section 5 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          5. Iterative Design Evolution &amp; Visual QA Highlights
+                        </h4>
+                        <p>
+                          Across four rapid prototyping iterations (<code className="font-mono-jb text-xs bg-slate-100 px-1.5 py-0.5 rounded">v1</code> → <code className="font-mono-jb text-xs bg-slate-100 px-1.5 py-0.5 rounded">v3.4</code>), user-driven critiques and SME QA reshaped the interface:
+                        </p>
+                        <ul className="list-disc pl-5 space-y-2.5 text-xs sm:text-sm">
+                          <li>
+                            <strong>Slashing Cognitive Load (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v1</code> → <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v2</code>):</strong> Early prototypes exposed all 4 form sections and a sticky demo switcher simultaneously. Hiding prototype controls inside a collapsible floating drawer (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Prototype Controls</code>) and collapsing completed sections into <strong>progressive accordions</strong> cut initial visual noise dramatically.
+                          </li>
+                          <li>
+                            <strong>Reclaiming Viewport Height (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v2</code> → <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v3</code>):</strong> Replaced tall, passive overview cards with a <strong>44px Interactive Readiness Jump-Bar</strong>—clicking any pill scrolls to and opens that exact accordion section.
+                          </li>
+                          <li>
+                            <strong>Tablet Ergonomics &amp; RBAC Hardening (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v3.1</code> → <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v3.2</code>):</strong> Visual QA on an iPad viewport caught two critical issues: a leaked role-switch button in the Surgeon's header (removed to preserve AHPRA/NSQHS audit boundaries) and multi-line badge wrapping on the Theatre List (solved by capping status taxonomy at 13 characters with strict <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">whitespace-nowrap</code> rules rather than touch-hostile hover tooltips).
+                          </li>
+                          <li>
+                            <strong>Real-Time Cross-Surface Sync &amp; DVA Support (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">v3.3</code>):</strong> Connected shared state across the Patient Mobile bezel, RN Workspace, and Surgeon Theatre List so mobile submissions, maiden-name <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">AKA</code> updates, and <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">T-1d</code> alerts propagate live—alongside <strong>DVA Gold Card</strong> zero-gap billing routing.
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Section 6 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-emerald-200 shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          6. Retroactive Spotlight: Shifting Accessibility Left (<code className="font-mono-jb text-base text-emerald-700">v3.4</code>)
+                        </h4>
+                        <p>
+                          During pre-build planning, I caught a critical process blind spot: I had placed <strong>WCAG 2.2 AA</strong> compliance inside the Phase 4 Design System handoff rather than embedding it into BRD v1.0. In Australian day surgery—where patients are routinely elderly, visually impaired, or filling out forms one-handed post-injury—accessibility is a clinical safety requirement under the <strong>Australian Disability Discrimination Act (DDA)</strong>, not late-stage polish.
+                        </p>
+                        <p>
+                          I immediately amended the BRD (<strong><code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">FR-13</code></strong>) and executed a full accessibility retrofit (<code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">v3.4</code>):
+                        </p>
+                        <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+                          <li>
+                            <strong>Contrast Hardening:</strong> Upgraded all clinical pills, provenance badges, and action buttons to <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">&gt;= 4.5:1</code> WCAG AA contrast.
+                          </li>
+                          <li>
+                            <strong>Touch Target Enforcement:</strong> Standardized <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">&gt;= 44x44px</code> minimum hit areas across mobile toggles, accordion headers, jump-bar pills, and tablet table rows.
+                          </li>
+                          <li>
+                            <strong>Screen-Reader &amp; Keyboard Semantics:</strong> Added a skip-to-content link, <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">aria-expanded</code> / <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">aria-controls</code> accordion regions, <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">aria-live="polite"</code> status announcements for dynamic clinical holds, explicit <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">&lt;label&gt;</code> bindings, and <code className="font-mono-jb text-xs bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Escape</code> key modal dismissal.
+                          </li>
+                        </ul>
+                      </div>
+
+                      {/* Section 7 */}
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
+                        <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                          7. What's Next: Pre-Build Engineering, API &amp; Clinical Roadmap
+                        </h4>
+                        <ol className="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm">
+                          <li>
+                            <strong>Human-Error &amp; Concurrency Safeguards:</strong> MIMS/AMT clinical dose range validation + a <strong>15-minute immutable "Revert PMS Sync" undo window</strong> in case an RN makes a typo during phone triage, paired with <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">ETag</code> concurrency locks when patient and nurse edit simultaneously.
+                          </li>
+                          <li>
+                            <strong>Services Australia &amp; Insurer API Integration:</strong> Automated <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">T-14 Day</code> <strong>Medicare Online Patient Verification (OPV)</strong>, <strong>Online Veteran Verification (OVV)</strong>, and <strong>ECLIPSE Online Eligibility Checks (OEC)</strong> via <strong>PRODA</strong>—verifying card validity, pre-existing waiting periods, and remaining annual excess/benefit caps <em>before</em> Chloe begins manual triage.
+                          </li>
+                          <li>
+                            <strong>Event-Driven Performance Optimization:</strong> Overnight <strong>Enterprise Patient Verification (EPV)</strong> batch jobs, webhook-driven PMS sync (avoiding polling), Sydney (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">ap-southeast-2</code>) encrypted data residency, and lazy-loaded accordion sub-forms keeping the Patient Mobile Magic-Link bundle under <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">120KB</code> gzipped.
+                          </li>
+                          <li>
+                            <strong>Harbourview Clinical Design System:</strong> Tokenized semantic clinical states (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Verified</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Warning</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Clinical Hold</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">PMS Provenance</code>) built on WCAG 2.2 AA primitives.
+                          </li>
+                          <li>
+                            <strong>Final SME Gate &amp; 2-Week Shadow Pilot:</strong> Pre-sprint acceptance walkthrough followed by a 2-week shadow pilot in Theatre #2 (15–20 cases/week) to benchmark triage time saved before clinic-wide rollout.
+                          </li>
+                        </ol>
+
+                        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                          <button
+                            type="button"
+                            onClick={() => { setHvModalOpen(false); setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                            className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer"
+                          >
+                            Read Part 2: Companion Article →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setHvActiveTab('prototype')}
+                            className="px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs font-semibold transition shadow-2xs cursor-pointer"
+                          >
+                            Open Live Prototype (v3.4 AA) →
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* TAB 2: LIVE PROTOTYPE (NATIVE REACT COMPONENT) */}
+                  {hvActiveTab === 'prototype' && (
+                    <HarbourviewNativePrototype />
+                  )}
+
+                  {/* TAB 3: BRD v2.4 SPECIFICATIONS (1:1 VERBATIM FR-00 TO FR-13) */}
+                  {hvActiveTab === 'brd' && (
+                    <div className="max-w-5xl mx-auto p-5 sm:p-8 space-y-5">
+                      <div className="bg-white p-6 rounded-2xl border border-[#CBD5E1] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                          <span className="font-mono-jb text-[11px] font-bold text-[#0F4C5C] uppercase">PART 3 · 1:1 VERBATIM SPECIFICATION</span>
+                          <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
+                            Final Functional Specification Summary (BRD v2.4)
+                          </h3>
+                        </div>
+                        <input
+                          type="text"
+                          value={brdSearch}
+                          onChange={(e) => setBrdSearch(e.target.value)}
+                          placeholder="Filter FR-00 to FR-13..."
+                          className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-xs text-[#0F172A] w-full sm:w-64 focus:outline-none focus:border-[#0F4C5C]"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {filteredBrd.map((s) => (
+                          <div key={s.id} className="bg-white p-5 rounded-xl border border-[#CBD5E1]">
+                            <div className="flex items-center gap-2 mb-1.5">
+                              <span className="px-2 py-0.5 rounded bg-[#0F4C5C] text-white font-mono-jb text-[11px] font-bold">{s.id}</span>
+                              <h4 className="font-jakarta text-sm font-bold text-[#0F172A]">({s.title})</h4>
+                            </div>
+                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{s.text}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ================================================================= */}
+          {/* 6. SLIDE-OVER DRAWER (ABOUT & RESUME + SECONDARY CASE SUMMARIES)  */}
+          {/* ================================================================= */}
+          {drawerType && (
+            <>
+              <div onClick={() => setDrawerType(null)} className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs z-50" />
+              <aside aria-modal="true" role="dialog" className="fixed top-0 right-0 h-full w-full max-w-2xl bg-white border-l border-[#CBD5E1] shadow-2xl z-50 flex flex-col">
+                <div className="px-6 py-4 border-b border-[#CBD5E1] flex items-center justify-between bg-[#F8FAFC]">
+                  <span className="font-mono-jb text-[11px] font-bold text-[#0F4C5C] uppercase">
+                    {drawerType === 'about' && 'ABOUT // KLARISSE TALACAY'}
+                    {drawerType === 'fintech' && 'NDA SUMMARY // ENTERPRISE FINTECH'}
+                    {drawerType === 'meta' && 'META CASE STUDY // AI & GITHUB PAGES'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setDrawerType(null)}
+                    className="w-8 h-8 rounded-lg bg-white border border-[#CBD5E1] hover:bg-slate-100 text-[#0F172A] flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                    aria-label="Close drawer"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-1">
+                  {drawerType === 'about' && (
+                    <>
+                      <div>
+                        <div className="flex items-center justify-between gap-3 mb-2">
+                          <h2 className="font-jakarta text-2xl font-extrabold text-[#0F172A]">Klarisse Talacay</h2>
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono-jb text-[11px] font-bold">Sydney, Australia</span>
+                        </div>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                          Senior UI/UX &amp; Product Systems Designer untangling high-compliance enterprise finance and regulated Australian healthcare workflows. Experienced in dual-surface systems architecture, RBAC governance, WCAG 2.2 AA accessibility, and AI-assisted rapid prototyping.
+                        </p>
+
+                        <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2">
+                          <div>
+                            <div className="font-mono-jb text-[10px] text-slate-400">DIRECT CONTACT</div>
+                            <div className="font-mono-jb text-xs font-semibold text-[#0F172A]">klarisse.talacay@example.com</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={copyEmail}
+                            className={`px-3.5 py-1.5 rounded-lg text-white font-mono-jb text-[11px] font-semibold transition cursor-pointer ${
+                              copiedEmail ? 'bg-emerald-600' : 'bg-[#0F4C5C] hover:bg-[#0B3945]'
+                            }`}
+                          >
+                            {copiedEmail ? 'Copied ✓' : 'Copy Email'}
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-3 border-t border-slate-200 pt-5">
+                        <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F172A]">Core Experience &amp; Focus</h3>
+                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                          <div className="flex justify-between items-baseline mb-1">
+                            <span className="font-jakarta font-bold text-sm text-[#0F172A]">Senior UI/UX &amp; Product Systems Designer</span>
+                            <span className="font-mono-jb text-[11px] text-slate-500">Sydney, Australia</span>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            End-to-end discovery, systems architecture, RBAC workflows, and WCAG 2.2 AA accessibility across high-compliance enterprise finance (NDA) and Australian day surgery pre-admission systems.
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="border-t border-slate-200 pt-5">
+                        <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F172A] mb-3">Capabilities &amp; Methods</h3>
+                        <div className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]">
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A]">Systems Thinking</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A]">Dual-Surface Service Blueprinting</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A]">RBAC &amp; Enterprise Workflows</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[#0F172A]">WCAG 2.2 AA &amp; DDA</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">AI-Simulated SME &amp; Rapid Prototyping</span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {drawerType === 'fintech' && (
+                    <>
+                      <div>
+                        <h2 className="font-jakarta text-2xl font-extrabold text-[#0F172A] mb-2">
+                          Enterprise Financial Operations Platform (NDA)
+                        </h2>
+                        <p className="text-xs font-mono-jb text-slate-500 mb-4">Sydney, Australia · High-Compliance Enterprise Finance · NDA Protected</p>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                          In my day job, I solve complex, high-compliance enterprise workflows in finance—untangling multi-stakeholder rules, regulatory edge cases, and legacy database constraints across institutional workflows.
+                        </p>
+                      </div>
+                      <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                          <h3 className="font-mono-jb text-xs font-bold text-[#0F4C5C] uppercase mb-1">01 // Systems Architecture Focus</h3>
+                          <ul className="list-disc pl-4 space-y-1.5">
+                            <li><strong>Role-Based Access Control (RBAC):</strong> Separating maker/checker permissions and audit boundaries across unified internal workspaces.</li>
+                            <li><strong>Human-in-the-Loop Data Integrity:</strong> Protecting master legacy records through structured side-by-side diff approval queues before database commits.</li>
+                            <li><strong>Tokenized Design Systems:</strong> Delivering WCAG AA keyboard-accessible, high-density operational tables and progressive disclosure workflows.</li>
+                          </ul>
+                        </div>
+                        <div className="p-4 rounded-xl bg-teal-50/70 border border-teal-200">
+                          <h3 className="font-mono-jb text-xs font-bold text-[#0F4C5C] uppercase mb-1">02 // Parallel Public Demonstration</h3>
+                          <p>Because these financial screens are protected under strict NDA, I architected the <strong>Harbourview Digital Pre-Admission &amp; Triage Portal</strong> to showcase identical systems rigor in Australian healthcare.</p>
+                        </div>
+                      </div>
+                    </>
+                  )}
+
+                  {drawerType === 'meta' && (
+                    <>
+                      <div>
+                        <h2 className="font-jakarta text-2xl font-extrabold text-[#0F172A] mb-2">
+                          Meta Case Study: Designing &amp; Shipping This Portfolio with AI
+                        </h2>
+                        <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                          How early recruiter feedback shaped a 5-concept design experiment into an executive Swiss Bento portfolio—and how it deploys directly to GitHub Pages.
+                        </p>
+                      </div>
+                      <div className="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                          <h3 className="font-mono-jb text-xs font-bold text-[#0F4C5C] uppercase mb-1">01 // Calibrating Positioning (85% Core UX / 15% Weekend Lab)</h3>
+                          <p>Early prototypes gave equal weight to enterprise UI/UX and weekend AI games built with my 9-year-old partner. Calibrating the visual hierarchy placed senior systems leadership front-and-center above the fold while housing the playable Weekend AI Lab behind a clean segmented toggle.</p>
+                        </div>
+                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                          <h3 className="font-mono-jb text-xs font-bold text-[#0F4C5C] uppercase mb-1">02 // Architectural Bento × Multiplayer Figma Cursors</h3>
+                          <p>Combining a clean Swiss Bento grid with live multiplayer Figma cursors (<em>Lead UX</em> and <em>Junior QA · Age 9</em>) and a top-bar <em>Cursors: On / Off</em> switch gives hiring managers full control while celebrating collaborative craft.</p>
+                        </div>
+                        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                          <h3 className="font-mono-jb text-xs font-bold text-[#0F4C5C] uppercase mb-1">03 // Shipping via GitHub Pages &amp; Antigravity</h3>
+                          <p>Packaged as a zero-dependency single-file <code className="font-mono-jb text-xs bg-white px-1 py-0.5 rounded border border-slate-200">index.html</code> pushed directly to GitHub and hosted live on GitHub Pages.</p>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </aside>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<PortfolioApp />);
+  </script>
+</body>
+</html>
