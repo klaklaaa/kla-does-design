@@ -2608,7 +2608,7 @@
                 <h2 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
                   02 // CORE COMPETENCIES &amp; TOOLKIT
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-1.5">
                     <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                       Design Leadership
@@ -2633,42 +2633,44 @@
                       High-fidelity prototyping, design system maintenance, responsive mobile &amp; web design, WCAG 2.2 AA accessibility.
                     </p>
                   </div>
-                  <div className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                  <div className="col-span-1 md:col-span-3 p-4 sm:p-5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
                     <h3 className="font-jakarta text-sm font-bold text-[#0F172A] dark:text-[#F8FAFC]">
                       Toolkit
                     </h3>
-                    {/* Core Design & Delivery Tools */}
-                    <div className="space-y-1.5">
-                      <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Core Design &amp; Delivery</div>
-                      <ul className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]" aria-label="Core design and delivery tools with proficiency">
-                        {[
-                          ['Figma', '9/10', 'Expert'],
-                          ['Confluence', '9/10', 'Expert'],
-                          ['Jira', '8/10', 'Advanced'],
-                          ['Google Analytics', '7/10', 'Proficient'],
-                        ].map(([tool, score, tier]) => (
-                          <li key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155]">
-                            <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{tool}</span>
-                            <span className="text-[#0F4C5C] dark:text-[#2DD4BF]">{score} · {tier}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    {/* AI & Agentic Prototyping Stack */}
-                    <div className="space-y-1.5">
-                      <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-[#FBBF24]">AI &amp; Agentic Prototyping</div>
-                      <ul className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]" aria-label="AI and agentic prototyping tools with proficiency">
-                        {[
-                          ['Gemini', '8.5/10', 'Advanced'],
-                          ['Antigravity', '6/10', 'Growing'],
-                          ['Claude', '6/10', 'Growing'],
-                        ].map(([tool, score, tier]) => (
-                          <li key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
-                            <span className="font-semibold text-amber-950 dark:text-amber-100">{tool}</span>
-                            <span className="text-amber-800 dark:text-[#FBBF24]">{score} · {tier}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                      {/* Core Design & Delivery Tools */}
+                      <div className="space-y-1.5">
+                        <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Core Design &amp; Delivery</div>
+                        <ul className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]" aria-label="Core design and delivery tools with proficiency">
+                          {[
+                            ['Figma', '9/10', 'Expert'],
+                            ['Confluence', '9/10', 'Expert'],
+                            ['Jira', '8/10', 'Advanced'],
+                            ['Google Analytics', '7/10', 'Proficient'],
+                          ].map(([tool, score, tier]) => (
+                            <li key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155]">
+                              <span className="font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{tool}</span>
+                              <span className="text-[#0F4C5C] dark:text-[#2DD4BF]">{score} · {tier}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      {/* AI & Agentic Prototyping Stack */}
+                      <div className="space-y-1.5">
+                        <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:text-[#FBBF24]">AI &amp; Agentic Prototyping</div>
+                        <ul className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]" aria-label="AI and agentic prototyping tools with proficiency">
+                          {[
+                            ['Gemini', '8.5/10', 'Advanced'],
+                            ['Antigravity', '6/10', 'Growing'],
+                            ['Claude', '6/10', 'Growing'],
+                          ].map(([tool, score, tier]) => (
+                            <li key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800">
+                              <span className="font-semibold text-amber-950 dark:text-amber-100">{tool}</span>
+                              <span className="text-amber-800 dark:text-[#FBBF24]">{score} · {tier}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
                   </div>
                 </div>
