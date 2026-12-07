@@ -1661,14 +1661,15 @@
           )}
 
           {/* ================================================================= */}
-          {/* 1. STICKY TOP NAVIGATION BAR                                      */}
+          {/* 1. STICKY TOP NAVIGATION BAR (SIMPLIFIED FOR RECRUITER INTENT)    */}
           {/* ================================================================= */}
           <header className="sticky top-0 z-40 bg-[#F8FAFC]/90 backdrop-blur-xl border-b border-[#CBD5E1]">
-            <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
-              {/* Left: Monogram KT + Klarisse Talacay · Senior UI/UX */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+              {/* Left: Monogram KT + Klarisse Talacay · Senior UI/UX (Home Link) */}
               <button
                 type="button"
                 onClick={() => { setActiveView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                aria-label="Klarisse Talacay — Home"
                 className="flex items-center gap-2.5 text-left group shrink-0 cursor-pointer"
               >
                 <span className="w-8 h-8 rounded-lg bg-[#0F172A] group-hover:bg-[#0F4C5C] text-white font-mono-jb text-xs font-bold flex items-center justify-center transition-colors shadow-2xs">
@@ -1676,143 +1677,75 @@
                 </span>
                 <div className="leading-tight">
                   <span className="font-jakarta text-sm font-bold tracking-tight text-[#0F172A] block">
-                    Klarisse Talacay <span className="text-slate-400 font-medium hidden lg:inline">· Senior UI/UX</span>
+                    Klarisse Talacay <span className="text-slate-400 font-medium hidden sm:inline">· Senior UI/UX</span>
                   </span>
                   <span className="font-mono-jb text-[10px] text-slate-500 hidden sm:block">Sydney, Australia</span>
                 </div>
               </button>
 
-              {/* Center: Contextual Mode Switch (Visible on Overview) */}
-              {activeView === 'overview' && (
-                <div className="hidden md:flex bg-slate-200/80 p-1 rounded-full border border-[#CBD5E1] items-center shadow-inner" role="tablist" aria-label="Overview Mode">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={overviewMode === 'core'}
-                    onClick={() => setOverviewMode('core')}
-                    className={`px-4 py-1 rounded-full text-xs transition-all cursor-pointer ${
-                      overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
-                    }`}
-                  >
-                    Core UX
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={overviewMode === 'ai'}
-                    onClick={() => setOverviewMode('ai')}
-                    className={`px-4 py-1 rounded-full text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
-                      overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
-                    }`}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-[#D97706]"></span>
-                    <span>Weekend AI Lab</span>
-                  </button>
-                </div>
-              )}
-
-              {/* Right: Navigation Tabs + Cursors Toggle */}
+              {/* Right: Clean Text Links (Work, About, Notes) + Subtle Icon-Only Cursor Toggle */}
               <div className="flex items-center gap-1 sm:gap-2">
-                <nav className="flex items-center gap-1" aria-label="Primary Navigation">
-                  <button
-                    type="button"
-                    onClick={() => { setActiveView('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition cursor-pointer ${
-                      activeView === 'overview' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
-                    }`}
-                  >
-                    Overview
-                  </button>
+                <nav className="flex items-center gap-1 sm:gap-2" aria-label="Primary Navigation">
                   <button
                     type="button"
                     onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition flex items-center gap-1.5 cursor-pointer ${
-                      activeView === 'work' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-[13px] transition cursor-pointer ${
+                      activeView === 'work'
+                        ? 'font-semibold text-[#0F172A] bg-slate-200/80'
+                        : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/40'
                     }`}
                   >
-                    <span>Selected Work</span>
-                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">4</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition hidden lg:inline-flex items-center gap-1.5 cursor-pointer ${
-                      activeView === 'writing' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
-                    }`}
-                  >
-                    <span>Writing &amp; Notes</span>
-                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-amber-50 border border-amber-200 text-amber-800 font-bold">2</span>
+                    Work
                   </button>
                   <button
                     type="button"
                     onClick={() => setDrawerType('about')}
-                    className="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50 transition hidden sm:inline-flex cursor-pointer"
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-[13px] transition cursor-pointer ${
+                      drawerType === 'about'
+                        ? 'font-semibold text-[#0F172A] bg-slate-200/80'
+                        : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/40'
+                    }`}
                   >
                     About
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-[13px] transition cursor-pointer ${
+                      activeView === 'writing'
+                        ? 'font-semibold text-[#0F172A] bg-slate-200/80'
+                        : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/40'
+                    }`}
+                  >
+                    Notes
+                  </button>
                 </nav>
+
+                <span className="h-4 w-px bg-slate-300/80 mx-1 hidden sm:inline-block" aria-hidden="true"></span>
 
                 <button
                   type="button"
                   onClick={() => setCursorsOn((c) => !c)}
                   aria-pressed={cursorsOn}
-                  className="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-[#0F172A] border border-[#CBD5E1] font-mono-jb text-[11px] font-semibold shadow-2xs transition flex items-center gap-2 shrink-0 cursor-pointer"
-                  title="Toggle live multiplayer Figma cursors"
+                  aria-label={cursorsOn ? 'Hide live multiplayer Figma cursors' : 'Show live multiplayer Figma cursors'}
+                  title={cursorsOn ? 'Multiplayer cursors: On' : 'Multiplayer cursors: Off'}
+                  className={`relative w-8 h-8 rounded-lg border transition flex items-center justify-center shrink-0 cursor-pointer ${
+                    cursorsOn
+                      ? 'bg-white border-[#CBD5E1] text-[#0F4C5C] hover:bg-slate-100 shadow-2xs'
+                      : 'bg-transparent border-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-200/50'
+                  }`}
                 >
-                  <span className="relative flex h-2 w-2">
-                    {cursorsOn ? (
-                      <>
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F4C5C] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0F4C5C]"></span>
-                      </>
-                    ) : (
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-slate-400"></span>
-                    )}
-                  </span>
-                  <span>{cursorsOn ? 'Cursors: On' : 'Cursors: Off'}</span>
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" />
+                  </svg>
+                  {cursorsOn && (
+                    <span className="absolute top-1.5 right-1.5 flex h-1.5 w-1.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0F4C5C] opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0F4C5C]"></span>
+                    </span>
+                  )}
                 </button>
               </div>
-            </div>
-
-            {/* Mobile Subbar */}
-            <div className="md:hidden border-t border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 flex items-center justify-between gap-2">
-              {activeView === 'overview' && (
-                <div className="bg-slate-200/80 p-1 rounded-full border border-[#CBD5E1] flex items-center flex-1 justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setOverviewMode('core')}
-                    className={`flex-1 py-1 rounded-full text-xs transition-all cursor-pointer ${
-                      overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600'
-                    }`}
-                  >
-                    Core UX
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setOverviewMode('ai')}
-                    className={`flex-1 py-1 rounded-full text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                      overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600'
-                    }`}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-[#D97706]"></span>
-                    <span>Weekend AI Lab</span>
-                  </button>
-                </div>
-              )}
-              <button
-                type="button"
-                onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] shrink-0 cursor-pointer"
-              >
-                Writing
-              </button>
-              <button
-                type="button"
-                onClick={() => setDrawerType('about')}
-                className="px-3 py-1.5 rounded-full bg-white border border-[#CBD5E1] text-xs font-semibold text-[#0F172A] shrink-0 cursor-pointer"
-              >
-                About
-              </button>
             </div>
           </header>
 
@@ -1868,76 +1801,108 @@
                   </div>
                 </section>
 
-                {/* RIGHT DUAL-MODE CARD (5 COLS — FEATURED CASE STUDY vs WEEKEND AI LAB) */}
+                {/* RIGHT DUAL-MODE HERO SHOWCASE CARD (5 COLS — FEATURED CASE STUDY vs WEEKEND AI LAB) */}
                 <aside
                   ref={labCardRef}
                   className={`bento-card lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden ${
                     overviewMode === 'ai' ? 'ring-2 ring-amber-400/70' : ''
                   }`}
                 >
-                  {overviewMode === 'core' ? (
-                    <div className="h-full flex flex-col justify-between">
-                      <div>
-                        <div className="flex items-center justify-between gap-2 mb-3">
-                          <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C]">
-                            FEATURED CASE STUDY
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">
-                            HARBOURVIEW DAY SURGERY
-                          </span>
-                        </div>
+                  {/* Card-Scoped Mode Switch Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
+                    <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C]">
+                      {overviewMode === 'core' ? 'FEATURED CASE STUDY' : 'WEEKEND AI LAB'}
+                    </span>
 
-                        <h2 className="font-jakarta text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug mb-2">
-                          Zero-Cancellation Digital Pre-Admission &amp; Triage Portal
-                        </h2>
-
-                        <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                          Australian Private Specialist Healthcare intake ecosystem governed by NSQHS, Medicare/DVA, ECLIPSE, and 1 July 2026 AoB rules—retrofitted to WCAG 2.2 AA.
-                        </p>
-
-                        {/* 3 Impact Highlights */}
-                        <div className="grid grid-cols-3 gap-2.5 mb-4">
-                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F172A]">Zero-Cancel</div>
-                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">T-14d → Day 0 Blueprint</div>
-                          </div>
-                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F4C5C]">3 Surfaces</div>
-                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">RN, Surgeon VMO &amp; Patient</div>
-                          </div>
-                          <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                            <div className="font-jakarta text-sm sm:text-base font-extrabold text-emerald-700">WCAG 2.2</div>
-                            <div className="text-[11px] text-slate-500 leading-tight mt-0.5">AA &amp; DDA Compliant</div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => openHarbourviewModal('casestudy')}
-                          className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
-                        >
-                          <span>Full Case Study →</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openHarbourviewModal('prototype')}
-                          className="px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#0F4C5C] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                        >
-                          <span>Live Prototype v3.4 ↗</span>
-                        </button>
-                      </div>
+                    <div className="inline-flex bg-slate-200/80 p-0.5 rounded-full border border-[#CBD5E1] items-center shadow-inner" role="tablist" aria-label="Showcase Mode">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={overviewMode === 'core'}
+                        onClick={() => setOverviewMode('core')}
+                        className={`px-3 py-1 rounded-full text-[11px] transition-all cursor-pointer ${
+                          overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                        }`}
+                      >
+                        Core UX
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={overviewMode === 'ai'}
+                        onClick={() => setOverviewMode('ai')}
+                        className={`px-3 py-1 rounded-full text-[11px] transition-all flex items-center gap-1.5 cursor-pointer ${
+                          overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
+                        }`}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#D97706]"></span>
+                        <span>Weekend AI Lab</span>
+                      </button>
                     </div>
-                  ) : (
-                    <WeekendSnackGame
-                      onHighFive={() => {
-                        if (cursorsOn) {
-                          setJuniorPos((prev) => ({ ...prev, msg: 'ship it!' }));
-                        }
-                      }}
-                    />
-                  )}
+                  </div>
+
+                  <div className="flex-1 flex flex-col">
+                    {overviewMode === 'core' ? (
+                      <div className="h-full flex flex-col justify-between">
+                        <div>
+                          <div className="mb-2.5">
+                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">
+                              HARBOURVIEW DAY SURGERY
+                            </span>
+                          </div>
+
+                          <h2 className="font-jakarta text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug mb-2">
+                            Zero-Cancellation Digital Pre-Admission &amp; Triage Portal
+                          </h2>
+
+                          <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                            Australian Private Specialist Healthcare intake ecosystem governed by NSQHS, Medicare/DVA, ECLIPSE, and 1 July 2026 AoB rules—retrofitted to WCAG 2.2 AA.
+                          </p>
+
+                          {/* 3 Impact Highlights */}
+                          <div className="grid grid-cols-3 gap-2.5 mb-4">
+                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F172A]">Zero-Cancel</div>
+                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">T-14d → Day 0 Blueprint</div>
+                            </div>
+                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F4C5C]">3 Surfaces</div>
+                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">RN, Surgeon VMO &amp; Patient</div>
+                            </div>
+                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-emerald-700">WCAG 2.2</div>
+                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">AA &amp; DDA Compliant</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => openHarbourviewModal('casestudy')}
+                            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
+                          >
+                            <span>Full Case Study →</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openHarbourviewModal('prototype')}
+                            className="px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#0F4C5C] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                          >
+                            <span>Live Prototype v3.4 ↗</span>
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <WeekendSnackGame
+                        onHighFive={() => {
+                          if (cursorsOn) {
+                            setJuniorPos((prev) => ({ ...prev, msg: 'ship it!' }));
+                          }
+                        }}
+                      />
+                    )}
+                  </div>
                 </aside>
 
                 {/* BOTTOM ROW: 3 EQUAL BENTO CARDS (4 COLS EACH) */}
