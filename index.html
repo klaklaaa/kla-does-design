@@ -1521,7 +1521,7 @@
       const [activeView, setActiveView] = useState('overview');
       const [overviewMode, setOverviewMode] = useState('core');
       const [cursorsOn, setCursorsOn] = useState(true);
-      const [leadPos, setLeadPos] = useState({ x: '5vw', y: '24vh', msg: '' });
+      const [leadPos, setLeadPos] = useState({ x: '1.2vw', y: '76vh', msg: '' });
       const [juniorPos, setJuniorPos] = useState({ x: '88vw', y: '66vh', msg: '' });
 
       // Harbourview Modal State
@@ -1557,10 +1557,10 @@
       useEffect(() => {
         if (!cursorsOn) return;
         const leadWaypoints = [
-          { x: '5vw', y: '24vh', msg: '' },
-          { x: '6vw', y: '56vh', msg: 'aligned!' },
-          { x: '4vw', y: '74vh', msg: '' },
-          { x: '7vw', y: '38vh', msg: 'WCAG 2.2 AA ✓' }
+          { x: '1.2vw', y: '76vh', msg: '' },
+          { x: '1.5vw', y: '62vh', msg: 'aligned!' },
+          { x: '1vw', y: '84vh', msg: '' },
+          { x: '1.5vw', y: '52vh', msg: 'WCAG 2.2 AA ✓' }
         ];
         const juniorWaypoints = [
           { x: '88vw', y: '66vh', msg: '' },
@@ -1755,10 +1755,10 @@
           {activeView === 'overview' && (
             <main className="view-panel max-w-7xl w-full mx-auto px-4 sm:px-8 py-5 sm:py-7 flex-1 flex flex-col justify-center relative z-20">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-                {/* LEFT HERO CARD (7 COLS) */}
+                {/* LEFT HERO INTRO CARD (7 COLS) */}
                 <section className="bento-card lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
                   <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-4">
+                    <div className="inline-flex items-center gap-2 font-mono-jb text-xs font-semibold text-emerald-800 mb-4">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
@@ -1766,37 +1766,23 @@
                       <span>Senior Product &amp; Systems Designer · Sydney, Australia</span>
                     </div>
 
-                    <h1 className="font-jakarta text-2xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] leading-[1.15] mb-3.5">
+                    <h1 className="font-jakarta text-2xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] leading-[1.15] mb-4">
                       Designing resilient enterprise workflows &amp; scalable design systems for regulated industries.
                     </h1>
 
-                    <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed mb-5 max-w-2xl">
+                    <p className="text-slate-600 text-sm sm:text-[15px] leading-relaxed max-w-2xl">
                       In my day job, I untangle high-compliance enterprise finance workflows protected under NDA. On weekends, I build AI-assisted prototypes and casual games with my 9-year-old partner to sharpen rapid validation and zero-friction UX.
                     </p>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6 font-mono-jb text-[11px]">
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">Enterprise Finance (NDA)</span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">Australian Healthcare Systems</span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">WCAG 2.2 AA &amp; DDA</span>
-                      <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">AI-Simulated SME Workflows</span>
-                    </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                  <div className="pt-6 mt-6 border-t border-slate-100">
                     <button
                       type="button"
                       onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                      className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs flex items-center gap-2 cursor-pointer"
+                      className="inline-flex items-center gap-2 font-jakarta text-sm sm:text-[15px] font-bold text-[#0F4C5C] hover:text-[#0B3945] group cursor-pointer transition"
                     >
-                      <span>Explore Selected Work</span>
-                      <span>→</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openHarbourviewModal('casestudy')}
-                      className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs sm:text-sm font-semibold transition cursor-pointer"
-                    >
-                      Read Harbourview Case Study
+                      <span className="group-hover:underline underline-offset-4">Explore Selected Work</span>
+                      <span className="transition-transform group-hover:translate-x-0.5">→</span>
                     </button>
                   </div>
                 </section>
@@ -1804,22 +1790,39 @@
                 {/* RIGHT DUAL-MODE HERO SHOWCASE CARD (5 COLS — FEATURED CASE STUDY vs WEEKEND AI LAB) */}
                 <aside
                   ref={labCardRef}
-                  className={`bento-card lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden ${
-                    overviewMode === 'ai' ? 'ring-2 ring-amber-400/70' : ''
+                  role={overviewMode === 'core' ? 'button' : undefined}
+                  tabIndex={overviewMode === 'core' ? 0 : undefined}
+                  onClick={overviewMode === 'core' ? () => openHarbourviewModal('casestudy') : undefined}
+                  onKeyDown={overviewMode === 'core' ? (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openHarbourviewModal('casestudy');
+                    }
+                  } : undefined}
+                  className={`bento-card lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden transition-all duration-200 ${
+                    overviewMode === 'ai'
+                      ? 'ring-2 ring-amber-400/70'
+                      : 'cursor-pointer hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 hover:shadow-md group'
                   }`}
                 >
                   {/* Card-Scoped Mode Switch Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-4 border-b border-slate-100">
                     <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C]">
-                      {overviewMode === 'core' ? 'FEATURED CASE STUDY' : 'WEEKEND AI LAB'}
+                      {overviewMode === 'core' ? 'FEATURED' : 'WEEKEND AI LAB'}
                     </span>
 
-                    <div className="inline-flex bg-slate-200/80 p-0.5 rounded-full border border-[#CBD5E1] items-center shadow-inner" role="tablist" aria-label="Showcase Mode">
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => e.stopPropagation()}
+                      className="inline-flex bg-slate-200/80 p-0.5 rounded-full border border-[#CBD5E1] items-center shadow-inner"
+                      role="tablist"
+                      aria-label="Showcase Mode"
+                    >
                       <button
                         type="button"
                         role="tab"
                         aria-selected={overviewMode === 'core'}
-                        onClick={() => setOverviewMode('core')}
+                        onClick={(e) => { e.stopPropagation(); setOverviewMode('core'); }}
                         className={`px-3 py-1 rounded-full text-[11px] transition-all cursor-pointer ${
                           overviewMode === 'core' ? 'font-semibold bg-white text-[#0F172A] shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
                         }`}
@@ -1830,7 +1833,7 @@
                         type="button"
                         role="tab"
                         aria-selected={overviewMode === 'ai'}
-                        onClick={() => setOverviewMode('ai')}
+                        onClick={(e) => { e.stopPropagation(); setOverviewMode('ai'); }}
                         className={`px-3 py-1 rounded-full text-[11px] transition-all flex items-center gap-1.5 cursor-pointer ${
                           overviewMode === 'ai' ? 'font-semibold bg-[#0F172A] text-white shadow-2xs' : 'font-medium text-slate-600 hover:text-[#0F172A]'
                         }`}
@@ -1843,54 +1846,21 @@
 
                   <div className="flex-1 flex flex-col">
                     {overviewMode === 'core' ? (
-                      <div className="h-full flex flex-col justify-between">
+                      <div className="h-full flex flex-col justify-between gap-6">
                         <div>
-                          <div className="mb-2.5">
-                            <span className="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">
-                              HARBOURVIEW DAY SURGERY
-                            </span>
-                          </div>
-
-                          <h2 className="font-jakarta text-lg sm:text-xl font-extrabold text-[#0F172A] leading-snug mb-2">
+                          <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] group-hover:text-[#0F4C5C] leading-snug mb-3 transition-colors">
                             Zero-Cancellation Digital Pre-Admission &amp; Triage Portal
                           </h2>
 
-                          <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                             Australian Private Specialist Healthcare intake ecosystem governed by NSQHS, Medicare/DVA, ECLIPSE, and 1 July 2026 AoB rules—retrofitted to WCAG 2.2 AA.
                           </p>
-
-                          {/* 3 Impact Highlights */}
-                          <div className="grid grid-cols-3 gap-2.5 mb-4">
-                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F172A]">Zero-Cancel</div>
-                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">T-14d → Day 0 Blueprint</div>
-                            </div>
-                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-[#0F4C5C]">3 Surfaces</div>
-                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">RN, Surgeon VMO &amp; Patient</div>
-                            </div>
-                            <div className="p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                              <div className="font-jakarta text-sm sm:text-base font-extrabold text-emerald-700">WCAG 2.2</div>
-                              <div className="text-[11px] text-slate-500 leading-tight mt-0.5">AA &amp; DDA Compliant</div>
-                            </div>
-                          </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-slate-100">
-                          <button
-                            type="button"
-                            onClick={() => openHarbourviewModal('casestudy')}
-                            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
-                          >
-                            <span>Full Case Study →</span>
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => openHarbourviewModal('prototype')}
-                            className="px-3.5 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#0F4C5C] text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                          >
-                            <span>Live Prototype v3.4 ↗</span>
-                          </button>
+                        <div className="flex justify-end">
+                          <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                            Case Study
+                          </span>
                         </div>
                       </div>
                     ) : (
@@ -1905,69 +1875,66 @@
                   </div>
                 </aside>
 
-                {/* BOTTOM ROW: 3 EQUAL BENTO CARDS (4 COLS EACH) */}
-                <div className="bento-card lg:col-span-4 p-5 flex flex-col justify-between">
+                {/* BOTTOM ROW: 3 EQUAL CLICKABLE BENTO CARDS (4 COLS EACH) */}
+                <button
+                  type="button"
+                  onClick={() => openHarbourviewModal('prototype')}
+                  className="bento-card lg:col-span-4 p-6 flex flex-col justify-between gap-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-400/70 hover:shadow-md cursor-pointer group"
+                >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">01 // CORE CAPABILITIES</span>
-                      <span className="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 font-mono-jb text-[10px] font-bold text-[#0F4C5C]">DESIGN SYSTEMS</span>
-                    </div>
-                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
-                      Core Capabilities &amp; Design Systems
+                    <h2 className="font-jakarta text-base font-bold text-[#0F172A] group-hover:text-indigo-700 leading-snug mb-2 transition-colors">
+                      Harbourview v3.4 Clinical &amp; Patient Prototype
                     </h2>
-                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                      Dual-surface service blueprinting, tokenized semantic states, strict RBAC permissions, and WCAG 2.2 AA accessible component primitives.
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Interactive 3-surface WCAG 2.2 AA prototype spanning Patient SMS Magic-Link, Senior Intake RN triage, and VMO Surgeon theatre list.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="font-mono-jb text-[10px] text-slate-400">FR-00 → FR-13 Specs</span>
-                    <button type="button" onClick={() => openHarbourviewModal('brd')} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
-                      Inspect BRD v2.4 →
-                    </button>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-indigo-600 text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Prototype
+                    </span>
                   </div>
-                </div>
+                </button>
 
-                <div className="bento-card lg:col-span-4 p-5 flex flex-col justify-between">
+                <button
+                  type="button"
+                  onClick={() => openArticle('harbourview')}
+                  className="bento-card lg:col-span-4 p-6 flex flex-col justify-between gap-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/80 hover:shadow-md cursor-pointer group"
+                >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">02 // REGULATED DOMAINS</span>
-                      <span className="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 font-mono-jb text-[10px] font-bold text-emerald-800">FINANCE &amp; HEALTH</span>
-                    </div>
-                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
-                      Regulated Domain Experience
+                    <h2 className="font-jakarta text-base font-bold text-[#0F172A] group-hover:text-[#D97706] leading-snug mb-2 transition-colors">
+                      Designing Enterprise Healthcare Under NDA with an AI Clinical SME
                     </h2>
-                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                      Navigating institutional compliance in enterprise finance (NDA) alongside Australian NSQHS, Medicare/DVA, ECLIPSE, and APP privacy rules.
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      How 15-minute coffee-break sprints and a custom AI domain critic surfaced clinical safety, consent, and billing edge cases.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="font-mono-jb text-[10px] text-slate-400">Human-in-the-Loop Sync</span>
-                    <button type="button" onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
-                      View Selected Work →
-                    </button>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-[#D97706] text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Article
+                    </span>
                   </div>
-                </div>
+                </button>
 
-                <div className={`bento-card lg:col-span-4 p-5 flex flex-col justify-between ${overviewMode === 'ai' ? 'ring-1 ring-amber-400/70' : ''}`}>
+                <button
+                  type="button"
+                  onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                  className="bento-card lg:col-span-4 p-6 flex flex-col justify-between gap-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 hover:shadow-md cursor-pointer group"
+                >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-400">03 // AI-ASSISTED CRAFT</span>
-                      <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 font-mono-jb text-[10px] font-semibold text-amber-800">AI SME + QA</span>
-                    </div>
-                    <h2 className="font-jakarta text-sm sm:text-base font-bold text-[#0F172A] mb-1">
-                      AI-Assisted Design Workflow
+                    <h2 className="font-jakarta text-base font-bold text-[#0F172A] group-hover:text-[#0F4C5C] leading-snug mb-2 transition-colors">
+                      Enterprise Finance Systems &amp; Design Architecture
                     </h2>
-                    <p className="text-xs text-slate-600 leading-relaxed mb-3">
-                      Pairing custom AI domain critics with 15-minute coffee-break sprints and human tablet QA to ship runnable prototypes fast.
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      NDA-protected institutional finance workflows, maker/checker RBAC governance, and scalable enterprise design systems.
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-                    <span className="font-mono-jb text-[10px] text-slate-400">Coffee-Break Sprints</span>
-                    <button type="button" onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer">
-                      Read Companion Article →
-                    </button>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Case Study
+                    </span>
                   </div>
-                </div>
+                </button>
               </div>
             </main>
           )}
@@ -2017,91 +1984,72 @@
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* FLAGSHIP CARD #1: HARBOURVIEW SPECIALIST & DAY SURGERY GROUP */}
                 {(workFilter === 'all' || workFilter === 'healthcare') && (
-                  <article className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col lg:flex-row gap-6 justify-between border-teal-300">
-                    <div className="lg:w-7/12 flex flex-col justify-between">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px] mb-3">
-                          <span className="px-2.5 py-0.5 rounded bg-[#0F4C5C] text-white font-bold">FLAGSHIP CASE STUDY · 1:1 VERBATIM</span>
-                          <span className="px-2.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">v3.4 — WCAG 2.2 AA</span>
-                          <span className="text-slate-500">AUSTRALIAN PRIVATE DAY SURGERY</span>
-                        </div>
-
-                        <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-2.5">
-                          Harbourview Specialist &amp; Day Surgery Group — Designing a Zero-Cancellation Digital Pre-Admission &amp; Triage Portal for Australian Day Surgery
-                        </h2>
-
-                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                          End-to-end discovery, systems architecture, 7-stage service blueprinting (<span className="font-mono-jb text-xs">T-14 Days</span> to <span className="font-mono-jb text-xs">Day 0</span>), BRD v2.4 specifications (<span className="font-mono-jb text-xs">FR-00</span> – <span className="font-mono-jb text-xs">FR-13</span>), and runnable multi-surface React prototype validated through a custom AU Healthcare SME &amp; UX Validator workflow.
-                        </p>
-
-                        <div className="flex flex-wrap gap-1.5 mb-5 font-mono-jb text-[11px] text-slate-600">
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">NSQHS Safety Standards</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Medicare / DVA / ECLIPSE</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">1 July 2026 Medicare AoB</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">WCAG 2.2 AA &amp; DDA</span>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => openHarbourviewModal('casestudy')}
-                          className="px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer"
-                        >
-                          1. Full Case Study (1:1) →
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openHarbourviewModal('prototype')}
-                          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
-                        >
-                          <span>▶ 2. Live Prototype (v3.4 AA)</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openHarbourviewModal('brd')}
-                          className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] font-mono-jb text-xs font-semibold transition cursor-pointer"
-                        >
-                          3. BRD v2.4 Specs
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="lg:w-5/12 p-5 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col justify-between">
-                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80">
-                        <span className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase">DUAL SURFACES · SINGLE SOURCE OF TRUTH (FR-00)</span>
-                      </div>
-
-                      <div className="space-y-2.5 text-xs">
-                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
-                            <span className="font-bold text-[#0F4C5C]">SURFACE 1 // PATIENT / CARER SMS MAGIC-LINK</span>
-                            <span className="text-slate-400">390px Mobile-First</span>
+                  <article className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col gap-6 border-teal-300/80">
+                    <div className="flex flex-col lg:flex-row gap-6 justify-between">
+                      <div className="lg:w-7/12 flex flex-col justify-between">
+                        <div>
+                          <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] mb-2.5">
+                            FLAGSHIP · AUSTRALIAN PRIVATE DAY SURGERY · v3.4 WCAG 2.2 AA
                           </div>
-                          <p className="text-slate-600 text-[11px]">Zero app downloads or passwords. Pre-filled PMS records, Part B Surgical Consent, IFC &amp; 2026 Medicare/DVA AoB, plus T-1d (2:00 PM) 24h micro-check.</p>
+
+                          <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-3">
+                            Harbourview Specialist &amp; Day Surgery Group — Designing a Zero-Cancellation Digital Pre-Admission &amp; Triage Portal for Australian Day Surgery
+                          </h2>
+
+                          <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                            End-to-end discovery, systems architecture, 7-stage service blueprinting (<span className="font-mono-jb text-xs">T-14 Days</span> to <span className="font-mono-jb text-xs">Day 0</span>), BRD v2.4 specifications (<span className="font-mono-jb text-xs">FR-00</span> – <span className="font-mono-jb text-xs">FR-13</span>), and runnable multi-surface React prototype validated through a custom AU Healthcare SME &amp; UX Validator workflow.
+                          </p>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
-                            <span className="font-bold text-[#0F172A]">SURFACE 2 // UNIFIED INTERNAL CLINICAL PORTAL</span>
-                            <span className="text-rose-700 font-bold">Strict RBAC</span>
-                          </div>
-                          <p className="text-slate-600 text-[11px]"><strong>Chloe Nguyen (Senior Intake RN):</strong> 4-section accordions, PMS vs. Patient Diff Queues &amp; Apixaban holds. <strong>Dr. Marcus Thorne (VMO):</strong> Daily Theatre List &amp; Read-Only Pre-Op Drawer.</p>
+                        <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                          <button
+                            type="button"
+                            onClick={() => openHarbourviewModal('casestudy')}
+                            className="px-4 py-2 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer"
+                          >
+                            Full Case Study (1:1) →
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openHarbourviewModal('prototype')}
+                            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <span>▶ Live Prototype (v3.4 AA)</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openHarbourviewModal('brd')}
+                            className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] font-mono-jb text-xs font-semibold transition cursor-pointer"
+                          >
+                            BRD v2.4 Specs
+                          </button>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-200/80 text-center font-mono-jb">
-                        <div>
-                          <div className="text-sm font-extrabold text-[#0F172A]">7 Stages</div>
-                          <div className="text-[10px] text-slate-500">T-14d → Day 0</div>
+                      <div className="lg:w-5/12 flex flex-col justify-between gap-4 lg:pl-6 lg:border-l lg:border-slate-100">
+                        <div className="space-y-3 text-xs">
+                          <div>
+                            <div className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase mb-1">
+                              SURFACE 1 // PATIENT / CARER SMS MAGIC-LINK
+                            </div>
+                            <p className="text-slate-600 leading-relaxed">Zero app downloads or passwords. Pre-filled PMS records, Part B Surgical Consent, IFC &amp; 2026 Medicare/DVA AoB, plus T-1d (2:00 PM) 24h micro-check.</p>
+                          </div>
+
+                          <div className="pt-3 border-t border-slate-100">
+                            <div className="font-mono-jb text-[10px] font-bold text-[#0F172A] uppercase mb-1">
+                              SURFACE 2 // UNIFIED INTERNAL CLINICAL PORTAL (RBAC)
+                            </div>
+                            <p className="text-slate-600 leading-relaxed"><strong>Chloe Nguyen (Senior Intake RN):</strong> 4-section accordions, PMS vs. Patient Diff Queues &amp; Apixaban holds. <strong>Dr. Marcus Thorne (VMO):</strong> Daily Theatre List &amp; Read-Only Pre-Op Drawer.</p>
+                          </div>
                         </div>
-                        <div>
-                          <div className="text-sm font-extrabold text-[#0F4C5C]">14 Rules</div>
-                          <div className="text-[10px] text-slate-500">FR-00 → FR-13</div>
-                        </div>
-                        <div>
-                          <div className="text-sm font-extrabold text-emerald-700">4 Presets</div>
-                          <div className="text-[10px] text-slate-500">Live v3.4 States</div>
+
+                        <div className="flex items-center justify-between pt-3 border-t border-slate-100">
+                          <span className="font-mono-jb text-[11px] text-slate-500">
+                            7 Stages · 14 Rules (FR-00–13) · 4 Live States
+                          </span>
+                          <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white font-mono-jb text-[10px] font-semibold tracking-wide shrink-0">
+                            Case Study
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -2110,172 +2058,108 @@
 
                 {/* FEATURED WORK ARTICLE #2: DUAL-STAGE AI DESIGN OPERATING MODEL */}
                 {(workFilter === 'all' || workFilter === 'ai-ops') && (
-                  <article className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col lg:flex-row gap-6 justify-between border-amber-300/90">
+                  <button
+                    type="button"
+                    onClick={() => openArticle('ai-design-operating-model')}
+                    className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col lg:flex-row gap-6 justify-between text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-400/80 hover:shadow-md cursor-pointer group"
+                  >
                     <div className="lg:w-7/12 flex flex-col justify-between">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px] mb-3">
-                          <span className="px-2.5 py-0.5 rounded bg-[#0F172A] text-white font-bold">WORK ARTICLE · AI DESIGNOPS</span>
-                          <span className="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">$0 NEW SPEND</span>
-                          <span className="text-slate-500">6 PRODUCT DESIGNERS</span>
+                        <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#D97706] mb-2.5">
+                          AI DESIGNOPS · 6 PRODUCT DESIGNERS · $0 NEW SPEND
                         </div>
 
-                        <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-2.5">
+                        <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] group-hover:text-[#D97706] leading-tight mb-3 transition-colors">
                           How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
                         </h2>
 
-                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                        <p className="text-sm text-slate-600 leading-relaxed">
                           Auditing delivery bottlenecks across <strong>Pre-Contract Discovery</strong> and <strong>Post-Contract DBT (Design, Build, Test)</strong>, proving a 100% self-hosted Figma MCP + Claude Code prototype workflow, and packaging a <strong>4-Skill AI Operating Model</strong> backed by explicit Ways of Working (WoW) governance charters.
                         </p>
+                      </div>
+                    </div>
 
-                        <div className="flex flex-wrap gap-1.5 mb-5 font-mono-jb text-[11px] text-slate-600">
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">AI DesignOps</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Figma MCP</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Claude Code</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Playwright</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Design Governance</span>
-                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Zero-Spend Innovation</span>
+                    <div className="lg:w-5/12 flex flex-col justify-between gap-4 lg:pl-6 lg:border-l lg:border-slate-100">
+                      <div className="space-y-3 text-xs">
+                        <div>
+                          <div className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase mb-1">
+                            TRACK A // PRE-CONTRACT DISCOVERY
+                          </div>
+                          <p className="text-slate-600 leading-relaxed"><strong>rapid-prototype-builder</strong> (Discovery Mode) &amp; <strong>war-room-wireframer</strong> for live auto-layout Figma wireframes and estimation tags.</p>
+                        </div>
+
+                        <div className="pt-3 border-t border-slate-100">
+                          <div className="font-mono-jb text-[10px] font-bold text-[#0F172A] uppercase mb-1">
+                            TRACK B // POST-CONTRACT DBT (WOW GOVERNED)
+                          </div>
+                          <p className="text-slate-600 leading-relaxed"><strong>pre-peer-design-critique</strong>, <strong>rapid-prototype-builder</strong> (E2E Validation), and <strong>design-qa-auditor</strong> (Figma MCP + Playwright diff).</p>
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => openArticle('ai-design-operating-model')}
-                          className="px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer"
-                        >
-                          Read Full Work Article →
-                        </button>
+                      <div className="flex items-center justify-between pt-3 border-t border-slate-100">
                         <span className="font-mono-jb text-[11px] text-slate-500">
-                          Role: Lead / Senior Product Designer · Writing &amp; Notes / Weekend AI Lab
+                          50–60% Scoping · 2–3x Critique · 70–80% Prototyping
+                        </span>
+                        <span className="px-2.5 py-1 rounded-md bg-[#D97706] text-white font-mono-jb text-[10px] font-semibold tracking-wide shrink-0">
+                          Article
                         </span>
                       </div>
                     </div>
-
-                    <div className="lg:w-5/12 p-5 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col justify-between">
-                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80">
-                        <span className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase">4-SKILL OPERATING MODEL · DUAL-STAGE DELIVERY</span>
-                      </div>
-
-                      <div className="space-y-2.5 text-xs">
-                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
-                            <span className="font-bold text-[#0F4C5C]">TRACK A // PRE-CONTRACT DISCOVERY</span>
-                            <span className="text-amber-800 font-bold">60–90s Scoping</span>
-                          </div>
-                          <p className="text-slate-600 text-[11px]"><strong>rapid-prototype-builder</strong> (Discovery Mode) &amp; <strong>war-room-wireframer</strong> for live auto-layout Figma wireframes and estimation tags.</p>
-                        </div>
-
-                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
-                            <span className="font-bold text-[#0F172A]">TRACK B // POST-CONTRACT DBT</span>
-                            <span className="text-emerald-700 font-bold">WoW Governed</span>
-                          </div>
-                          <p className="text-slate-600 text-[11px]"><strong>pre-peer-design-critique</strong>, <strong>rapid-prototype-builder</strong> (E2E Validation), and <strong>design-qa-auditor</strong> (Figma MCP + Playwright diff).</p>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-2.5 border-t border-slate-200/80 text-center font-mono-jb">
-                        <div>
-                          <div className="text-xs font-extrabold text-[#0F172A]">50–60%</div>
-                          <div className="text-[10px] text-slate-500">Scoping Faster</div>
-                        </div>
-                        <div>
-                          <div className="text-xs font-extrabold text-[#0F4C5C]">2–3x</div>
-                          <div className="text-[10px] text-slate-500">Critique Volume</div>
-                        </div>
-                        <div>
-                          <div className="text-xs font-extrabold text-emerald-700">70–80%</div>
-                          <div className="text-[10px] text-slate-500">Prototyping</div>
-                        </div>
-                        <div>
-                          <div className="text-xs font-extrabold text-amber-800">~60%</div>
-                          <div className="text-[10px] text-slate-500">QA Cycles</div>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
+                  </button>
                 )}
 
-                {/* CARD #2: ENTERPRISE FINANCIAL OPERATIONS PLATFORM (NDA) */}
+                {/* CARD #3: ENTERPRISE FINANCIAL OPERATIONS PLATFORM (NDA) */}
                 {(workFilter === 'all' || workFilter === 'fintech') && (
-                  <article className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setDrawerType('fintech')}
+                    className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 hover:shadow-md cursor-pointer group"
+                  >
                     <div>
-                      <div className="flex items-center justify-between gap-2 font-mono-jb text-[11px] text-slate-500 mb-3">
-                        <span>02 // ENTERPRISE FINTECH</span>
-                        <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold">NDA SUMMARY</span>
+                      <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        ENTERPRISE FINTECH · NDA SUMMARY
                       </div>
-
-                      <div className="mb-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                        <div className="flex items-center justify-between font-mono-jb text-[10px] text-slate-500 mb-2">
-                          <span>HIGH-COMPLIANCE ENTERPRISE WORKFLOWS</span>
-                          <span className="text-emerald-700 font-bold">AUDIT &amp; RBAC</span>
-                        </div>
-                        <div className="grid grid-cols-3 gap-2 font-mono-jb text-[10px] text-center">
-                          <div className="p-2 rounded bg-white border border-slate-200 text-slate-700">1. Multi-Role Intake</div>
-                          <div className="p-2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">2. Diff &amp; Approval</div>
-                          <div className="p-2 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">3. Immutable Audit</div>
-                        </div>
-                      </div>
-
-                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] mb-2">
+                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] group-hover:text-[#0F4C5C] mb-2 transition-colors">
                         Enterprise Financial Operations Platform (NDA)
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                         Solving complex, high-compliance enterprise workflows in finance—designing role-based approval matrices, human-in-the-loop reconciliation queues, and legacy database integration patterns protected under strict NDA.
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                      <div className="flex flex-wrap gap-1.5 font-mono-jb text-[10px] text-slate-500">
-                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">RBAC Governance</span>
-                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">Legacy Data Integrity</span>
-                      </div>
-                      <button type="button" onClick={() => setDrawerType('fintech')} className="text-xs font-semibold text-[#0F4C5C] hover:underline shrink-0 cursor-pointer">
-                        View NDA Summary →
-                      </button>
+                    <div className="flex justify-end">
+                      <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                        Case Study
+                      </span>
                     </div>
-                  </article>
+                  </button>
                 )}
 
-                {/* CARD #3: META CASE STUDY */}
+                {/* CARD #4: META CASE STUDY */}
                 {(workFilter === 'all' || workFilter === 'meta') && (
-                  <article className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setDrawerType('meta')}
+                    className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 hover:shadow-md cursor-pointer group"
+                  >
                     <div>
-                      <div className="flex items-center justify-between gap-2 font-mono-jb text-[11px] text-slate-500 mb-3">
-                        <span>03 // META CASE STUDY</span>
-                        <span className="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">AI &amp; GITHUB PAGES</span>
+                      <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+                        META CASE STUDY · AI &amp; GITHUB PAGES
                       </div>
-
-                      <div className="mb-4 p-4 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
-                        <div className="flex items-center justify-between font-mono-jb text-[10px] text-slate-500 mb-2">
-                          <span>PORTFOLIO INFORMATION ARCHITECTURE</span>
-                          <span className="text-[#0F4C5C] font-bold">5 CONCEPTS → 1 HYBRID</span>
-                        </div>
-                        <div className="flex items-center justify-between gap-2 font-mono-jb text-[10px]">
-                          <div className="flex-1 p-2 rounded bg-white border border-slate-200 text-slate-700">Architectural Bento</div>
-                          <span className="text-slate-400">+</span>
-                          <div className="flex-1 p-2 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">Multiplayer Figma Cursors</div>
-                        </div>
-                      </div>
-
-                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] mb-2">
+                      <h2 className="font-jakarta text-xl font-bold text-[#0F172A] group-hover:text-[#0F4C5C] mb-2 transition-colors">
                         Meta Case Study: Designing &amp; Shipping This Portfolio with AI
                       </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                        How early recruiter feedback reshaped a 5-concept exploration into an executive Swiss Bento portfolio—blending senior enterprise authority with a top-bar mode switch, live Figma cursors, and a GitHub Pages deployment pipeline.
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        How early recruiter feedback reshaped a 5-concept exploration into an executive Swiss Bento portfolio—blending senior enterprise authority with a card-scoped mode switch, live Figma cursors, and a GitHub Pages deployment pipeline.
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-4 border-t border-slate-100">
-                      <div className="flex flex-wrap gap-1.5 font-mono-jb text-[10px] text-slate-500">
-                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">85/15 Positioning</span>
-                        <span className="px-2 py-0.5 rounded bg-[#F8FAFC] border border-[#CBD5E1]">Zero-Build Single File</span>
-                      </div>
-                      <button type="button" onClick={() => setDrawerType('meta')} className="text-xs font-semibold text-[#0F4C5C] hover:underline shrink-0 cursor-pointer">
-                        Read Meta Case Study →
-                      </button>
+                    <div className="flex justify-end">
+                      <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white font-mono-jb text-[10px] font-semibold tracking-wide">
+                        Case Study
+                      </span>
                     </div>
-                  </article>
+                  </button>
                 )}
               </div>
             </section>
