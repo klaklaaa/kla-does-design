@@ -1532,6 +1532,9 @@
       // Selected Work Filter
       const [workFilter, setWorkFilter] = useState('all');
 
+      // Active Writing & Notes Article ('ai-design-operating-model' | 'harbourview')
+      const [activeArticle, setActiveArticle] = useState('ai-design-operating-model');
+
       // Secondary Slide-over Drawer ('about' | 'fintech' | 'meta' | null)
       const [drawerType, setDrawerType] = useState(null);
       const [copiedEmail, setCopiedEmail] = useState(false);
@@ -1591,6 +1594,12 @@
       const openHarbourviewModal = (tab = 'casestudy') => {
         setHvActiveTab(tab);
         setHvModalOpen(true);
+      };
+
+      const openArticle = (slug = 'ai-design-operating-model') => {
+        setActiveArticle(slug);
+        setActiveView('writing');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
       const filteredBrd = useMemo(() => {
@@ -1722,16 +1731,17 @@
                     }`}
                   >
                     <span>Selected Work</span>
-                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">3</span>
+                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-teal-50 border border-teal-200 text-[#0F4C5C] font-bold">4</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => { setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition hidden lg:inline-flex items-center cursor-pointer ${
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition hidden lg:inline-flex items-center gap-1.5 cursor-pointer ${
                       activeView === 'writing' ? 'font-semibold bg-slate-200/90 text-[#0F172A]' : 'font-medium text-slate-600 hover:text-[#0F172A] hover:bg-slate-200/50'
                     }`}
                   >
-                    Writing &amp; Notes
+                    <span>Writing &amp; Notes</span>
+                    <span className="font-mono-jb text-[10px] px-1.5 py-0.2 rounded bg-amber-50 border border-amber-200 text-amber-800 font-bold">2</span>
                   </button>
                   <button
                     type="button"
@@ -2011,14 +2021,15 @@
                     Enterprise Systems, Regulated Healthcare &amp; AI Craft
                   </h1>
                   <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
-                    Inspect the complete, unedited Harbourview Specialist &amp; Day Surgery Group case study, test the live v3.4 WCAG 2.2 AA prototype, or review NDA-protected enterprise FinTech architecture.
+                    Inspect the complete, unedited Harbourview Specialist &amp; Day Surgery Group case study, explore the Dual-Stage AI Design Operating Model, or review NDA-protected enterprise FinTech architecture.
                   </p>
                 </div>
 
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter case studies">
                   {[
-                    { id: 'all', label: 'All Work (3)' },
+                    { id: 'all', label: 'All Work (4)' },
                     { id: 'healthcare', label: 'Healthcare Systems' },
+                    { id: 'ai-ops', label: 'AI DesignOps' },
                     { id: 'fintech', label: 'Enterprise FinTech (NDA)' },
                     { id: 'meta', label: 'Meta Case Study' }
                   ].map((f) => (
@@ -2132,6 +2143,94 @@
                   </article>
                 )}
 
+                {/* FEATURED WORK ARTICLE #2: DUAL-STAGE AI DESIGN OPERATING MODEL */}
+                {(workFilter === 'all' || workFilter === 'ai-ops') && (
+                  <article className="bento-card lg:col-span-12 p-6 sm:p-8 flex flex-col lg:flex-row gap-6 justify-between border-amber-300/90">
+                    <div className="lg:w-7/12 flex flex-col justify-between">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 font-mono-jb text-[11px] mb-3">
+                          <span className="px-2.5 py-0.5 rounded bg-[#0F172A] text-white font-bold">WORK ARTICLE · AI DESIGNOPS</span>
+                          <span className="px-2.5 py-0.5 rounded bg-amber-50 border border-amber-200 text-amber-900 font-bold">$0 NEW SPEND</span>
+                          <span className="text-slate-500">6 PRODUCT DESIGNERS</span>
+                        </div>
+
+                        <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] leading-tight mb-2.5">
+                          How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
+                        </h2>
+
+                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                          Auditing delivery bottlenecks across <strong>Pre-Contract Discovery</strong> and <strong>Post-Contract DBT (Design, Build, Test)</strong>, proving a 100% self-hosted Figma MCP + Claude Code prototype workflow, and packaging a <strong>4-Skill AI Operating Model</strong> backed by explicit Ways of Working (WoW) governance charters.
+                        </p>
+
+                        <div className="flex flex-wrap gap-1.5 mb-5 font-mono-jb text-[11px] text-slate-600">
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">AI DesignOps</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Figma MCP</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Claude Code</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Playwright</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Design Governance</span>
+                          <span className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1]">Zero-Spend Innovation</span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => openArticle('ai-design-operating-model')}
+                          className="px-5 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs sm:text-sm font-semibold transition shadow-2xs cursor-pointer"
+                        >
+                          Read Full Work Article →
+                        </button>
+                        <span className="font-mono-jb text-[11px] text-slate-500">
+                          Role: Lead / Senior Product Designer · Writing &amp; Notes / Weekend AI Lab
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="lg:w-5/12 p-5 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] flex flex-col justify-between">
+                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80">
+                        <span className="font-mono-jb text-[10px] font-bold text-[#0F4C5C] uppercase">4-SKILL OPERATING MODEL · DUAL-STAGE DELIVERY</span>
+                      </div>
+
+                      <div className="space-y-2.5 text-xs">
+                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
+                            <span className="font-bold text-[#0F4C5C]">TRACK A // PRE-CONTRACT DISCOVERY</span>
+                            <span className="text-amber-800 font-bold">60–90s Scoping</span>
+                          </div>
+                          <p className="text-slate-600 text-[11px]"><strong>rapid-prototype-builder</strong> (Discovery Mode) &amp; <strong>war-room-wireframer</strong> for live auto-layout Figma wireframes and estimation tags.</p>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                          <div className="flex items-center justify-between font-mono-jb text-[10px] mb-1">
+                            <span className="font-bold text-[#0F172A]">TRACK B // POST-CONTRACT DBT</span>
+                            <span className="text-emerald-700 font-bold">WoW Governed</span>
+                          </div>
+                          <p className="text-slate-600 text-[11px]"><strong>pre-peer-design-critique</strong>, <strong>rapid-prototype-builder</strong> (E2E Validation), and <strong>design-qa-auditor</strong> (Figma MCP + Playwright diff).</p>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-2.5 border-t border-slate-200/80 text-center font-mono-jb">
+                        <div>
+                          <div className="text-xs font-extrabold text-[#0F172A]">50–60%</div>
+                          <div className="text-[10px] text-slate-500">Scoping Faster</div>
+                        </div>
+                        <div>
+                          <div className="text-xs font-extrabold text-[#0F4C5C]">2–3x</div>
+                          <div className="text-[10px] text-slate-500">Critique Volume</div>
+                        </div>
+                        <div>
+                          <div className="text-xs font-extrabold text-emerald-700">70–80%</div>
+                          <div className="text-[10px] text-slate-500">Prototyping</div>
+                        </div>
+                        <div>
+                          <div className="text-xs font-extrabold text-amber-800">~60%</div>
+                          <div className="text-[10px] text-slate-500">QA Cycles</div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                )}
+
                 {/* CARD #2: ENTERPRISE FINANCIAL OPERATIONS PLATFORM (NDA) */}
                 {(workFilter === 'all' || workFilter === 'fintech') && (
                   <article className="bento-card lg:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
@@ -2218,10 +2317,298 @@
           )}
 
           {/* ================================================================= */}
-          {/* 4. VIEW 3: WRITING & NOTES (PART 2 COMPANION ARTICLE 1:1 VERBATIM) */}
+          {/* 4. VIEW 3: WRITING & NOTES (WORK ARTICLES & COMPANION NOTES)      */}
           {/* ================================================================= */}
           {activeView === 'writing' && (
-            <section className="view-panel max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20">
+            <section className="view-panel max-w-4xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20 space-y-6">
+              {/* Article Switcher */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist" aria-label="Select Article">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeArticle === 'ai-design-operating-model'}
+                  onClick={() => setActiveArticle('ai-design-operating-model')}
+                  className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
+                    activeArticle === 'ai-design-operating-model'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:border-slate-400'
+                  }`}
+                >
+                  <div className={`font-mono-jb text-[10px] font-bold uppercase tracking-wider mb-1 ${activeArticle === 'ai-design-operating-model' ? 'text-amber-300' : 'text-[#0F4C5C]'}`}>
+                    01 // AI DESIGNOPS · $0 NEW SPEND
+                  </div>
+                  <div className="font-jakarta text-sm font-bold leading-snug">
+                    Dual-Stage AI Operating Model for a 6-Person Design Team
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeArticle === 'harbourview'}
+                  onClick={() => setActiveArticle('harbourview')}
+                  className={`text-left p-4 rounded-2xl border transition cursor-pointer ${
+                    activeArticle === 'harbourview'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                      : 'bg-white text-[#0F172A] border-[#CBD5E1] hover:border-slate-400'
+                  }`}
+                >
+                  <div className={`font-mono-jb text-[10px] font-bold uppercase tracking-wider mb-1 ${activeArticle === 'harbourview' ? 'text-teal-300' : 'text-[#0F4C5C]'}`}>
+                    02 // COMPANION ARTICLE · HEALTHCARE SME
+                  </div>
+                  <div className="font-jakarta text-sm font-bold leading-snug">
+                    Designing an Enterprise Healthcare Portal Under NDA
+                  </div>
+                </button>
+              </div>
+
+              {/* ARTICLE 1: DUAL-STAGE AI DESIGN OPERATING MODEL */}
+              {activeArticle === 'ai-design-operating-model' && (
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 pb-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] font-bold">
+                      <span>WRITING &amp; NOTES / WEEKEND AI LAB · WORK ARTICLE</span>
+                      <button
+                        type="button"
+                        onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                        className="px-3 py-1 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-[#CBD5E1] text-[#0F172A] transition cursor-pointer"
+                      >
+                        ← Back to Selected Work
+                      </button>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] leading-tight">
+                      How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
+                    </h1>
+
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-jb text-[11px] text-slate-500">
+                      <span><strong className="text-[#0F172A]">Role:</strong> Lead / Senior Product Designer</span>
+                      <span>·</span>
+                      <span><strong className="text-[#0F172A]">Team Size:</strong> 6 Product Designers</span>
+                    </div>
+
+                    <div className="flex flex-wrap gap-1.5 font-mono-jb text-[11px]">
+                      {['AI DesignOps', 'Figma MCP', 'Claude Code', 'Playwright', 'Design Governance', 'Zero-Spend Innovation'].map((tag) => (
+                        <span key={tag} className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-slate-700 font-medium">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A]">50–60% Faster</div>
+                        <div className="font-mono-jb text-[10px] text-slate-500 mt-0.5 uppercase">Scoping Wireframes</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C]">2–3x Increase</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 mt-0.5 uppercase">Critique Throughput</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800">70–80% Faster</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 mt-0.5 uppercase">Interactive Prototyping</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900">~60% Faster</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 mt-0.5 uppercase">Visual QA Cycles</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p>
+                    A few months ago, leadership issued a direct challenge: <strong>our design team was lagging behind the rest of the organization on AI innovation, and we needed a concrete plan to close the gap.</strong>
+                  </p>
+
+                  <p>
+                    When most design teams hear <em>"we need to adopt AI,"</em> the default reaction is a scattered collection of personal prompt lists, random plug-ins, or shiny new SaaS subscriptions that stall in security review. Across a 6-designer team juggling parallel client streams, ad-hoc experiments don’t scale—they create inconsistent outputs and shadow workflows.
+                  </p>
+
+                  <p>
+                    Instead of pitching theoretical AI magic, I audited where our delivery actually slowed down across both <strong>Pre-Contract Discovery</strong> and <strong>Post-Contract DBT (Design, Build, Test)</strong> execution, built a working proof-of-concept using tools we already owned, and packaged our approach into a <strong>4-Skill AI Operating Model</strong> backed by explicit team governance.
+                  </p>
+
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                      Step 1: Prove Dual-Use Value Before Pitching Strategy
+                    </h2>
+                    <p>
+                      Before writing a single slide for leadership, I wanted tangible proof that AI could solve real delivery bottlenecks without creating security or DevOps headaches.
+                    </p>
+                    <p>
+                      In an agency or client-delivery environment, static Figma screens struggle at two critical moments:
+                    </p>
+                    <ol className="list-decimal pl-5 space-y-2">
+                      <li>
+                        <strong>Pre-Contract Discovery Workshops:</strong> Static mocks don't surface complex business rules fast enough while scoping requirements with clients.
+                      </li>
+                      <li>
+                        <strong>Post-Contract Client Validation:</strong> Traditional click-through prototypes lack real text inputs, form validation, and end-to-end flow continuity—leading to misinterpretation and late feedback during client sign-off.
+                      </li>
+                    </ol>
+                    <p>
+                      Using <strong>Figma MCP and Claude Code</strong>, I built a repeatable workflow that translates rough requirements or static Figma flows directly into a live, interactive web prototype—complete with real input validation, design system tokens, and a built-in pinned-commenting layer. Crucially, the entire prototype and feedback layer runs <strong>100% self-hosted inside our internal cloud infrastructure</strong>, meaning zero third-party vendor dependencies and zero external data exposure.
+                    </p>
+                    <p>
+                      Once Engineering and Security leadership reviewed and greenlit that proof-of-concept, the conversation shifted from <em>"Should we use AI?"</em> to <em>"How do we standardize this across the entire delivery lifecycle?"</em>
+                    </p>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-4">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                      Step 2: Map 4 Standardized AI Skills Across Pre-Contract &amp; DBT Delivery
+                    </h2>
+                    <p>
+                      Rather than treating AI as a novelty, I mapped four standardized <strong>AI Skills</strong> directly onto the exact stages where our team experienced the most friction:
+                    </p>
+
+                    <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                      <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">
+                        Track A: Pre-Contract Discovery &amp; Solution Planning
+                      </h3>
+                      <ul className="list-disc pl-5 space-y-2.5">
+                        <li>
+                          <strong>Discovery Workshops → <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">rapid-prototype-builder</code> (Rapid Discovery Mode):</strong> Translates rough business requirements into quick interactive screens during early client workshops to uncover hidden business rules before contracts are locked.
+                        </li>
+                        <li>
+                          <strong>Estimation War Rooms → <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">war-room-wireframer</code>:</strong> Co-pilots live scoping sessions by converting BA/SME notes directly into low-fidelity, auto-layout Figma wireframes and structured developer estimation tags (<code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">[DATA INPUTS]</code>, <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">[CONDITIONAL LOGIC]</code>, <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">[OPEN QUESTION]</code>) in <strong>60–90 seconds</strong>—cutting scoping wireframe turnaround by <strong>~50–60%</strong> and enabling simultaneous requirement + wireframe handoff for tighter engineering estimates.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                      <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C]">
+                        Track B: Post-Contract Delivery (Design, Build, Test)
+                      </h3>
+                      <ul className="list-disc pl-5 space-y-2.5">
+                        <li>
+                          <strong>DBT Design → <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">pre-peer-design-critique</code>:</strong> With six designers across contracted streams, a single complex flow could easily consume an entire daily critique block on routine spacing, accessibility, or component-library fixes—delaying teammates by a full day. This Skill runs an automated first-pass audit against our multi-brand Design System libraries, WCAG 2.2 AA standards, NN/g heuristics, and Laws of UX, separating obvious <strong><code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">[SELF-FIX]</code></strong> hygiene items from nuanced <strong><code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">[DISCUSS WITH TEAM]</code></strong> UX trade-offs. <strong>Impact:</strong> <strong>2–3x more designs reviewed per session</strong> with zero spillover delays.
+                        </li>
+                        <li>
+                          <strong>DBT Validate (Proven) → <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">rapid-prototype-builder</code> (E2E Validation Mode):</strong> Converts full end-to-end happy paths (onboarding through submission) plus key edge cases into a self-hosted interactive web app with pinned client commenting—running <strong>~70–80% faster than manual conditional Figma wiring</strong>.
+                        </li>
+                        <li>
+                          <strong>DBT Test → <code className="font-mono-jb text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">design-qa-auditor</code>:</strong> Pairs Figma MCP with Playwright to run a 1:1 diff between live staging builds and Figma specs, catching subtle CSS, token, and microinteraction drift and outputting an issue-tracker-ready visual bug list—cutting Design QA cycles by <strong>~60%</strong>.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-4">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                      Step 3: Pair Every Skill With Governance (Ways of Working)
+                    </h2>
+                    <p>
+                      <strong>Tools alone don’t scale a design team—clear operating rules do.</strong> Without guardrails, AI workflows quickly blur source-of-truth files or introduce scope creep during client sign-offs.
+                    </p>
+                    <p>
+                      To prevent that, every Skill ships with a mandatory <strong>Ways of Working (WoW) Charter</strong> tailored to its delivery phase:
+                    </p>
+                    <div className="overflow-x-auto rounded-xl border border-amber-200/90 bg-white">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                          <tr className="bg-amber-50/80 border-b border-amber-200 font-mono-jb text-[11px] uppercase text-[#0F172A]">
+                            <th className="py-3 px-4 font-bold w-1/3">Skill &amp; Phase</th>
+                            <th className="py-3 px-4 font-bold">Core Governance Rule</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200">
+                          <tr>
+                            <td className="py-3 px-4 align-top">
+                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">war-room-wireframer</code>
+                              <div className="text-xs italic text-slate-500 mt-1">(Solution Planning)</div>
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Governs rapid low-fidelity wireframing strictly for pre-contract sizing, enforcing standardized estimation tags and mandatory BA/PO sign-off before engineering handoff.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top">
+                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">pre-peer-design-critique</code>
+                              <div className="text-xs italic text-slate-500 mt-1">(DBT Design)</div>
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Enforces a mandatory self-audit gate before booking team review time: designers resolve all <code className="font-mono-jb text-xs bg-slate-50 px-1 py-0.5 rounded border border-slate-200">[SELF-FIX]</code> items independently and escalate only <code className="font-mono-jb text-xs bg-slate-50 px-1 py-0.5 rounded border border-slate-200">[DISCUSS WITH TEAM]</code> trade-offs.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top">
+                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">rapid-prototype-builder</code>
+                              <div className="text-xs italic text-slate-500 mt-1">(Discovery &amp; DBT Validate)</div>
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Enforces <strong>End-to-End Scope Discipline</strong> during DBT—building the complete happy path plus 1–2 critical edge cases for client sign-off—while keeping <strong>Figma (not coded prototypes)</strong> as the single source of truth for developer handoff.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top">
+                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200">design-qa-auditor</code>
+                              <div className="text-xs italic text-slate-500 mt-1">(DBT Test)</div>
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Scopes the dedicated QA designer strictly to visual, token, and microinteraction fidelity (separate from functional requirements QA) with clear bug-severity thresholds.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                      Step 4: Roll Out Without Disrupting Active Sprints
+                    </h2>
+                    <p>
+                      The quickest way to kill an internal innovation initiative is to force unvetted tools onto a team mid-deadline. Instead, we structured an <strong>opportunity-driven, 3-phase rollout</strong>:
+                    </p>
+                    <ol className="list-decimal pl-5 space-y-2.5">
+                      <li>
+                        <strong>Build &amp; Govern (~90–120 mins per Skill):</strong> Package all four Skills, design system rules, and WoW charters inside our shared LLM workspace using existing enterprise licenses—<strong>$0 in incremental software spend</strong>.
+                      </li>
+                      <li>
+                        <strong>Internal Designer Sandbox (1–2 Weeks):</strong> Stress-test all four Skills and governance rules across all six designers on sample screens, refine edge cases, and host an internal team demo.
+                      </li>
+                      <li>
+                        <strong>Opportunity-Driven Live Deployment:</strong> Deploy critique, prototyping, and visual QA immediately into active DBT streams, while keeping discovery and scoping co-pilots on standby for upcoming client workshops and war rooms.
+                      </li>
+                    </ol>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-[#0F172A] text-slate-100 space-y-2.5">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                      KEY TAKEAWAY FOR DESIGN LEADERS
+                    </div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                      Closing an AI innovation gap doesn’t require chasing every new model release or buying another seat-based SaaS tool. When you treat <strong className="text-white">AI workflows like design system components</strong>—aligned to commercial milestones, governed by explicit rules, and tied to measurable delivery bottlenecks—adoption stops being a mandate from leadership and becomes the fastest way for designers to do their best work.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span className="font-mono-jb text-xs text-slate-500 block">CONTINUE READING</span>
+                      <span className="font-jakarta text-base font-bold text-[#0F172A]">Read the Harbourview Clinical SME companion article or browse all case studies.</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openArticle('harbourview')}
+                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-[#CBD5E1] text-xs font-semibold transition cursor-pointer"
+                      >
+                        Read Harbourview Article →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setActiveView('work'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                        className="px-4 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0B3945] text-white text-xs font-semibold transition shadow-2xs cursor-pointer"
+                      >
+                        View All Selected Work
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              )}
+
+              {/* ARTICLE 2: HARBOURVIEW COMPANION ARTICLE (1:1 VERBATIM) */}
+              {activeArticle === 'harbourview' && (
               <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed">
                 <div className="border-b border-slate-200 pb-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] font-bold mb-3">
@@ -2346,6 +2733,7 @@
                   </div>
                 </div>
               </article>
+              )}
             </section>
           )}
 
@@ -2693,7 +3081,7 @@
                         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                           <button
                             type="button"
-                            onClick={() => { setHvModalOpen(false); setActiveView('writing'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                            onClick={() => { setHvModalOpen(false); openArticle('harbourview'); }}
                             className="text-xs font-semibold text-[#0F4C5C] hover:underline cursor-pointer"
                           >
                             Read Part 2: Companion Article →
