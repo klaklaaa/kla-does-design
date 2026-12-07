@@ -1861,30 +1861,10 @@
 
                   <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
                     <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
-                      Step 1: Solve the "3D Clay" Performance Bottleneck Without Heavy Engines
+                      Step 1: Build 6 Distinct Mini-Games Around Real-World Playtesting
                     </h2>
                     <p>
-                      Most browser games that attempt a tactile 3D look rely on heavy WebGL libraries (like Three.js) and external <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">.gltf</code> model files—which bloat bundle sizes and lag on mobile Safari and iPads.
-                    </p>
-                    <p>
-                      To keep load times instant while achieving a squishy, Nintendo-style <strong>Claymorphic</strong> aesthetic, we engineered a pure <strong>2D-to-3D SVG Shading System</strong>:
-                    </p>
-                    <ul className="list-disc pl-5 space-y-2.5">
-                      <li>
-                        <strong>Layered Lighting &amp; Volume:</strong> Instead of flat vector fills, every cat breed (10 playable Hero Cats, from <em>Ringo the Siamese</em> to <em>Marshmallow the Ragdoll</em>) shares a unified SVG <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">&lt;defs&gt;</code> lighting rig combining top-left radial highlights, inner <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">feDropShadow</code> volume glows, glossy eye glints, and grounded floor shadows.
-                      </li>
-                      <li>
-                        <strong>Selective Realism:</strong> Through playtesting, we learned when <em>not</em> to apply claymorphism—excluding the laser pointer in <em>Laser Dot Lunatic</em> from 3D shading so it renders as pure, glowing optical light rather than a solid red ball.
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
-                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
-                      Step 2: Build 6 Distinct Mini-Games Around Real-World Playtesting
-                    </h2>
-                    <p>
-                      Rather than shipping generic arcade clones, every game mechanic was shaped by watching a 9-year-old play on an iPad touchscreen and iterating on her real-time feedback:
+                      We started by getting playable mechanics onto the iPad fast. Rather than shipping generic arcade clones, every single game was shaped by watching a 9-year-old play on a touchscreen and iterating on her real-time reactions:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
@@ -1910,13 +1890,10 @@
 
                   <div className="p-6 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-4">
                     <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
-                      Step 3: Enforce Design System Tokens &amp; Dual-Mode Governance
+                      Step 2: Enforce Design System Tokens &amp; Dual-Mode Governance
                     </h2>
                     <p>
-                      When generating six games rapidly with an AI coding agent, visual drift happens fast—buttons gain mismatched padding, text inputs pick up harsh default borders, and onboarding screens diverge.
-                    </p>
-                    <p>
-                      To keep the product cohesive and portal-ready, I introduced strict design tokens and build governance:
+                      Once all six games were playable, rapid AI generation had introduced visual drift—buttons had mismatched padding, inputs picked up harsh default borders, and onboarding screens diverged. Before polishing the art style, I locked down strict design tokens and build governance:
                     </p>
                     <div className="overflow-x-auto rounded-xl border border-amber-200/90 bg-white">
                       <table className="w-full text-left border-collapse text-xs sm:text-sm">
@@ -1968,6 +1945,26 @@
                         </tbody>
                       </table>
                     </div>
+                  </div>
+
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                      Step 3: Solve the "3D Clay" Performance Bottleneck Without Heavy Engines
+                    </h2>
+                    <p>
+                      With the mechanics and system tokens standardized, we tackled the signature aesthetic. Looking closely at early builds on the iPad helped us define what true "3D clay" needed to feel like—without relying on heavy WebGL libraries (like Three.js) or <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">.gltf</code> model files that bloat bundle sizes and lag on mobile Safari.
+                    </p>
+                    <p>
+                      To keep load times instant while achieving a squishy, Nintendo-style <strong>Claymorphic</strong> look, we engineered a pure <strong>2D-to-3D SVG Shading System</strong>:
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Layered Lighting &amp; Volume:</strong> Instead of flat vector fills, every cat breed (10 playable Hero Cats, from <em>Ringo the Siamese</em> to <em>Marshmallow the Ragdoll</em>) shares a unified SVG <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">&lt;defs&gt;</code> lighting rig combining top-left radial highlights, inner <code className="font-mono-jb text-xs bg-white px-1.5 py-0.5 rounded border border-slate-200">feDropShadow</code> volume glows, glossy eye glints, and grounded floor shadows.
+                      </li>
+                      <li>
+                        <strong>Selective Realism:</strong> Playtesting also taught us when <em>not</em> to apply claymorphism—excluding the laser pointer in <em>Laser Dot Lunatic</em> from 3D shading so it renders as pure, glowing optical light rather than a solid red ball.
+                      </li>
+                    </ul>
                   </div>
 
                   <div className="p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
