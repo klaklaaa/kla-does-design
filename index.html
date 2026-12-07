@@ -1663,6 +1663,30 @@
                   </p>
                 </div>
 
+                <div className="p-6 rounded-2xl bg-[#F8FAFC] border border-[#CBD5E1] space-y-3">
+                  <h2 className="font-jakarta text-xl font-bold text-[#0F172A]">
+                    Step 5: Where AI Accelerates—and Where Real People Must Take Over
+                  </h2>
+                  <p>
+                    With how fast AI tooling is advancing, I could realistically use AI to accelerate several of the next technical steps on my roadmap—drafting API integration specs for Services Australia PRODA/ECLIPSE, stress-testing edge-case state matrices, or scaffolding tokenized WCAG 2.2 AA design system components.
+                  </p>
+                  <p>
+                    <strong>What AI cannot do is replace real people with real pain points.</strong>
+                  </p>
+                  <p>
+                    Simulated SME personas are phenomenal for catching compliance rules and structural blind spots early, but they cannot tell you how an anxious 74-year-old patient feels filling out a pre-admission link on their phone the night before knee surgery, or whether an intake nurse juggling back-to-back calls actually trusts a side-by-side PMS diff queue under real clinic pressure. In a real-world setting, the very next step isn't shipping code—it's sitting beside real patients, carers, nurses, and surgeons to test whether this workflow genuinely makes their lives easier.
+                  </p>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-[#0F172A] text-slate-100 space-y-2.5">
+                  <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                    KEY TAKEAWAY FOR DESIGN LEADERS &amp; PRODUCT BUILDERS
+                  </div>
+                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                    Breaking through an NDA portfolio block—or de-risking a complex enterprise domain—doesn't require waiting for permission or fabricating surface-level redesigns. When you treat <strong className="text-white">AI domain personas as structured sparring partners</strong>—grounded in real regulatory constraints, stress-tested through visual QA, and paired with <strong className="text-white">honest human field validation</strong>—you shift design from decorative screens to resilient systems thinking.
+                  </p>
+                </div>
+
                 <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <span className="font-mono-jb text-xs text-slate-500 block">EXPLORE THE COMPLETE SYSTEM</span>
@@ -2011,23 +2035,29 @@
                       {/* Section 7 */}
                       <div className="bg-white p-6 sm:p-8 rounded-2xl border border-[#CBD5E1] shadow-2xs space-y-4">
                         <h4 className="font-jakarta text-xl font-extrabold text-[#0F172A]">
-                          7. What's Next: Pre-Build Engineering, API &amp; Clinical Roadmap
+                          7. What's Next: Proposed Real-World Validation &amp; Pre-Build Roadmap
                         </h4>
+                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                          Because this concept was validated through simulated clinical SME audits and heuristic QA, the immediate priority in a real-world setting is testing with real people experiencing these exact pain points before writing production code. If deployed into a live Australian day-surgery group, I propose a 6-step validation-to-build roadmap:
+                        </p>
                         <ol className="list-decimal pl-5 space-y-2.5 text-xs sm:text-sm">
                           <li>
-                            <strong>Human-Error &amp; Concurrency Safeguards:</strong> MIMS/AMT clinical dose range validation + a <strong>15-minute immutable "Revert PMS Sync" undo window</strong> in case an RN makes a typo during phone triage, paired with <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">ETag</code> concurrency locks when patient and nurse edit simultaneously.
+                            <strong>Real-World Usability &amp; Clinical Field Testing (First Gate):</strong> Conduct moderated task-based usability sessions with real surgical patients (including older adults, carers, and non-native English speakers), intake RNs, and VMO surgeons. The goal is to validate whether progressive accordions, the 44px Readiness Jump-Bar, and two-part consent actually reduce cognitive friction and phone-triage time—and uncover edge cases only real human workflows expose.
                           </li>
                           <li>
-                            <strong>Services Australia &amp; Insurer API Integration:</strong> Automated <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">T-14 Day</code> <strong>Medicare Online Patient Verification (OPV)</strong>, <strong>Online Veteran Verification (OVV)</strong>, and <strong>ECLIPSE Online Eligibility Checks (OEC)</strong> via <strong>PRODA</strong>—verifying card validity, pre-existing waiting periods, and remaining annual excess/benefit caps <em>before</em> Chloe begins manual triage.
+                            <strong>Edge-Case Stress Testing &amp; Human-Error Recovery Safeguards:</strong> Run a systematic audit of real-world operational edge cases across both patient and staff workflows—covering incomplete or interrupted sessions, concurrent edits between patients and nurses, and reversible audit-logged safeguards (such as versioned snapshots and undo windows) so inevitable human data-entry errors can be caught and corrected safely without corrupting master clinical records.
                           </li>
                           <li>
-                            <strong>Event-Driven Performance Optimization:</strong> Overnight <strong>Enterprise Patient Verification (EPV)</strong> batch jobs, webhook-driven PMS sync (avoiding polling), Sydney (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">ap-southeast-2</code>) encrypted data residency, and lazy-loaded accordion sub-forms keeping the Patient Mobile Magic-Link bundle under <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">120KB</code> gzipped.
+                            <strong>API &amp; Technical Feasibility Spike (Card Validity &amp; Benefit Limits):</strong> Partner with backend and integration engineers to verify what is technically feasible via Services Australia PRODA, Online Patient/Veteran Verification (OPV/OVV), and ECLIPSE Online Eligibility Checking (OEC)—specifically testing whether real-time card validity, private health waiting periods, remaining hospital excess, and exhausted annual benefit caps can be reliably surfaced before an intake nurse begins manual triage.
                           </li>
                           <li>
-                            <strong>Harbourview Clinical Design System:</strong> Tokenized semantic clinical states (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Verified</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Warning</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Clinical Hold</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">PMS Provenance</code>) built on WCAG 2.2 AA primitives.
+                            <strong>Performance &amp; Data-Residency Architecture Review:</strong> Evaluate event-driven PMS webhooks, scheduled batch verification jobs, encrypted Australian-region (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">ap-southeast-2</code>) data residency, and lazy-loaded mobile form modules so the portal remains fast on low-bandwidth mobile connections while respecting API rate limits.
                           </li>
                           <li>
-                            <strong>Final SME Gate &amp; 2-Week Shadow Pilot:</strong> Pre-sprint acceptance walkthrough followed by a 2-week shadow pilot in Theatre #2 (15–20 cases/week) to benchmark triage time saved before clinic-wide rollout.
+                            <strong>Harbourview Clinical Design System:</strong> Tokenize semantic clinical states (<code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Verified</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Warning</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">Clinical Hold</code>, <code className="font-mono-jb text-xs bg-slate-100 px-1 py-0.5 rounded">PMS Provenance</code>) built on WCAG 2.2 AA primitives so engineering scales consistently across future specialty modules.
+                          </li>
+                          <li>
+                            <strong>Final SME Gate &amp; 2-Week Shadow Pilot:</strong> Run a pre-sprint clinical acceptance walkthrough followed by a 2-week shadow pilot in Theatre #2 (15–20 cases/week) to benchmark real-world RN triage minutes saved and morning-of-theatre cancellation rates before clinic-wide rollout.
                           </li>
                         </ol>
 
