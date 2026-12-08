@@ -2999,10 +2999,10 @@
           {/* ================================================================= */}
           {activeView === 'about' && (
             <section className="view-panel max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20 space-y-6" aria-labelledby="about-heading">
-              {/* 1. Hero Row — Asymmetric 2-Column Bento (~70% Bio / ~30% Contact & Location) */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-                {/* Left: Bio Card */}
-                <div className="bento-card md:col-span-8 p-6 sm:p-8 space-y-2 h-full">
+              {/* 1. Hero Rows — Two Symmetrical Full-Width Bento Rows (Bio + Compact Contact & Location Strip) */}
+              <div className="grid grid-cols-1 gap-6">
+                {/* Row 1: Full-Width Bio Bento Card */}
+                <div className="bento-card p-6 sm:p-8 space-y-2">
                   <div className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
                     ABOUT // KLARISSE
                   </div>
@@ -3017,31 +3017,26 @@
                   </p>
                 </div>
 
-                {/* Right: Contact & Location Card */}
-                <aside className="bento-card md:col-span-4 p-6 sm:p-8 flex flex-col gap-5 h-full" aria-labelledby="about-contact-heading">
-                  <h2 id="about-contact-heading" className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    Contact &amp; Location
-                  </h2>
-
-                  <div>
+                {/* Row 2: Full-Width Compact Contact & Location Bento Strip */}
+                <aside className="bento-card px-6 py-5 sm:px-8 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4" aria-labelledby="about-contact-heading">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 id="about-contact-heading" className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      Contact &amp; Location
+                    </h2>
                     <span className="inline-flex px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-mono-jb text-xs font-bold">
                       Sydney, NSW, Australia
                     </span>
                   </div>
 
-                  <ul className="space-y-2 mt-auto">
-                    <li>
-                      <a
-                        href="https://www.linkedin.com/in/kdtalacay/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`min-h-[44px] w-full px-3 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] hover:bg-slate-100 dark:hover:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] transition flex flex-col justify-center ${SHELL_FOCUS}`}
-                      >
-                        <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span></span>
-                        <span className="font-mono-jb text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] break-all">linkedin.com/in/kdtalacay</span>
-                      </a>
-                    </li>
-                  </ul>
+                  <a
+                    href="https://www.linkedin.com/in/kdtalacay/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`min-h-[44px] w-full sm:w-auto px-4 py-2 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] hover:bg-slate-100 dark:hover:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] transition flex flex-col justify-center shrink-0 ${SHELL_FOCUS}`}
+                  >
+                    <span className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span></span>
+                    <span className="font-mono-jb text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] break-all">linkedin.com/in/kdtalacay</span>
+                  </a>
                 </aside>
               </div>
 
