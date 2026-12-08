@@ -1032,7 +1032,7 @@
     const SHELL_FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC] dark:focus-visible:ring-offset-[#090D16]';
 
     function PortfolioApp() {
-      // Views: 'overview' | 'case-studies' | 'case-study-harbourview' | 'case-study-meta' | 'blog' | 'blog-post' | 'about'
+      // Views: 'overview' | 'case-studies' | 'case-study-harbourview' | 'blog' | 'blog-post' | 'about'
       const [activeView, setActiveView] = useState('overview');
       const [cursorsOn, setCursorsOn] = useState(true);
       const [theme, setTheme] = useState(() => {
@@ -1049,7 +1049,7 @@
       const [hvActiveTab, setHvActiveTab] = useState('casestudy');
       const [brdSearch, setBrdSearch] = useState('');
 
-      // Active Blog Post ('harbourview' | 'ai-design-operating-model' | 'cat-chaos-arcade')
+      // Active Blog Post ('harbourview' | 'orchestrating-ai-portfolio' | 'ai-design-operating-model' | 'cat-chaos-arcade')
       const [activeArticle, setActiveArticle] = useState('harbourview');
       const [ringoImgError, setRingoImgError] = useState(false);
 
@@ -1132,7 +1132,7 @@
       const openBlogPost = (slug = 'harbourview') => {
         setActiveArticle(slug);
         setActiveView('blog-post');
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        window.scrollTo(0, 0);
       };
 
       const filteredBrd = useMemo(() => {
@@ -1154,7 +1154,7 @@
         setTimeout(() => setCopiedEmail(false), 2000);
       };
 
-      const isCaseStudiesActive = activeView === 'case-studies' || activeView === 'case-study-harbourview' || activeView === 'case-study-meta';
+      const isCaseStudiesActive = activeView === 'case-studies' || activeView === 'case-study-harbourview';
       const isBlogActive = activeView === 'blog' || activeView === 'blog-post';
 
       return (
@@ -1470,28 +1470,6 @@
                     </span>
                   </div>
                 </button>
-
-                {/* CARD 2: META CASE STUDY */}
-                <button
-                  type="button"
-                  onClick={() => navigateToView('case-study-meta')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 dark:hover:border-[#2DD4BF]/60 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0F4C5C] dark:group-hover:text-[#2DD4BF] leading-snug mb-3 transition-colors">
-                      Designing &amp; Shipping My Portfolio with AI — Meta Case Study
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      How early recruiter feedback reshaped a 5-concept exploration into an executive Swiss Bento portfolio—balancing enterprise UX authority with a dedicated Weekend AI Lab, WCAG 2.2 AA compliance, and a zero-build GitHub Pages deployment pipeline.
-                    </p>
-                  </div>
-
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white dark:border dark:border-teal-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Case Study
-                    </span>
-                  </div>
-                </button>
               </div>
             </section>
           )}
@@ -1535,7 +1513,28 @@
                   </div>
                 </button>
 
-                {/* BLOG CARD 2: DUAL-STAGE AI DESIGN OPERATING MODEL */}
+                {/* BLOG CARD 2: ORCHESTRATING AI AS A HEAD OF DESIGN */}
+                <button
+                  type="button"
+                  onClick={() => openBlogPost('orchestrating-ai-portfolio')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                      Orchestrating AI as a Head of Design: How I Built This Portfolio Without Breaking Things
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Lessons from pairing Gemini, Claude, and Antigravity to design, audit, and ship a WCAG 2.2 AA portfolio—from slashing Bento clutter to writing strict scope guardrails.
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Blog
+                    </span>
+                  </div>
+                </button>
+
+                {/* BLOG CARD 3: DUAL-STAGE AI DESIGN OPERATING MODEL */}
                 <button
                   type="button"
                   onClick={() => openBlogPost('ai-design-operating-model')}
@@ -1599,6 +1598,151 @@
                   Blog
                 </span>
               </div>
+
+              {/* ARTICLE 0: ORCHESTRATING AI AS A HEAD OF DESIGN */}
+              {activeArticle === 'orchestrating-ai-portfolio' && (
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-3">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      BLOG // AI-AUGMENTED DESIGN LEADERSHIP
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                      Orchestrating AI as a Head of Design: How I Built This Portfolio Without Breaking Things
+                    </h1>
+
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                      AI doesn&apos;t replace design judgment—it exposes weak information architecture faster. Here is what building my own portfolio with Gemini, Claude, and Antigravity taught me about leading AI-augmented design workflows.
+                    </p>
+                  </div>
+
+                  {/* Section 1 — The NDA Paradox */}
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      01 // THE NDA PARADOX
+                    </div>
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      The NDA Paradox in Regulated Enterprise Design
+                    </h2>
+                    <p>
+                      Senior design leaders working across Australian wealth management, superannuation, and high-compliance enterprise platforms eventually run into the same portfolio catch-22: <strong>your highest-stakes systems work is locked behind strict NDAs</strong>.
+                    </p>
+                    <p>
+                      When you can&apos;t publish proprietary adviser workflows or regulated financial data models, the traditional fallback—redacted slide decks or sanitized static screenshots—fails on every dimension that actually matters at a leadership level. Static mocks don&apos;t prove how you structure multi-role governance, how rigorously you enforce WCAG 2.2 AA accessibility under real state changes, or how you direct modern, AI-assisted delivery from discovery through production shipping.
+                    </p>
+                    <p>
+                      Instead of treating this portfolio as a gallery of flat images, I treated the site itself—and the domain-transferred prototypes inside it—as a live demonstration of how I lead product systems and orchestrate AI tooling without losing craft or stability.
+                    </p>
+                  </div>
+
+                  {/* Section 2 — My Multi-Agent Division of Labor */}
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-4">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      02 // MULTI-AGENT ORCHESTRATION
+                    </div>
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      My Multi-Agent Division of Labor
+                    </h2>
+                    <p>
+                      Asking one generalist prompt session to simultaneously critique strategy, rewrite UX copy, and edit thousands of lines of production markup is a recipe for drift. Just like leading a cross-functional squad, getting reliable output meant separating <strong>design critique and architecture</strong> from <strong>scoped code execution</strong>:
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-2">
+                        <h3 className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Gemini (Strategy, IA &amp; Accessibility Critic)
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          Used upstream before touching code—running brutal information architecture teardowns, stress-testing content taxonomy (separating heavy regulated case studies from thought-leadership writing), and auditing component specs against WCAG 2.2 AA criteria.
+                        </p>
+                      </div>
+
+                      <div className="p-5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-2">
+                        <h3 className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                          Claude &amp; Antigravity (Execution &amp; Local Repo Delivery)
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                          Used downstream for surgical local repository edits, interactive React state wiring, live multi-viewport QA across desktop, tablet, and mobile breakpoints, and zero-build GitHub Pages deployment.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Section 3 — Four Real UX Mistakes AI Helped Me Catch (and Fix) */}
+                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-4">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      03 // ITERATIVE CRITIQUE IN PRACTICE
+                    </div>
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Four Real UX Mistakes AI Helped Me Catch (and Fix)
+                    </h2>
+                    <p>
+                      AI moves fast—which means if your initial layout assumptions are noisy, you just ship noise faster. Running structured critique passes between builds exposed four concrete UX problems that made the product markedly sharper once cut:
+                    </p>
+
+                    <ol className="space-y-3">
+                      <li className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-[#1E293B]">
+                        <strong className="text-[#0F172A] dark:text-[#F8FAFC]">1. &ldquo;Box-in-a-Box&rdquo; Bento Clutter:</strong>{' '}
+                        Early grids packed nested metric cards, duplicate tags, and competing buttons inside every tile. Stripping cards down to Title + Summary + a single bottom-right tag (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Case Study</code> or <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Blog</code>) let typography breathe across laptop and tablet viewports.
+                      </li>
+
+                      <li className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-[#1E293B]">
+                        <strong className="text-[#0F172A] dark:text-[#F8FAFC]">2. Navigation Hierarchy Bloat:</strong>{' '}
+                        Reducing 7 competing header controls down to 3 clear recruiter intents (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Case Studies</code>, <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Blog</code>, <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">About</code>) plus contextual mode switches eliminated decision fatigue in the first five seconds of a visit.
+                      </li>
+
+                      <li className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-[#1E293B]">
+                        <strong className="text-[#0F172A] dark:text-[#F8FAFC]">3. Single-Page State &amp; Viewport Bugs:</strong>{' '}
+                        Catching preserved scroll positions between articles (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">window.scrollTo(0, 0)</code> fixes) and floating decorative cursors colliding with mobile/tablet text (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">hidden md:block</code> + safe margin waypoints) prevented subtle single-page-app polish regressions.
+                      </li>
+
+                      <li className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-[#1E293B]">
+                        <strong className="text-[#0F172A] dark:text-[#F8FAFC]">4. Shifting Accessibility Left (WCAG 2.2 AA):</strong>{' '}
+                        Auditing the outer shell for <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">44x44px</code> touch targets, <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">&gt;= 4.5:1</code> contrast (darkening warm amber badges to <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">#B45309</code>), semantic landmarks, and <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">aria-hidden</code> decorative layers ensured accessibility wasn&apos;t treated as an afterthought.
+                      </li>
+                    </ol>
+                  </div>
+
+                  {/* Section 4 — The Leadership Takeaway (Prompting With Guardrails) */}
+                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-3">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      04 // THE LEADERSHIP TAKEAWAY
+                    </div>
+                    <h2 className="font-jakarta text-xl font-bold text-white">
+                      Prompting With Guardrails, Not Vibe-Coding
+                    </h2>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-200">
+                      The single biggest lesson for design teams adopting AI is simple: <strong className="text-white">broad prompts create regressions</strong>. When an LLM is given open-ended permission to &ldquo;clean up&rdquo; or &ldquo;refactor&rdquo; a file that houses working interactive components, it will inevitably flatten state logic, alter calibrated color tokens, or silently break tested interactions.
+                    </p>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-200">
+                      Writing tightly scoped specifications with explicit <em className="text-amber-200">Do-Not-Touch Guardrails</em>—fencing off validated live prototypes while iterating exclusively on outer shell navigation, taxonomy, or layout—is the difference between messy vibe-coding and reliable AI-augmented product engineering.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">EXPLORE NEXT</span>
+                      <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Inspect the Harbourview Healthcare Case Study or browse more writing on the Blog.</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => openHarbourviewCaseStudy('casestudy')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer ${SHELL_FOCUS}`}
+                      >
+                        Read Harbourview Case Study →
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigateToView('blog')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer ${SHELL_FOCUS}`}
+                      >
+                        Back to All Blog Posts
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              )}
 
               {/* ARTICLE 1: DUAL-STAGE AI DESIGN OPERATING MODEL */}
               {activeArticle === 'ai-design-operating-model' && (
@@ -2637,102 +2781,7 @@
           )}
 
           {/* ================================================================= */}
-          {/* 7. VIEW 6: FULL-PAGE META CASE STUDY READER                       */}
-          {/* ================================================================= */}
-          {activeView === 'case-study-meta' && (
-            <section className="view-panel max-w-4xl w-full mx-auto px-4 sm:px-8 pb-12 pt-4 sm:pt-6 flex-1 relative z-20 space-y-6" aria-labelledby="meta-case-study-title">
-              {/* Sticky Back to Case Studies Bar */}
-              <div className="sticky top-[65px] z-30 -mx-4 sm:-mx-8 px-4 sm:px-8 py-3 bg-[#F8FAFC]/92 dark:bg-[#090D16]/92 backdrop-blur-md border-b border-[#CBD5E1]/80 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigateToView('case-studies')}
-                  className={`min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] font-mono-jb text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs ${SHELL_FOCUS}`}
-                >
-                  <span aria-hidden="true">←</span>
-                  <span>Back to Case Studies</span>
-                </button>
-                <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white dark:border dark:border-teal-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                  Case Study
-                </span>
-              </div>
-
-              <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
-                <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-3">
-                  <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    META CASE STUDY · AI-ASSISTED PRODUCT DESIGN &amp; GITHUB PAGES
-                  </div>
-                  <h1 id="meta-case-study-title" className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-                    Designing &amp; Shipping My Portfolio with AI — Meta Case Study
-                  </h1>
-                  <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                    How early recruiter feedback shaped a 5-concept design experiment into an executive Swiss Bento portfolio—balancing enterprise UX authority with a dedicated Weekend AI Lab, WCAG 2.2 AA compliance, and a zero-build GitHub Pages deployment pipeline.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-2.5">
-                  <h2 className="font-mono-jb text-xs font-bold text-[#0F4C5C] dark:text-[#2DD4BF] uppercase">
-                    01 // Calibrating Positioning (85% Core UX / 15% Weekend AI Lab)
-                  </h2>
-                  <p>
-                    Early prototypes gave equal weight to enterprise UI/UX and weekend AI games built with my 9-year-old partner. Calibrating the visual hierarchy placed senior enterprise systems leadership front-and-center in the left Hero card while housing the playable Weekend AI Lab permanently in its own balanced, zero-layout-shift Bento card beside it.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-2.5">
-                  <h2 className="font-mono-jb text-xs font-bold text-[#0F4C5C] dark:text-[#2DD4BF] uppercase">
-                    02 // Architectural Swiss Bento × Multiplayer Figma Cursors
-                  </h2>
-                  <p>
-                    Combining a crisp Swiss dot-grid Bento layout with live multiplayer Figma cursors (<em>Lead UX</em> and <em>Junior QA · Age 9</em>), an Architectural Light/Dark mode toggle, and a top-bar <em>Cursors: On / Off</em> switch (auto-hidden below 768px) gives hiring managers full control while celebrating collaborative craft.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-2.5">
-                  <h2 className="font-mono-jb text-xs font-bold text-[#0F4C5C] dark:text-[#2DD4BF] uppercase">
-                    03 // Independent Full-Page Information Architecture &amp; WCAG 2.2 AA
-                  </h2>
-                  <p>
-                    Iterative UX reviews simplified the navigation into three clear destinations—<strong>Case Studies</strong>, <strong>Blog</strong>, and <strong>About</strong>—eliminating cramped slide-over drawers and standalone prototype cards in favor of independent full-page reader views with instant scroll-to-top resets, 44px touch targets, semantic landmarks, and &gt;= 4.5:1 contrast across both Light and Dark themes.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-2.5">
-                  <h2 className="font-mono-jb text-xs font-bold text-[#0F4C5C] dark:text-[#2DD4BF] uppercase">
-                    04 // Zero-Build Shipping via GitHub Pages &amp; Antigravity
-                  </h2>
-                  <p>
-                    Packaged as a zero-dependency <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">index.html</code> + modular React prototype file pushed directly to GitHub and hosted live on GitHub Pages—enabling rapid visual QA and continuous iteration in seconds.
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">EXPLORE NEXT</span>
-                    <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Inspect the Harbourview Healthcare Case Study or browse the Blog.</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => openHarbourviewCaseStudy('casestudy')}
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer ${SHELL_FOCUS}`}
-                    >
-                      Read Harbourview Case Study →
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateToView('blog')}
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer ${SHELL_FOCUS}`}
-                    >
-                      Browse Blog
-                    </button>
-                  </div>
-                </div>
-              </article>
-            </section>
-          )}
-
-          {/* ================================================================= */}
-          {/* 8. VIEW 7: STANDALONE ABOUT PAGE (REPLACES SLIDE-OVER DRAWER)     */}
+          {/* 7. VIEW 6: STANDALONE ABOUT PAGE (REPLACES SLIDE-OVER DRAWER)     */}
           {/* ================================================================= */}
           {activeView === 'about' && (
             <section className="view-panel max-w-5xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20 space-y-6" aria-labelledby="about-heading">
