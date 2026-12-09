@@ -93,10 +93,36 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Non-blocking Live Multiplayer Figma Cursors */
+    /* Non-blocking Live Multiplayer Figma Cursors (GPU-Composited rAF) */
     .figma-cursor {
-      transition: transform 1.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transition: opacity 0.3s ease;
       will-change: transform;
+    }
+    .figma-cursor-badge {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .figma-cursor-badge:hover {
+      transform: translateY(-3px) scale(1.04) rotate(-1.5deg);
+    }
+    .figma-cursor-hop {
+      animation: cursorHop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes cursorHop {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      35% { transform: translateY(-7px) rotate(-2deg) scale(1.06); }
+      68% { transform: translateY(1px) rotate(1.5deg) scale(0.98); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .figma-cursor-badge,
+      .figma-cursor-badge:hover,
+      .figma-cursor-hop {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+      }
     }
 
     /* Custom Scrollbar */
@@ -666,6 +692,15 @@
       });
       const [leadPos, setLeadPos] = useState({ x: '1.2vw', y: '76vh', msg: '' });
       const [juniorPos, setJuniorPos] = useState({ x: '88vw', y: '66vh', msg: '' });
+      const [leadHop, setLeadHop] = useState(false);
+      const [juniorHop, setJuniorHop] = useState(false);
+      const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+        try {
+          return typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        } catch (e) {
+          return false;
+        }
+      });
 
       // Harbourview Full-Page Tab State ('casestudy' | 'brd')
       const [hvActiveTab, setHvActiveTab] = useState('casestudy');
@@ -677,6 +712,25 @@
       const [ringoImgError, setRingoImgError] = useState(false);
 
       const labCardRef = useRef(null);
+      const leadCursorRef = useRef(null);
+      const juniorCursorRef = useRef(null);
+      const cursorHoverRef = useRef({ lead: false, junior: false });
+      const cursorNudgeRef = useRef({ lead: 0, junior: 0 });
+
+      // Listen for prefers-reduced-motion changes
+      useEffect(() => {
+        if (typeof window === 'undefined' || !window.matchMedia) return;
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onChange = (e) => setPrefersReducedMotion(e.matches);
+        setPrefersReducedMotion(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', onChange);
+          return () => mq.removeEventListener('change', onChange);
+        } else if (mq.addListener) {
+          mq.addListener(onChange);
+          return () => mq.removeListener(onChange);
+        }
+      }, []);
 
       // Persist & apply Light/Dark mode on the outer portfolio shell (default: Light)
       useEffect(() => {
@@ -696,43 +750,208 @@
         window.scrollTo({ top: 0, behavior: 'instant' });
       }, [activeView, activeArticle, hvActiveTab]);
 
-      // Gentle margin drift for live multiplayer Figma cursors
+      // Smooth GPU-composited rAF spring/lerp + subtle organic drift for live multiplayer cursors
       useEffect(() => {
         if (!cursorsOn) return;
-        const leadWaypoints = [
-          { x: '1.2vw', y: '76vh', msg: '' },
-          { x: '1.5vw', y: '62vh', msg: 'aligned!' },
-          { x: '1vw', y: '84vh', msg: '' },
-          { x: '1.5vw', y: '52vh', msg: 'WCAG 2.2 AA ✓' }
-        ];
-        const juniorWaypoints = [
-          { x: '88vw', y: '66vh', msg: '' },
-          { x: '90vw', y: '34vh', msg: 'smooth ✨' },
-          { x: '87vw', y: '78vh', msg: '' },
-          { x: '89vw', y: '48vh', msg: 'ship it!' }
-        ];
-        let step = 0;
 
-        const interval = setInterval(() => {
-          step = (step + 1) % leadWaypoints.length;
-          setLeadPos(leadWaypoints[step]);
+        const leadMsgs = ['', 'aligned!', '', 'WCAG 2.2 AA ✓'];
+        const juniorMsgs = ['', 'smooth ✨', '', 'ship it!'];
+
+        const computeWaypoints = () => {
+          const vw = window.innerWidth || 1280;
+          const vh = window.innerHeight || 800;
+          const contentW = activeView === 'about' ? 1024 : 1280;
+          const sideGutter = Math.max(0, (vw - contentW) / 2);
+
+          // Safe left outer margin zone (never overlaps cards or headings)
+          const leftBaseX = sideGutter > 110
+            ? Math.max(14, sideGutter - 102)
+            : Math.max(10, Math.min(20, vw * 0.012));
+
+          const leadPts = [
+            { x: leftBaseX, y: Math.min(vh - 96, vh * 0.76) },
+            { x: leftBaseX + 6, y: Math.max(116, vh * 0.62) },
+            { x: leftBaseX - 2, y: Math.min(vh - 88, vh * 0.83) },
+            { x: leftBaseX + 5, y: Math.max(116, vh * 0.54) }
+          ];
+
+          // Safe right outer margin zone (stays clear of Weekend AI Lab card & score header)
+          let rightBaseX = sideGutter > 160
+            ? Math.min(vw - 156, vw - sideGutter + 14)
+            : Math.max(vw - 158, vw * 0.875);
+
+          let juniorPts = [
+            { x: rightBaseX, y: Math.min(vh - 96, vh * 0.68) },
+            { x: rightBaseX + 4, y: Math.max(148, vh * 0.42) },
+            { x: rightBaseX - 4, y: Math.min(vh - 88, vh * 0.78) },
+            { x: rightBaseX + 2, y: Math.max(148, vh * 0.56) }
+          ];
 
           if (activeView === 'overview' && labCardRef.current) {
             const rect = labCardRef.current.getBoundingClientRect();
-            const safeX = Math.min(window.innerWidth - 150, Math.max(24, rect.right + 10));
-            const safeY = Math.min(window.innerHeight - 90, Math.max(140, rect.bottom - 36));
-            setJuniorPos({
-              x: `${safeX}px`,
-              y: `${safeY}px`,
-              msg: step % 2 === 0 ? 'smooth ✨' : ''
-            });
-          } else {
-            setJuniorPos(juniorWaypoints[step]);
+            const safeX = Math.min(vw - 156, Math.max(24, rect.right + 12));
+            const baseY = Math.min(vh - 96, Math.max(168, rect.bottom - 24));
+            juniorPts = [
+              { x: safeX, y: baseY },
+              { x: safeX, y: Math.min(vh - 92, baseY + 26) },
+              { x: Math.max(safeX - 4, 24), y: Math.max(168, baseY - 14) },
+              { x: safeX, y: Math.min(vh - 92, baseY + 14) }
+            ];
           }
-        }, 4400);
 
-        return () => clearInterval(interval);
-      }, [cursorsOn, activeView]);
+          return { leadPts, juniorPts };
+        };
+
+        let { leadPts, juniorPts } = computeWaypoints();
+
+        // Calm, static resting positions when prefers-reduced-motion is enabled
+        if (prefersReducedMotion) {
+          const applyStatic = () => {
+            const pts = computeWaypoints();
+            if (leadCursorRef.current) {
+              leadCursorRef.current.style.transform = `translate3d(${pts.leadPts[0].x.toFixed(1)}px, ${pts.leadPts[0].y.toFixed(1)}px, 0) rotate(0deg)`;
+            }
+            if (juniorCursorRef.current) {
+              juniorCursorRef.current.style.transform = `translate3d(${pts.juniorPts[0].x.toFixed(1)}px, ${pts.juniorPts[0].y.toFixed(1)}px, 0) rotate(0deg)`;
+            }
+          };
+          applyStatic();
+          window.addEventListener('resize', applyStatic);
+          return () => window.removeEventListener('resize', applyStatic);
+        }
+
+        const lead = {
+          x: leadPts[0].x,
+          y: leadPts[0].y,
+          vx: 0,
+          vy: 0,
+          tx: leadPts[0].x,
+          ty: leadPts[0].y,
+          step: 0,
+          nextSwitch: performance.now() + 4200
+        };
+        const junior = {
+          x: juniorPts[0].x,
+          y: juniorPts[0].y,
+          vx: 0,
+          vy: 0,
+          tx: juniorPts[0].x,
+          ty: juniorPts[0].y,
+          step: 0,
+          nextSwitch: performance.now() + 5100
+        };
+
+        const onResize = () => {
+          const updated = computeWaypoints();
+          leadPts = updated.leadPts;
+          juniorPts = updated.juniorPts;
+          lead.tx = leadPts[lead.step % leadPts.length].x;
+          lead.ty = leadPts[lead.step % leadPts.length].y;
+          junior.tx = juniorPts[junior.step % juniorPts.length].x;
+          junior.ty = juniorPts[junior.step % juniorPts.length].y;
+        };
+        window.addEventListener('resize', onResize);
+
+        let rafId;
+        let prevTime = performance.now();
+        let lastLeadNudge = cursorNudgeRef.current.lead;
+        let lastJuniorNudge = cursorNudgeRef.current.junior;
+
+        const stepPhysics = (c, dt) => {
+          // Soft spring-damper for silky glide + gentle settle
+          const stiffness = 3.2;
+          const damping = Math.pow(0.08, dt);
+          c.vx = (c.vx + (c.tx - c.x) * stiffness * dt) * damping;
+          c.vy = (c.vy + (c.ty - c.y) * stiffness * dt) * damping;
+          c.x += c.vx * dt * 60 * 0.045 + (c.tx - c.x) * Math.min(1, dt * 2.2);
+          c.y += c.vy * dt * 60 * 0.045 + (c.ty - c.y) * Math.min(1, dt * 2.2);
+        };
+
+        const tick = (now) => {
+          const dt = Math.min(0.05, Math.max(0.008, (now - prevTime) / 1000));
+          prevTime = now;
+
+          // Handle playful click nudges
+          if (cursorNudgeRef.current.lead !== lastLeadNudge) {
+            lastLeadNudge = cursorNudgeRef.current.lead;
+            lead.step = (lead.step + 1) % leadPts.length;
+            lead.tx = leadPts[lead.step].x;
+            lead.ty = leadPts[lead.step].y;
+            lead.vy -= 18;
+            lead.nextSwitch = now + 4800;
+          }
+          if (cursorNudgeRef.current.junior !== lastJuniorNudge) {
+            lastJuniorNudge = cursorNudgeRef.current.junior;
+            junior.step = (junior.step + 1) % juniorPts.length;
+            junior.tx = juniorPts[junior.step].x;
+            junior.ty = juniorPts[junior.step].y;
+            junior.vy -= 18;
+            junior.nextSwitch = now + 5200;
+          }
+
+          // Advance soft margin waypoints gently (paused while hovered)
+          if (!cursorHoverRef.current.lead && now >= lead.nextSwitch) {
+            lead.step = (lead.step + 1) % leadPts.length;
+            lead.tx = leadPts[lead.step].x;
+            lead.ty = leadPts[lead.step].y;
+            lead.nextSwitch = now + 4800;
+            const nextMsg = leadMsgs[lead.step % leadMsgs.length];
+            setLeadPos((prev) => (prev.msg === nextMsg ? prev : { ...prev, msg: nextMsg }));
+          }
+          if (!cursorHoverRef.current.junior && now >= junior.nextSwitch) {
+            junior.step = (junior.step + 1) % juniorPts.length;
+            junior.tx = juniorPts[junior.step].x;
+            junior.ty = juniorPts[junior.step].y;
+            junior.nextSwitch = now + 5400;
+            const nextMsg = juniorMsgs[junior.step % juniorMsgs.length];
+            setJuniorPos((prev) => (prev.msg === nextMsg ? prev : { ...prev, msg: nextMsg }));
+          }
+
+          stepPhysics(lead, dt);
+          stepPhysics(junior, dt);
+
+          // Subtle organic float + gentle rotation strictly within ±2deg
+          const t = now * 0.001;
+          const leadFloatX = Math.sin(t * 0.85) * 2.5;
+          const leadFloatY = Math.cos(t * 1.15) * 3.8;
+          const leadRot = Math.max(-2, Math.min(2, Math.sin(t * 0.9) * 1.2 + lead.vx * 0.08));
+
+          const juniorFloatX = Math.cos(t * 0.78 + 1.3) * 2.5;
+          const juniorFloatY = Math.sin(t * 1.05 + 0.7) * 4.0;
+          const juniorRot = Math.max(-2, Math.min(2, Math.cos(t * 0.85 + 0.9) * 1.2 + junior.vx * 0.08));
+
+          if (leadCursorRef.current) {
+            leadCursorRef.current.style.transform = `translate3d(${(lead.x + leadFloatX).toFixed(2)}px, ${(lead.y + leadFloatY).toFixed(2)}px, 0) rotate(${leadRot.toFixed(2)}deg)`;
+          }
+          if (juniorCursorRef.current) {
+            juniorCursorRef.current.style.transform = `translate3d(${(junior.x + juniorFloatX).toFixed(2)}px, ${(junior.y + juniorFloatY).toFixed(2)}px, 0) rotate(${juniorRot.toFixed(2)}deg)`;
+          }
+
+          rafId = requestAnimationFrame(tick);
+        };
+
+        rafId = requestAnimationFrame(tick);
+        return () => {
+          cancelAnimationFrame(rafId);
+          window.removeEventListener('resize', onResize);
+        };
+      }, [cursorsOn, activeView, prefersReducedMotion]);
+
+      const triggerCursorPlayfulHop = (who) => {
+        if (who === 'lead') {
+          cursorNudgeRef.current.lead += 1;
+          setLeadHop(false);
+          requestAnimationFrame(() => setLeadHop(true));
+          setLeadPos((prev) => ({ ...prev, msg: prev.msg === 'aligned!' ? 'WCAG 2.2 AA ✓' : 'aligned!' }));
+          setTimeout(() => setLeadHop(false), 480);
+        } else {
+          cursorNudgeRef.current.junior += 1;
+          setJuniorHop(false);
+          requestAnimationFrame(() => setJuniorHop(true));
+          setJuniorPos((prev) => ({ ...prev, msg: prev.msg === 'ship it!' ? 'smooth ✨' : 'ship it!' }));
+          setTimeout(() => setJuniorHop(false), 480);
+        }
+      };
 
       const navigateToView = (view) => {
         setActiveView(view);
@@ -783,30 +1002,52 @@
           {cursorsOn && (
             <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden hidden md:block" aria-hidden="true">
               {/* Lead UX Cursor */}
-              <div className="figma-cursor absolute top-0 left-0 flex flex-col items-start" style={{ transform: `translate(${leadPos.x}, ${leadPos.y})` }}>
-                <svg className="w-4 h-4 text-[#0F4C5C] dark:text-[#2DD4BF] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
-                </svg>
-                <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#0F4C5C] dark:bg-[#2DD4BF] text-white dark:text-[#090D16] font-mono-jb text-[11px] font-semibold shadow-md whitespace-nowrap">
-                  Lead UX
+              <div
+                ref={leadCursorRef}
+                className="figma-cursor absolute top-0 left-0 flex flex-col items-start"
+                style={{ transform: 'translate3d(16px, 76vh, 0)' }}
+              >
+                <div
+                  className={`figma-cursor-badge flex flex-col items-start select-none ${leadHop ? 'figma-cursor-hop' : ''}`}
+                  onMouseEnter={() => { cursorHoverRef.current.lead = true; }}
+                  onMouseLeave={() => { cursorHoverRef.current.lead = false; }}
+                  onClick={() => triggerCursorPlayfulHop('lead')}
+                >
+                  <svg className="w-4 h-4 text-[#0F4C5C] dark:text-[#2DD4BF] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+                  </svg>
+                  <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#0F4C5C] dark:bg-[#2DD4BF] text-white dark:text-[#090D16] font-mono-jb text-[11px] font-semibold shadow-md ring-1 ring-white/25 dark:ring-slate-900/30 whitespace-nowrap">
+                    Lead UX
+                  </div>
                 </div>
                 {leadPos.msg && (
-                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-teal-50 dark:bg-teal-950 border border-teal-200 dark:border-teal-700 text-teal-950 dark:text-teal-100 font-mono-jb text-[10px] font-medium shadow-xs whitespace-nowrap">
+                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-teal-50/95 dark:bg-teal-950/95 border border-teal-200 dark:border-teal-700 text-teal-950 dark:text-teal-100 font-mono-jb text-[10px] font-medium shadow-xs backdrop-blur-xs whitespace-nowrap transition-opacity duration-300">
                     {leadPos.msg}
                   </div>
                 )}
               </div>
 
               {/* Junior QA · Age 9 Cursor */}
-              <div className="figma-cursor absolute top-0 left-0 flex flex-col items-start" style={{ transform: `translate(${juniorPos.x}, ${juniorPos.y})` }}>
-                <svg className="w-4 h-4 text-[#B45309] dark:text-[#FBBF24] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
-                </svg>
-                <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#B45309] dark:bg-[#FBBF24] text-white dark:text-[#090D16] font-mono-jb text-[11px] font-bold shadow-md whitespace-nowrap">
-                  Junior QA · Age 9
+              <div
+                ref={juniorCursorRef}
+                className="figma-cursor absolute top-0 left-0 flex flex-col items-start"
+                style={{ transform: 'translate3d(88vw, 66vh, 0)' }}
+              >
+                <div
+                  className={`figma-cursor-badge flex flex-col items-start select-none ${juniorHop ? 'figma-cursor-hop' : ''}`}
+                  onMouseEnter={() => { cursorHoverRef.current.junior = true; }}
+                  onMouseLeave={() => { cursorHoverRef.current.junior = false; }}
+                  onClick={() => triggerCursorPlayfulHop('junior')}
+                >
+                  <svg className="w-4 h-4 text-[#B45309] dark:text-[#FBBF24] drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M4.5 2.5L20 11.8L12.6 13.7L9.3 20.6L4.5 2.5Z" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" />
+                  </svg>
+                  <div className="ml-3 -mt-1 px-2.5 py-0.5 rounded-full bg-[#B45309] dark:bg-[#FBBF24] text-white dark:text-[#090D16] font-mono-jb text-[11px] font-bold shadow-md ring-1 ring-white/25 dark:ring-slate-900/30 whitespace-nowrap">
+                    Junior QA · Age 9
+                  </div>
                 </div>
                 {juniorPos.msg && (
-                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-amber-50 dark:bg-amber-950 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100 text-[11px] font-medium shadow-xs whitespace-nowrap">
+                  <div className="ml-3 mt-1 px-2.5 py-0.5 rounded-xl rounded-tl-none bg-amber-50/95 dark:bg-amber-950/95 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100 text-[11px] font-medium shadow-xs backdrop-blur-xs whitespace-nowrap transition-opacity duration-300">
                     {juniorPos.msg}
                   </div>
                 )}
