@@ -1004,6 +1004,9 @@
                   className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-7 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 dark:hover:border-[#2DD4BF]/60 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
                 >
                   <div>
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
+                      Case Study Spotlight
+                    </div>
                     <h2 className="font-jakarta text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0F4C5C] dark:group-hover:text-[#2DD4BF] leading-snug mb-2.5 transition-colors">
                       Harbourview Specialist &amp; Day Surgery — Zero-Cancellation Digital Pre-Admission &amp; Triage Portal
                     </h2>
@@ -1024,6 +1027,9 @@
                   className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-7 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
                 >
                   <div>
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-[#FBBF24] mb-2">
+                      Featured Blog
+                    </div>
                     <h2 className="font-jakarta text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-2.5 transition-colors">
                       Designing Enterprise Healthcare Under NDA with an AI Clinical SME
                     </h2>
@@ -2968,12 +2974,7 @@
           {/* MINIMAL FOOTER                                                    */}
           {/* ================================================================= */}
           <footer className="border-t border-[#CBD5E1] dark:border-[#1E293B] bg-white/85 dark:bg-[#111827]/90 backdrop-blur-xs py-4 px-4 sm:px-8 relative z-20 transition-colors">
-            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-jakarta font-bold text-[#0F172A] dark:text-[#F8FAFC]">Klarisse &ldquo;Kla&rdquo; Talacay</span>
-                <span aria-hidden="true">·</span>
-                <span>Lead / Senior Product &amp; UI/UX Designer · Sydney, NSW, Australia</span>
-              </div>
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-end gap-4 text-xs text-slate-600 dark:text-slate-400">
               <nav className="flex flex-wrap items-center gap-1 sm:gap-2" aria-label="Footer Navigation">
                 <button type="button" onClick={() => navigateToView('overview')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>Overview</button>
                 <button type="button" onClick={() => navigateToView('case-studies')} className={`min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition cursor-pointer inline-flex items-center justify-center ${SHELL_FOCUS}`}>Case Studies</button>
