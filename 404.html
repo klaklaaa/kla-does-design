@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — Klarisse — Product Design</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('kt-portfolio-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+
+      // Recover known legacy or mistyped route aliases automatically without 404 friction
+      var rawPath = (window.location.pathname || '/').replace(/\/index\.html$/i, '').replace(/\/+$/, '').toLowerCase();
+      var legacyMap = {
+        '/harbourview-prototype': '/prototypes/harbourview/',
+        '/prototypes/harbourview-prototype': '/prototypes/harbourview/',
+        '/case-study-harbourview': '/case-studies/harbourview/',
+        '/case-study-nexus-rlm': '/case-studies/nexus-rlm/',
+        '/harbourview': '/case-studies/harbourview/',
+        '/nexus-rlm': '/case-studies/nexus-rlm/',
+        '/orchestrating-ai-portfolio': '/blog/orchestrating-ai-portfolio/',
+        '/ai-design-operating-model': '/blog/ai-design-operating-model/',
+        '/cat-chaos-arcade': '/blog/cat-chaos-arcade/',
+        '/brd-wireframes-workshop': '/blog/brd-wireframes-workshop/',
+        '/sydney-rail-shift': '/blog/sydney-rail-shift/',
+        '/sticker-pop-studio': '/blog/sticker-pop-studio/'
+      };
+      if (legacyMap[rawPath]) {
+        window.location.replace(legacyMap[rawPath] + (window.location.search || '') + (window.location.hash || ''));
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class'
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/portfolio.css" />
+</head>
+<body class="swiss-dot-canvas antialiased selection:bg-[#0F4C5C] selection:text-white dark:selection:bg-[#2DD4BF] dark:selection:text-[#090D16] min-h-screen flex flex-col">
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:min-h-[44px] focus:inline-flex focus:items-center focus:rounded-xl focus:bg-[#0F4C5C] dark:focus:bg-[#2DD4BF] focus:text-white dark:focus:text-[#090D16] focus:font-jakarta focus:text-sm focus:font-bold focus:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-[#F8FAFC]/90 dark:bg-[#090D16]/90 backdrop-blur-xl border-b border-[#CBD5E1] dark:border-[#1E293B] transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[64px] py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+      <a
+        href="/"
+        aria-label="Klarisse — Home"
+        class="min-h-[44px] min-w-[44px] flex items-center gap-2.5 text-left group shrink-0 cursor-pointer rounded-lg px-1 -ml-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+      >
+        <span class="w-8 h-8 rounded-lg bg-[#0F172A] dark:bg-[#2DD4BF] group-hover:bg-[#0F4C5C] dark:group-hover:bg-teal-300 text-white dark:text-[#090D16] font-mono-jb text-xs font-bold flex items-center justify-center transition-colors shadow-2xs">
+          KT
+        </span>
+        <div class="leading-tight">
+          <span class="font-jakarta text-sm font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] block">
+            Klarisse
+          </span>
+          <span class="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 block">Sydney, Australia</span>
+        </div>
+      </a>
+
+      <div class="flex flex-wrap items-center gap-1 sm:gap-2">
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Primary Navigation">
+          <a
+            href="/case-studies/"
+            class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-200/40 dark:hover:bg-[#1E293B]/60 transition cursor-pointer inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+          >
+            Case Studies
+          </a>
+          <a
+            href="/blog/"
+            class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-200/40 dark:hover:bg-[#1E293B]/60 transition cursor-pointer inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+          >
+            Blog
+          </a>
+          <a
+            href="/about/"
+            class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-lg text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F172A] dark:hover:text-[#F8FAFC] hover:bg-slate-200/40 dark:hover:bg-[#1E293B]/60 transition cursor-pointer inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+          >
+            About
+          </a>
+        </nav>
+
+        <span class="h-5 w-px bg-slate-300/80 dark:bg-slate-700 mx-0.5 hidden sm:inline-block" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Toggle colour theme"
+          title="Toggle Light / Dark Mode"
+          class="min-h-[44px] min-w-[44px] rounded-lg border transition flex items-center justify-center shrink-0 cursor-pointer bg-white dark:bg-[#111827] border-[#CBD5E1] dark:border-[#1E293B] text-[#0F172A] dark:text-[#FBBF24] hover:bg-slate-100 dark:hover:bg-[#1E293B] shadow-2xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+        >
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 404 Bento Card -->
+  <main id="main-content" tabindex="-1" class="flex-1 flex items-center justify-center px-4 sm:px-8 py-12 focus:outline-none">
+    <section class="view-panel bento-card max-w-2xl w-full p-6 sm:p-10 space-y-5">
+      <div class="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+        404 // ROUTE NOT FOUND
+      </div>
+      <h1 class="font-jakarta text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+        This page couldn&rsquo;t be found on klarissedoesdesign.com.
+      </h1>
+      <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
+        The link may have moved or contains a typo. Head back to the Overview, explore Selected Case Studies, or browse field notes on the Blog.
+      </p>
+      <div class="pt-3 border-t border-slate-100 dark:border-[#1E293B] flex flex-wrap gap-2.5">
+        <a
+          href="/"
+          class="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+        >
+          Back to Overview →
+        </a>
+        <a
+          href="/case-studies/"
+          class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+        >
+          Case Studies
+        </a>
+        <a
+          href="/blog/"
+          class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+        >
+          Blog
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Footer (Preserved Identity) -->
+  <footer class="border-t border-[#CBD5E1] dark:border-[#1E293B] bg-white/85 dark:bg-[#111827]/90 backdrop-blur-xs py-4 px-4 sm:px-8 relative z-20 transition-colors">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
+      <p class="leading-relaxed">
+        Shipped with AI helpers, approved by a 9-year-old train SME, business partner, QA tester, and cheerleader-in-chief.
+      </p>
+      <nav class="flex items-center shrink-0" aria-label="Footer Navigation">
+        <a
+          href="https://www.linkedin.com/in/kdtalacay/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[44px] min-w-[44px] px-2.5 rounded-lg hover:text-[#0F172A] dark:hover:text-[#F8FAFC] transition inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4C5C] dark:focus-visible:ring-[#2DD4BF]"
+        >
+          LinkedIn ↗
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('kt-portfolio-theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
