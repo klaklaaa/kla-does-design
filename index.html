@@ -1229,7 +1229,8 @@
           'cat-chaos-arcade',
           'brd-wireframes-workshop',
           'sydney-rail-shift',
-          'nexus-rlm'
+          'nexus-rlm',
+          'sticker-pop-studio'
         ];
         if (availableSlugs.includes(slug)) {
           setActiveArticle(slug);
@@ -1777,6 +1778,27 @@
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Rebuilding a 2025 student accommodation workflow into a 15-iteration live React cockpit—and the five operational handoff blind spots surfaced by testing it with my sister, a practising Operations Manager.
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Blog
+                    </span>
+                  </div>
+                </button>
+
+                {/* BLOG CARD 8: STICKER POP STUDIO */}
+                <button
+                  type="button"
+                  onClick={() => openBlogPost('sticker-pop-studio')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                      Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old Without Writing a Single Line of Code
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Turning 1990s paper-doll nostalgia into a die-cut vinyl sticker dress-up studio with Gemini Canvas—complete with 12 animal stickers, 4 preset stages, and zero lines of code written.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -3201,6 +3223,320 @@
                         className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
                       >
                         View Live Interactive Prototype ↗
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => navigateToView('case-studies')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer ${SHELL_FOCUS}`}
+                      >
+                        View All Selected Work
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              )}
+
+              {/* ARTICLE 7: SCISSORS, PAPER TABS, AND PIXELS (STICKER POP STUDIO — WEEKEND AI LAB) */}
+              {activeArticle === 'sticker-pop-studio' && (
+                <article className="bento-card relative p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  {/* STICKER 1: Cheerful yellow 5-point smiley star tilted near top-right of article header */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -top-5 -right-2 sm:-top-7 sm:-right-6 w-14 h-14 sm:w-20 sm:h-20 rotate-[14deg] drop-shadow-[0_6px_12px_rgba(38,30,53,0.18)] z-10"
+                  >
+                    <svg viewBox="0 0 120 120" fill="none" className="w-full h-full overflow-visible">
+                      <path
+                        d="M60 12L73.5 40.5L105 44.5L81.8 66.2L87.8 97.5L60 82.2L32.2 97.5L38.2 66.2L15 44.5L46.5 40.5L60 12Z"
+                        fill="#FFFFFF"
+                        stroke="#FFFFFF"
+                        strokeWidth="16"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M60 12L73.5 40.5L105 44.5L81.8 66.2L87.8 97.5L60 82.2L32.2 97.5L38.2 66.2L15 44.5L46.5 40.5L60 12Z"
+                        fill="#FFE066"
+                        stroke="#261E35"
+                        strokeWidth="3.8"
+                        strokeLinejoin="round"
+                      />
+                      <circle cx="48" cy="57" r="3.4" fill="#261E35" />
+                      <circle cx="72" cy="57" r="3.4" fill="#261E35" />
+                      <ellipse cx="42.5" cy="64" rx="4.5" ry="2.6" fill="#FF9EB5" />
+                      <ellipse cx="77.5" cy="64" rx="4.5" ry="2.6" fill="#FF9EB5" />
+                      <path d="M52.5 64.5C54.5 69.5 65.5 69.5 67.5 64.5" stroke="#261E35" strokeWidth="3.5" strokeLinecap="round" />
+                    </svg>
+                  </div>
+
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold pr-12 sm:pr-14">
+                      <span>BLOG / WEEKEND AI LAB · CASE STUDY</span>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight pr-6 sm:pr-8">
+                      Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old Without Writing a Single Line of Code
+                    </h1>
+
+                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> Product Designer, Chief Nostalgia Officer &amp; Mum</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Co-Creator &amp; Head of Product:</strong> My 9-Year-Old Daughter (After-School Consultant)</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Build Stack:</strong> Gemini Canvas, Stubborn Art Direction &amp; Zero Coding Experience</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">0</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">Lines of Code Written</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">12</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Die-Cut Pet Stickers</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">14</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Crown-Covering Hairstyles</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">2</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Childhood Eras Bridged</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Introductory Narrative with margin craft-scissors + paper-doll tab sticker */}
+                  <div className="relative space-y-4">
+                    {/* STICKER 2: Pastel pink & mint craft scissors / paper-doll dress tab sticker in outer left margin */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none hidden lg:block absolute -left-20 top-2 w-20 h-20 -rotate-[13deg] drop-shadow-[0_6px_12px_rgba(38,30,53,0.16)] z-10"
+                    >
+                      <svg viewBox="0 0 120 120" fill="none" className="w-full h-full overflow-visible">
+                        <g stroke="#FFFFFF" strokeWidth="15" strokeLinejoin="round" strokeLinecap="round" fill="#FFFFFF">
+                          <path d="M56 26L88 18L94 34L86 40L96 88L46 88L56 40L48 34L56 26Z" />
+                          <rect x="44" y="23" width="12" height="10" rx="2" />
+                          <rect x="86" y="23" width="12" height="10" rx="2" />
+                          <circle cx="32" cy="78" r="11" />
+                          <circle cx="48" cy="96" r="11" />
+                          <path d="M40 70L74 44" />
+                          <path d="M52 86L76 54" />
+                        </g>
+                        {/* Paper-doll dress with folding tabs */}
+                        <rect x="44" y="24" width="12" height="9" rx="2" fill="#FFFDF7" stroke="#261E35" strokeWidth="3" strokeDasharray="3 2" />
+                        <rect x="85" y="24" width="12" height="9" rx="2" fill="#FFFDF7" stroke="#261E35" strokeWidth="3" strokeDasharray="3 2" />
+                        <path d="M56 26L85 26L92 38L83 45L94 86L47 86L58 45L49 38L56 26Z" fill="#FFB5C8" stroke="#261E35" strokeWidth="3.5" strokeLinejoin="round" />
+                        <path d="M58 46H83" stroke="#261E35" strokeWidth="3" strokeLinecap="round" />
+                        {/* Mint craft scissors */}
+                        <path d="M40 70L74 42" stroke="#DCE6F2" strokeWidth="6" strokeLinecap="round" />
+                        <path d="M40 70L74 42" stroke="#261E35" strokeWidth="3.2" strokeLinecap="round" />
+                        <path d="M50 86L76 52" stroke="#DCE6F2" strokeWidth="6" strokeLinecap="round" />
+                        <path d="M50 86L76 52" stroke="#261E35" strokeWidth="3.2" strokeLinecap="round" />
+                        <circle cx="31" cy="78" r="10.5" fill="#9AE6C8" stroke="#261E35" strokeWidth="3.5" />
+                        <circle cx="31" cy="78" r="4.2" fill="#FFFFFF" stroke="#261E35" strokeWidth="2.5" />
+                        <circle cx="48" cy="95" r="10.5" fill="#9AE6C8" stroke="#261E35" strokeWidth="3.5" />
+                        <circle cx="48" cy="95" r="4.2" fill="#FFFFFF" stroke="#261E35" strokeWidth="2.5" />
+                        <circle cx="56" cy="65" r="2.8" fill="#FFE066" stroke="#261E35" strokeWidth="2" />
+                      </svg>
+                    </div>
+
+                    <p>
+                      Watching my nine-year-old daughter lose hours to Toca Boca hits me with an immediate wave of 1990s flashbacks. Strip away the glowing touchscreen and upbeat sound effects, and her digital obsession is the exact spiritual successor to the paper dolls I spent my childhood carefully snipping out of glossy books—praying I wouldn&apos;t accidentally slice off the tiny white folding tabs that kept a denim jacket attached to cardboard shoulders.
+                    </p>
+
+                    <p>
+                      Naturally, I wanted to build a version we could call our own. I couldn&apos;t recreate an entire open-world universe solo, and I don&apos;t have a coding background to fall back on. That sparked the Eureka moment: what if we zoomed in on the single part kids love most—styling characters and decorating little scenes—and wrapped the whole thing in the thick, white-bordered aesthetic of 90s vinyl stickers? With Gemini translating my plain-English creative direction into a working game, someone who can&apos;t write a line of code could finally turn a nostalgic daydream into something real for her kid.
+                    </p>
+                  </div>
+
+                  {/* CARD 1: PILLAR 1 + Strawberry Boba Sticker */}
+                  <div className="relative p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    {/* STICKER 3: Pastel strawberry boba tea cup perched on top-right corner of Card 1 */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none hidden sm:block absolute -top-7 -right-5 w-[74px] h-[74px] rotate-[11deg] drop-shadow-[0_6px_12px_rgba(38,30,53,0.16)] z-10"
+                    >
+                      <svg viewBox="0 0 120 120" fill="none" className="w-full h-full overflow-visible">
+                        <g fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="15" strokeLinejoin="round" strokeLinecap="round">
+                          <rect x="54" y="10" width="12" height="30" rx="4" />
+                          <path d="M32 42H88L82 100C81.5 104 78 107 74 107H46C42 107 38.5 104 38 100L32 42Z" />
+                          <path d="M28 42C28 33 42 28 60 28C78 28 92 33 92 42H28Z" />
+                        </g>
+                        <rect x="54" y="10" width="12" height="26" rx="4" fill="#9AE6C8" stroke="#261E35" strokeWidth="3.5" />
+                        <path d="M30 42C30 33 43 29 60 29C77 29 90 33 90 42H30Z" fill="#FFF7FA" stroke="#261E35" strokeWidth="3.5" strokeLinejoin="round" />
+                        <path d="M33 42H87L81.5 99C81 103 78 106 74 106H46C42 106 39 103 38.5 99L33 42Z" fill="#FFB5C8" stroke="#261E35" strokeWidth="3.5" strokeLinejoin="round" />
+                        <path d="M34.5 54C44 59 52 50 60 54C68 58 76 50 85.5 54" stroke="#FFF7FA" strokeWidth="4" strokeLinecap="round" />
+                        <circle cx="48" cy="95" r="4.5" fill="#261E35" />
+                        <circle cx="60" cy="97" r="4.5" fill="#261E35" />
+                        <circle cx="72" cy="94" r="4.5" fill="#261E35" />
+                        <circle cx="54" cy="86" r="4" fill="#261E35" />
+                        <circle cx="67" cy="85" r="4" fill="#261E35" />
+                        <circle cx="50" cy="68" r="2.8" fill="#261E35" />
+                        <circle cx="70" cy="68" r="2.8" fill="#261E35" />
+                        <path d="M55 72C57 75.5 63 75.5 65 72" stroke="#261E35" strokeWidth="3" strokeLinecap="round" />
+                      </svg>
+                    </div>
+
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] sm:pr-12">
+                      Pillar 1: Art Direction — Chasing That Glossy 90s Sticker Sheet Feel
+                    </h2>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Thick White Die-Cut Borders:</strong> Flat digital clip art wasn&apos;t going to cut it. Every character, outfit, hairstyle, and prop had to look like a chunky vinyl sticker peeled fresh off a sheet, complete with crisp white outlines and a soft pop off the page.
+                      </li>
+                      <li>
+                        <strong>Banishing Every Last Emoji:</strong> Early on, default system emojis snuck onto the buttons and completely broke the spell. I had Gemini evict every single emoji from the interface and replace them with custom-drawn kawaii sticker icons so the whole studio felt like one cohesive toy box.
+                      </li>
+                      <li>
+                        <strong>Four Scenes &amp; a Polaroid Keeper:</strong> Because half the fun of paper dolls was inventing dramatic storylines on the living-room carpet, we built four preset stages—Pastel Bedroom, Boba Café, Sunset Skatepark, and Y2K Photo Booth—plus a Polaroid snapshot feature so she can caption and save her favourite outfits.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* CARD 2: PILLAR 2 */}
+                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      Pillar 2: Visual QA — The Giant Smiley Star &amp; The Great Hairline Crisis
+                    </h2>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Debugging by Eye, Not Code:</strong> You don&apos;t need to read code to know when your interface is staging a coup. In one early build, a sizing hiccup caused the tiny smiley star icon from the header to balloon to the size of the entire iPad screen, grinning back at me like a benevolent sun god.
+                      </li>
+                      <li>
+                        <strong>The Unintentional Bald Era:</strong> In the very next version, every hairstyle sat a fraction too low on the forehead—leaving our poor paper doll sporting a dramatic, shiny bald crown across every single look. Describing the disaster in plain English was all it took for Gemini to pull the hairlines up over the crown (while keeping the bald look around as an intentional Sleek Buzz style for good measure).
+                      </li>
+                      <li>
+                        <strong>Surviving a Blank-Screen Plot Twist:</strong> Even playful side projects have their dramatic moments, including a brief hiccup where an overzealous update wiped the entire sticker stage blank before we untangled the studio and brought everyone back.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* CARD 3: PILLAR 3 + Sulphur-Crested Cockatoo Sticker */}
+                  <div className="relative p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4">
+                    {/* STICKER 4: Cute white sulphur-crested cockatoo perched on top-right corner of Card 3 */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none hidden sm:block absolute -top-7 -right-5 w-[78px] h-[78px] -rotate-[10deg] drop-shadow-[0_6px_12px_rgba(38,30,53,0.16)] z-10"
+                    >
+                      <svg viewBox="0 0 120 120" fill="none" className="w-full h-full overflow-visible">
+                        <g fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="15" strokeLinejoin="round" strokeLinecap="round">
+                          <path d="M54 32C44 16 28 16 24 24C34 24 41 29 44 37C35 28 24 31 22 39C32 37 40 41 44 47" />
+                          <path d="M40 52C40 36 53 28 67 30C80 32 88 43 87 58C86 73 79 90 66 96C52 102 38 96 36 82C34 71 40 62 40 52Z" />
+                          <path d="M84 48C94 49 97 57 90 64C86 67 82 65 81 61" />
+                        </g>
+                        {/* Sulphur-yellow crest */}
+                        <path d="M55 33C45 16 28 15 24 24C35 23 43 29 46 37Z" fill="#FFE066" stroke="#261E35" strokeWidth="3.4" strokeLinejoin="round" />
+                        <path d="M48 39C37 28 25 30 22 38C32 37 40 41 44 47Z" fill="#FFE066" stroke="#261E35" strokeWidth="3.4" strokeLinejoin="round" />
+                        {/* Cockatoo body */}
+                        <path d="M40 52C40 36 53 28 67 30C80 32 88 43 87 58C86 73 79 90 66 96C52 102 38 96 36 82C34 71 40 62 40 52Z" fill="#FFFDF9" stroke="#261E35" strokeWidth="3.6" strokeLinejoin="round" />
+                        {/* Wing detail */}
+                        <path d="M46 66C55 62 68 68 67 82C59 86 48 83 45 75" fill="#F1EEF9" stroke="#261E35" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                        {/* Beak */}
+                        <path d="M83 48C93 48 96 57 89 63C85 66 81 64 80 59Z" fill="#261E35" stroke="#261E35" strokeWidth="2.5" strokeLinejoin="round" />
+                        {/* Eye & cheek blush */}
+                        <circle cx="70" cy="48" r="3.6" fill="#261E35" />
+                        <circle cx="71.2" cy="46.8" r="1.2" fill="#FFFFFF" />
+                        <ellipse cx="64" cy="56" rx="5" ry="3" fill="#FFB5C8" />
+                        {/* Little feet */}
+                        <path d="M51 98V106M63 97V105" stroke="#261E35" strokeWidth="3.4" strokeLinecap="round" />
+                      </svg>
+                    </div>
+
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] sm:pr-12">
+                      Pillar 3: Expanding the Closet Like The Sims
+                    </h2>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Giving Shoes the Respect They Deserve:</strong> A handful of outfits was never going to satisfy a seasoned Toca Boca veteran. Taking a page straight out of The Sims, we split shoes, accessories, outfits, hairstyles, and pets into their own dedicated wardrobe containers—and added Boy and Girl body options where every single piece stays mix-and-matchable.
+                      </li>
+                      <li>
+                        <strong>A 12-Animal Sticker Menagerie:</strong> Cats and dogs were a given, obviously. Less obvious—and infinitely more fun—was building custom die-cut stickers for a gecko, alpaca, snake, crocodile, otter, cockatoo, bunny, guinea pig, chicken, and a very fluffy cow, all ready to be peeled and dropped onto any stage.
+                      </li>
+                    </ul>
+                    <div className="overflow-x-auto rounded-xl border border-emerald-200/90 dark:border-emerald-800/70 bg-white dark:bg-[#111827]">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[480px]">
+                        <tbody className="divide-y divide-slate-200 dark:divide-[#1E293B]">
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC] w-2/5">
+                              No Open-World Game Engine
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Focused 100% on character styling, draggable sticker props, and 4 preset stages.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC] w-2/5">
+                              Zero Coding Background
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Used plain-English art direction and screenshot callouts to fix visual quirks.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC] w-2/5">
+                              Clashing System Emojis
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Replaced every default icon with a matching custom-illustrated sticker set.
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* DARK KEY TAKEAWAY CARD + Retro Polaroid Camera Sticker */}
+                  <div className="relative p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
+                    {/* STICKER 5: Retro pastel Polaroid camera tucked near top-right corner of Dark Key Takeaway card */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none select-none hidden sm:block absolute -top-7 -right-4 w-[76px] h-[76px] rotate-[13deg] drop-shadow-[0_6px_14px_rgba(15,23,42,0.35)] z-10"
+                    >
+                      <svg viewBox="0 0 120 120" fill="none" className="w-full h-full overflow-visible">
+                        <rect x="16" y="26" width="88" height="68" rx="14" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="15" strokeLinejoin="round" />
+                        <rect x="16" y="26" width="88" height="68" rx="14" fill="#F7F1FF" stroke="#261E35" strokeWidth="3.6" />
+                        <path d="M18 70H102" stroke="#261E35" strokeWidth="3" />
+                        <rect x="18" y="70" width="84" height="22" rx="10" fill="#E9DFF8" />
+                        {/* Rainbow retro stripe */}
+                        <rect x="55" y="70" width="3.5" height="22" fill="#FF9EB5" />
+                        <rect x="58.5" y="70" width="3.5" height="22" fill="#FFE066" />
+                        <rect x="62" y="70" width="3.5" height="22" fill="#9AE6C8" />
+                        {/* Flash & viewfinder */}
+                        <rect x="27" y="36" width="16" height="10" rx="3" fill="#FFE066" stroke="#261E35" strokeWidth="2.8" />
+                        <circle cx="88" cy="41" r="5" fill="#FF9EB5" stroke="#261E35" strokeWidth="2.8" />
+                        {/* Camera lens */}
+                        <circle cx="60" cy="54" r="16" fill="#FFFFFF" stroke="#261E35" strokeWidth="3.5" />
+                        <circle cx="60" cy="54" r="10.5" fill="#261E35" />
+                        <circle cx="64" cy="50" r="3" fill="#9AE6C8" />
+                        {/* Photo slot */}
+                        <rect x="36" y="80" width="48" height="5" rx="2.5" fill="#261E35" />
+                      </svg>
+                    </div>
+
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24] sm:pr-12">
+                      KEY TAKEAWAY FOR DESIGNERS
+                    </div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100 sm:pr-10">
+                      AI&apos;s real breakthrough for designers isn&apos;t raw speed—it&apos;s creative permission. For years, non-coding designers had to leave personal, whimsical ideas trapped in static mockups because turning them into playable software required an engineering team. When AI removes that technical barrier, our taste, nostalgia, and empathy for the people we&apos;re designing for become the only limits that matter.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">PLAY &amp; EXPLORE</span>
+                      <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Try Sticker Pop Studio or browse more selected work.</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Launch Sticker Pop Studio
                       </a>
                       <button
                         type="button"
