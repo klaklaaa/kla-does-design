@@ -3547,7 +3547,7 @@
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href="#"
+                        href="/games/sticker_pop_studio.html"
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}

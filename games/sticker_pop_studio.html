@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sticker Pop Studio — 90s Paper Doll Dress-Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFF7ED;
+      --ink-dark: #2D2438;
+      --pink-pop: #FF7AA2;
+      --yellow-pop: #FFD166;
+      --mint-pop: #80ED99;
+      --lilac-pop: #BDB2FF;
+      --sky-pop: #7BDFF2;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(#F4D5C0 1.75px, transparent 1.75px),
+        radial-gradient(#FFE3EC 1.75px, var(--bg-cream) 1.75px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--ink-dark);
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Tactile 90s Vinyl Sticker Button */
+    .sticker-btn {
+      box-shadow: 0 3px 0 #2D2438;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .sticker-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 4.5px 0 #2D2438;
+    }
+    .sticker-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #2D2438;
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(0.75) rotate(-4deg); opacity: 0; }
+      65% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-sticker-pop {
+      animation: stickerPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes dollBounce {
+      0% { transform: scale(1, 1); }
+      30% { transform: scale(1.06, 0.94); }
+      60% { transform: scale(0.96, 1.04); }
+      100% { transform: scale(1, 1); }
+    }
+    .animate-doll-bounce {
+      animation: dollBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0) scale(0.4) rotate(0deg); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-55px) scale(1.15) rotate(35deg); opacity: 0; }
+    }
+    .sparkle-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleFloat 0.95s ease-out forwards;
+      z-index: 40;
+    }
+
+    .cute-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .cute-scroll::-webkit-scrollbar-track {
+      background: #FFF1E6;
+      border-radius: 999px;
+    }
+    .cute-scroll::-webkit-scrollbar-thumb {
+      background: #F4A2B8;
+      border-radius: 999px;
+      border: 2px solid #FFF1E6;
+    }
+
+    .polaroid-card {
+      background: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(45, 36, 56, 0.28), 0 4px 0 #2D2438;
+    }
+
+    /* Responsive Studio Layout: Expansive Stage Canvas + Compact 300px Wardrobe Sidebar */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+    @media (min-width: 820px) {
+      .studio-grid {
+        grid-template-columns: minmax(0, 1fr) 300px;
+        gap: 1rem;
+      }
+    }
+
+    .stage-canvas-box {
+      min-height: 440px;
+    }
+    @media (min-width: 820px) {
+      .stage-canvas-box {
+        min-height: 520px;
+        height: 62vh;
+        max-height: 700px;
+      }
+    }
+
+    svg {
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- GLOBAL HIDDEN SVG FILTER DEFINITIONS (0x0 dimensions so it never affects layout) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Thick Vinyl Die-Cut White Border for Main Paper Doll Character -->
+      <filter id="die-cut-character" x="-28%" y="-28%" width="156%" height="156%">
+        <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="6.5"></feMorphology>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE_FILL"></feFlood>
+        <feComposite in="WHITE_FILL" in2="DILATED" operator="in" result="WHITE_BORDER"></feComposite>
+        <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#2D2438" flood-opacity="0.24" result="SHADOWED_BORDER"/>
+        <feMerge>
+          <feMergeNode in="SHADOWED_BORDER"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Medium Die-Cut White Border for Stage Props, Pets & Wardrobe Cards -->
+      <filter id="die-cut-sticker" x="-30%" y="-30%" width="160%" height="160%">
+        <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="5.5"></feMorphology>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE_FILL"></feFlood>
+        <feComposite in="WHITE_FILL" in2="DILATED" operator="in" result="WHITE_BORDER"></feComposite>
+        <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" flood-color="#2D2438" flood-opacity="0.22" result="SHADOWED_BORDER"/>
+        <feMerge>
+          <feMergeNode in="SHADOWED_BORDER"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Crisp Die-Cut White Border for Compact UI Icons -->
+      <filter id="die-cut-icon" x="-35%" y="-35%" width="170%" height="170%">
+        <feMorphology in="SourceAlpha" result="DILATED" operator="dilate" radius="2.5"></feMorphology>
+        <feFlood flood-color="#FFFFFF" flood-opacity="1" result="WHITE_FILL"></feFlood>
+        <feComposite in="WHITE_FILL" in2="DILATED" operator="in" result="WHITE_BORDER"></feComposite>
+        <feDropShadow dx="0" dy="1.8" stdDeviation="1.4" flood-color="#2D2438" flood-opacity="0.22" result="SHADOWED_BORDER"/>
+        <feMerge>
+          <feMergeNode in="SHADOWED_BORDER"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="w-full bg-white/95 backdrop-blur-md border-b-2 border-[#2D2438] px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30 sticky top-0">
+    <!-- Brand Logo & Title -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#FF7AA2] to-[#FFB347] flex items-center justify-center shadow-sm border-2 border-[#2D2438] shrink-0" style="transform: rotate(-4deg);">
+        <svg viewBox="0 0 36 36" width="28" height="28" style="width:28px;height:28px;flex-shrink:0;overflow:visible;">
+          <g filter="url(#die-cut-icon)">
+            <path d="M18 3 L22 13 L33 14 L25 21 L27 32 L18 26 L9 32 L11 21 L3 14 L14 13 Z" fill="#FFF380" stroke="#2D2438" stroke-width="2.4" stroke-linejoin="round"/>
+            <circle cx="15" cy="17" r="1.6" fill="#2D2438"/>
+            <circle cx="21" cy="17" r="1.6" fill="#2D2438"/>
+            <path d="M15.8 20.2 Q18 22.4 20.2 20.2" stroke="#2D2438" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="font-display text-lg sm:text-xl font-bold tracking-tight text-[#2D2438] leading-none">
+            Sticker Pop <span class="text-[#FF5D8F]">Studio</span>
+          </h1>
+          <span class="bg-[#FFF3B0] text-[#2D2438] border border-[#2D2438] rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
+            90s Paper Doll Studio
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Controls -->
+    <div class="flex items-center gap-2">
+      <button id="btn-randomize" class="sticker-btn bg-[#FFF3B0] hover:bg-[#FFE875] text-[#2D2438] font-display font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-2xl border-2 border-[#2D2438] flex items-center gap-1.5" title="Surprise Outfit">
+        <span id="icon-slot-shuffle" class="inline-flex items-center justify-center shrink-0" style="width:20px;height:20px;"></span>
+        <span class="hidden sm:inline">Randomise</span>
+      </button>
+
+      <button id="btn-reset" class="sticker-btn bg-[#E8F1F5] hover:bg-[#D5E7F0] text-[#2D2438] font-display font-semibold text-xs sm:text-sm px-3 py-1.5 rounded-2xl border-2 border-[#2D2438] flex items-center gap-1.5" title="Reset Character">
+        <span id="icon-slot-reset" class="inline-flex items-center justify-center shrink-0" style="width:20px;height:20px;"></span>
+        <span class="hidden md:inline">Reset</span>
+      </button>
+
+      <button id="btn-mute" class="sticker-btn bg-white hover:bg-[#FFF0F5] text-[#2D2438] w-9 h-9 rounded-2xl border-2 border-[#2D2438] flex items-center justify-center shrink-0" title="Toggle Sound Effects">
+        <span id="icon-slot-sound" class="inline-flex items-center justify-center shrink-0" style="width:20px;height:20px;"></span>
+      </button>
+
+      <button id="btn-snap" class="sticker-btn bg-[#FF7AA2] hover:bg-[#FF6392] text-white font-display font-semibold text-xs sm:text-sm px-3.5 py-1.5 rounded-2xl border-2 border-[#2D2438] flex items-center gap-1.5">
+        <span id="icon-slot-camera" class="inline-flex items-center justify-center shrink-0" style="width:20px;height:20px;"></span>
+        <span>Snap Sticker Photo</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE: EXPANSIVE STAGE (LEFT) + COMPACT 300PX SIMS-STYLE WARDROBE (RIGHT) -->
+  <main class="flex-1 w-full max-w-[1600px] mx-auto p-2.5 sm:p-4 studio-grid items-stretch">
+
+    <!-- LEFT COLUMN: INTERACTIVE STAGE & STICKER PROP TRAY -->
+    <section class="flex flex-col gap-2.5 min-w-0">
+      <!-- Stage Switcher Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 px-3 py-1.5 rounded-3xl border-2 border-[#2D2438] shadow-sm">
+        <span class="font-display font-bold text-xs text-[#6D5D7A] uppercase tracking-wider px-1">
+          Stage Scene
+        </span>
+        <div id="stage-pills" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- Interactive Stage Viewport -->
+      <div id="stage-canvas" class="stage-canvas-box relative w-full bg-white rounded-[28px] border-[3px] border-[#2D2438] shadow-[0_6px_0_#2D2438] overflow-hidden touch-none">
+        <svg id="stage-svg" viewBox="0 0 800 560" width="800" height="560" style="width:100%;height:100%;display:block;" preserveAspectRatio="xMidYMid slice">
+          <g id="stage-bg-layer"></g>
+          <g id="stage-props-layer"></g>
+          <g id="doll-anchor" transform="translate(380, 305)" style="cursor: grab;">
+            <g id="doll-bounce-wrapper">
+              <g id="doll-scale-wrapper" transform="scale(1.16)">
+                <g id="doll-sticker-root" filter="url(#die-cut-character)"></g>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Sparkle Overlay Container -->
+        <div id="sparkle-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- Subtle Stage Hint Badge -->
+        <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-full border-2 border-[#2D2438] text-[11px] font-bold text-[#2D2438] shadow-sm pointer-events-none flex items-center gap-1.5">
+          <span id="icon-slot-hand" class="inline-flex items-center justify-center shrink-0" style="width:16px;height:16px;"></span>
+          <span>Drag doll, pets or stickers! Double-tap sticker to peel off</span>
+        </div>
+
+        <!-- Clear Stage Stickers Button -->
+        <button id="btn-clear-props" class="hidden absolute bottom-3 right-3 bg-[#FFE5EC] hover:bg-[#FFC2D1] px-3 py-1 rounded-full border-2 border-[#2D2438] text-[11px] font-bold text-[#2D2438] shadow-sm transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>Clear Stickers</span>
+          <span id="icon-slot-broom" class="inline-flex items-center justify-center shrink-0" style="width:16px;height:16px;"></span>
+        </button>
+      </div>
+
+      <!-- Peel & Stick Stage Prop Tray -->
+      <div class="bg-white/95 rounded-3xl px-3 py-2 border-2 border-[#2D2438] shadow-sm flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="icon-slot-tray-sparkle" class="inline-flex items-center justify-center shrink-0" style="width:24px;height:24px;"></span>
+          <div>
+            <h3 class="font-display font-bold text-xs sm:text-sm leading-tight">Stage Sticker Props</h3>
+            <p class="text-[10px] text-[#8E7C93] font-semibold">Tap a sticker to pop it onto the scene!</p>
+          </div>
+        </div>
+        <div id="stage-prop-tray" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: COMPACT 300PX SIMS-STYLE WARDROBE, SHOES, PETS & AI STYLIST -->
+    <section id="wardrobe-panel" class="bg-white rounded-[26px] border-[3px] border-[#2D2438] shadow-[0_6px_0_#2D2438] flex flex-col overflow-hidden min-h-[440px] max-h-[790px]">
+      <!-- 7 Sims-Style Category Tabs -->
+      <div id="category-tabs" class="grid grid-cols-7 gap-0.5 p-1.5 bg-[#FFF1E6] border-b-2 border-[#2D2438]"></div>
+      <!-- Sub-bar (Girl/Boy + Skin Tones / Hair Colours / Category Tips) -->
+      <div id="drawer-subbar" class="px-2.5 py-2 bg-[#FFF9F4] border-b border-[#F3D5C0] flex flex-wrap items-center justify-between gap-1.5"></div>
+      <!-- Scrollable Wardrobe / Pet / Stylist Grid -->
+      <div id="wardrobe-grid" class="flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]"></div>
+    </section>
+  </main>
+
+  <!-- 90s POLAROID SNAPSHOT MODAL -->
+  <div id="polaroid-modal" class="fixed inset-0 bg-[#2D2438]/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="polaroid-card rounded-2xl p-4 sm:p-5 max-w-md w-full border-2 border-[#2D2438] animate-sticker-pop flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between">
+        <span class="font-display font-bold text-base text-[#FF5D8F] flex items-center gap-2">
+          <span id="icon-slot-modal-star" class="inline-flex items-center justify-center shrink-0" style="width:24px;height:24px;"></span>
+          <span>90s Sticker Snapshot</span>
+        </span>
+        <button id="btn-close-modal" class="w-8 h-8 rounded-full bg-[#F3E8EE] hover:bg-[#FFD6E0] border-2 border-[#2D2438] flex items-center justify-center cursor-pointer" aria-label="Close Snapshot Modal">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="width:16px;height:16px;flex-shrink:0;">
+            <path d="M6 6 L18 18 M18 6 L6 18" stroke="#2D2438" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="w-full bg-white p-3 pb-5 rounded-xl border-2 border-[#E5D9D2] shadow-inner flex flex-col items-center gap-3 relative">
+        <div class="w-full aspect-[800/560] rounded-lg overflow-hidden border-2 border-[#2D2438] bg-[#FFF6EC]">
+          <img id="polaroid-preview-img" alt="Your Sticker Pop Snapshot" class="w-full h-full object-cover" />
+        </div>
+        <div class="w-full flex items-center gap-2 px-1">
+          <span id="icon-slot-polaroid-heart" class="inline-flex items-center justify-center shrink-0" style="width:24px;height:24px;"></span>
+          <input
+            id="polaroid-caption-input"
+            type="text"
+            maxlength="34"
+            value="Besties 1998"
+            placeholder="Write a cute 90s caption..."
+            class="w-full text-center font-display font-semibold text-lg text-[#2D2438] bg-transparent border-b-2 border-dashed border-[#F4A2B8] focus:border-[#FF5D8F] focus:outline-none py-1"
+          />
+          <span id="icon-slot-polaroid-daisy" class="inline-flex items-center justify-center shrink-0" style="width:24px;height:24px;"></span>
+        </div>
+      </div>
+
+      <div class="w-full flex gap-2.5">
+        <button id="btn-download-png" class="flex-1 sticker-btn bg-[#6BCB77] hover:bg-[#57B863] text-white font-display font-bold py-2.5 px-4 rounded-2xl border-2 border-[#2D2438] flex items-center justify-center gap-2">
+          <span id="icon-slot-save" class="inline-flex items-center justify-center shrink-0" style="width:20px;height:20px;"></span>
+          <span>Download PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2D2438] text-white font-display font-semibold text-sm px-4 py-2 rounded-full border-2 border-white shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2">
+    <span id="toast-icon" class="inline-flex items-center justify-center shrink-0" style="width:18px;height:18px;"></span>
+    <span id="toast-text">Styled!</span>
+  </div>
+
+  <script>
+    // ============================================================================
+    // 1. SYNTHESISED WEB AUDIO SOUND EFFECTS (Zero External Audio URLs)
+    // ============================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playPop() {
+        if (this.muted) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } catch (_) {}
+      }
+
+      playPeel() {
+        if (this.muted) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(580, now + 0.13);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        } catch (_) {}
+      }
+
+      playSparkle() {
+        if (this.muted) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const now = this.ctx.currentTime + i * 0.055;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.21);
+          });
+        } catch (_) {}
+      }
+
+      playShutter() {
+        if (this.muted) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(440, now + 0.045);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (_) {}
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    // ============================================================================
+    // 2. CUSTOM DIE-CUT KAWAII SVG STICKER ICON LIBRARY (Zero Emojis)
+    // ============================================================================
+    const STROKE = '#2D2438';
+
+    const STICKER_ICONS = {
+      dice: `
+        <rect x="6" y="6" width="24" height="24" rx="7" fill="#FFD166" stroke="${STROKE}" stroke-width="2.6"/>
+        <circle cx="13" cy="13" r="2.2" fill="${STROKE}"/>
+        <circle cx="23" cy="13" r="2.2" fill="${STROKE}"/>
+        <circle cx="18" cy="18" r="2.2" fill="${STROKE}"/>
+        <circle cx="13" cy="23" r="2.2" fill="${STROKE}"/>
+        <circle cx="23" cy="23" r="2.2" fill="${STROKE}"/>
+      `,
+      reset: `
+        <circle cx="18" cy="18" r="13" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.6"/>
+        <path d="M23 18 A5 5 0 1 1 18 13" fill="none" stroke="${STROKE}" stroke-width="2.6" stroke-linecap="round"/>
+        <polygon points="18,9 24,13 18,17" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2" stroke-linejoin="round"/>
+      `,
+      camera: `
+        <rect x="5" y="10" width="26" height="19" rx="6" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.6"/>
+        <rect x="11" y="6" width="14" height="5" rx="2.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+        <circle cx="18" cy="19.5" r="5.5" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.4"/>
+        <circle cx="26" cy="14" r="1.8" fill="#FF7AA2"/>
+      `,
+      soundOn: `
+        <path d="M7 14 H12 L19 8 V28 L12 22 H7 Z" fill="#80ED99" stroke="${STROKE}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M23 13 Q27 18 23 23" fill="none" stroke="${STROKE}" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M26 10 Q32 18 26 26" fill="none" stroke="${STROKE}" stroke-width="2.5" stroke-linecap="round"/>
+      `,
+      soundOff: `
+        <path d="M7 14 H12 L19 8 V28 L12 22 H7 Z" fill="#E2E8F0" stroke="${STROKE}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M23 14 L30 22 M30 14 L23 22" stroke="#FF5D8F" stroke-width="2.8" stroke-linecap="round"/>
+      `,
+      hand: `
+        <path d="M14 6 A3 3 0 0 1 20 6 V16 H23 A3 3 0 0 1 29 19 V24 C29 29 25 32 19 32 H15 C10 32 7 28 7 23 V18 A3 3 0 0 1 13 18 V20 H14 Z" fill="#FFE5D9" stroke="${STROKE}" stroke-width="2.5" stroke-linejoin="round"/>
+      `,
+      broom: `
+        <line x1="25" y1="6" x2="15" y2="18" stroke="#D4A373" stroke-width="4" stroke-linecap="round"/>
+        <path d="M11 16 L20 22 L15 31 L5 25 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+      `,
+      sparkle: `
+        <path d="M18 3 L21.5 14.5 L33 18 L21.5 21.5 L18 33 L14.5 21.5 L3 18 L14.5 14.5 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+      `,
+      heart: `
+        <path d="M18 31 C18 31 5 22 5 13 C5 8.5 8.5 5.5 12.5 5.5 C15.2 5.5 17.2 7 18 9 C18.8 7 20.8 5.5 23.5 5.5 C27.5 5.5 31 8.5 31 13 C31 22 18 31 18 31 Z" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.5" stroke-linejoin="round"/>
+      `,
+      daisy: `
+        <g fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2">
+          <circle cx="18" cy="8" r="4.5"/>
+          <circle cx="18" cy="28" r="4.5"/>
+          <circle cx="8" cy="18" r="4.5"/>
+          <circle cx="28" cy="18" r="4.5"/>
+          <circle cx="11" cy="11" r="4.5"/>
+          <circle cx="25" cy="25" r="4.5"/>
+          <circle cx="25" cy="11" r="4.5"/>
+          <circle cx="11" cy="25" r="4.5"/>
+        </g>
+        <circle cx="18" cy="18" r="6" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+      `,
+      bolt: `
+        <polygon points="20,4 8,20 17,20 15,32 28,16 19,16" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+      `,
+      save: `
+        <rect x="6" y="6" width="24" height="24" rx="5" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.5"/>
+        <rect x="11" y="6" width="14" height="8" rx="2" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2"/>
+        <rect x="10" y="19" width="16" height="11" rx="2" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2"/>
+      `,
+      noneCross: `
+        <circle cx="18" cy="18" r="12" fill="#F1F5F9" stroke="${STROKE}" stroke-width="2.5"/>
+        <line x1="10" y1="26" x2="26" y2="10" stroke="#FF5D8F" stroke-width="3" stroke-linecap="round"/>
+      `,
+      stageBedroom: `
+        <rect x="5" y="16" width="26" height="13" rx="4" fill="#BDB2FF" stroke="${STROKE}" stroke-width="2.4"/>
+        <rect x="8" y="10" width="9" height="7" rx="3" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2"/>
+        <rect x="19" y="10" width="9" height="7" rx="3" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2"/>
+        <path d="M5 20 H31 V26 A3 3 0 0 1 28 29 H8 A3 3 0 0 1 5 26 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.4"/>
+      `,
+      stageBoba: `
+        <line x1="21" y1="4" x2="18" y2="12" stroke="#FF5D8F" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M10 12 H26 L23.5 30 H12.5 Z" fill="#F4D5B8" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+        <ellipse cx="18" cy="12" rx="9" ry="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.2"/>
+        <circle cx="15.5" cy="25" r="2" fill="${STROKE}"/>
+        <circle cx="20.5" cy="26" r="2" fill="${STROKE}"/>
+      `,
+      stageSkate: `
+        <rect x="4" y="14" width="28" height="7" rx="3.5" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.4"/>
+        <circle cx="10" cy="24" r="3.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+        <circle cx="26" cy="24" r="3.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+      `,
+      stagePhoto: `
+        <path d="M18 30 C18 30 6 22 6 13.5 C6 9 9.5 6 13 6 C15.5 6 17.2 7.5 18 9.2 C18.8 7.5 20.5 6 23 6 C26.5 6 30 9 30 13.5 C30 22 18 30 18 30 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.4"/>
+        <circle cx="18" cy="16" r="4.5" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2"/>
+      `,
+      tabFace: `
+        <circle cx="18" cy="18" r="12" fill="#FFE5D9" stroke="${STROKE}" stroke-width="2.5"/>
+        <circle cx="14" cy="16" r="1.8" fill="${STROKE}"/>
+        <circle cx="22" cy="16" r="1.8" fill="${STROKE}"/>
+        <path d="M14.5 20.5 Q18 24 21.5 20.5" fill="none" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+      `,
+      tabHair: `
+        <circle cx="10" cy="10" r="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.3"/>
+        <circle cx="26" cy="10" r="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.3"/>
+        <path d="M8 22 C8 12 28 12 28 22 C28 27 23 29 18 29 C13 29 8 27 8 22 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.5"/>
+      `,
+      tabOutfits: `
+        <path d="M12 7 L6 13 L10 17 L13 14 V29 H23 V14 L26 17 L30 13 L24 7 H21 Q18 11 15 7 Z" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+      `,
+      tabShoes: `
+        <path d="M7 22 C7 16 14 14 20 16 L28 19 C30 20 30 25 27 25 H8 C7 25 7 23 7 22 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+        <rect x="7" y="25" width="22" height="4" rx="2" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2"/>
+      `,
+      tabExtras: `
+        <path d="M7 23 L10 12 L18 18 L26 12 L29 23 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="10" cy="10" r="2.2" fill="#FF7AA2" stroke="${STROKE}" stroke-width="1.8"/>
+        <circle cx="18" cy="15" r="2.2" fill="#7BDFF2" stroke="${STROKE}" stroke-width="1.8"/>
+        <circle cx="26" cy="10" r="2.2" fill="#FF7AA2" stroke="${STROKE}" stroke-width="1.8"/>
+      `,
+      tabPets: `
+        <ellipse cx="18" cy="21" rx="7.5" ry="6" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.3"/>
+        <circle cx="10" cy="13" r="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.1"/>
+        <circle cx="15.5" cy="10" r="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.1"/>
+        <circle cx="20.5" cy="10" r="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.1"/>
+        <circle cx="26" cy="13" r="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.1"/>
+      `,
+      tabAi: `
+        <line x1="8" y1="28" x2="22" y2="14" stroke="#9B5DE5" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 5 L26 11 L32 13 L26 15 L24 21 L22 15 L16 13 L22 11 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2" stroke-linejoin="round"/>
+      `,
+      girlBadge: `
+        <circle cx="18" cy="18" r="12" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.4"/>
+        <path d="M12 13 L18 18 L12 23 Z M24 13 L18 18 L24 23 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="2.4" fill="#FFD166" stroke="${STROKE}" stroke-width="1.8"/>
+      `,
+      boyBadge: `
+        <circle cx="18" cy="18" r="12" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.4"/>
+        <polygon points="18,9 26,17 22,17 22,26 14,26 14,17 10,17" fill="#FFD166" stroke="${STROKE}" stroke-width="2" stroke-linejoin="round"/>
+      `,
+      aiBerry: `
+        <path d="M18 30 C11 26 9 16 13 12 C16 10 20 10 23 12 C27 16 25 26 18 30 Z" fill="#FF5D8F" stroke="${STROKE}" stroke-width="2.4"/>
+        <path d="M13 12 L18 8 L23 12 L18 14 Z" fill="#80ED99" stroke="${STROKE}" stroke-width="2" stroke-linejoin="round"/>
+      `,
+      aiOutback: `
+        <ellipse cx="18" cy="22" rx="14" ry="5" fill="#D4A373" stroke="${STROKE}" stroke-width="2.3"/>
+        <path d="M10 21 L12 11 Q18 9 24 11 L26 21 Z" fill="#E6CCB2" stroke="${STROKE}" stroke-width="2.3" stroke-linejoin="round"/>
+      `,
+      aiCampus: `
+        <rect x="8" y="13" width="20" height="15" rx="4" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.4"/>
+        <path d="M14 13 V9 H22 V13" fill="none" stroke="${STROKE}" stroke-width="2.4"/>
+        <rect x="15" y="19" width="6" height="4" rx="1.5" fill="#FFD166" stroke="${STROKE}" stroke-width="1.8"/>
+      `
+    };
+
+    function renderStickerIcon(key, sizePx = 20) {
+      const inner = STICKER_ICONS[key] || STICKER_ICONS.sparkle;
+      return `<svg viewBox="0 0 36 36" width="${sizePx}" height="${sizePx}" style="width:${sizePx}px;height:${sizePx}px;flex-shrink:0;overflow:visible;" aria-hidden="true"><g filter="url(#die-cut-icon)">${inner}</g></svg>`;
+    }
+
+    // ============================================================================
+    // 3. SIMS-STYLE WARDROBE DATA (Boy & Girl, 14 Hairstyles, 14 Outfits, 10 Shoes, 10 Accs)
+    // ============================================================================
+    const SKIN_TONES = [
+      { id: 'porcelain', name: 'Porcelain', fill: '#FFE8D6', blush: '#FF9EBB' },
+      { id: 'peach', name: 'Peachy Cream', fill: '#FCD5B5', blush: '#FF85A1' },
+      { id: 'honey', name: 'Warm Honey', fill: '#E6B89C', blush: '#F472B6' },
+      { id: 'golden', name: 'Golden Tan', fill: '#D49A6A', blush: '#E05780' },
+      { id: 'caramel', name: 'Caramel', fill: '#B07249', blush: '#D94E78' },
+      { id: 'cocoa', name: 'Rich Cocoa', fill: '#7A492E', blush: '#C94A70' },
+      { id: 'espresso', name: 'Deep Espresso', fill: '#4E2E1E', blush: '#B83B64' },
+      { id: 'pastel-lavender', name: 'Alien Lilac', fill: '#E2D4FF', blush: '#FF7AA2' }
+    ];
+
+    const HAIR_COLORS = [
+      { id: 'espresso', name: 'Midnight Black', fill: '#2B2233', hi: '#4A3D57' },
+      { id: 'chestnut', name: 'Choco Brown', fill: '#6F452E', hi: '#8F5D42' },
+      { id: 'ginger', name: '90s Copper', fill: '#D96B27', hi: '#F28B44' },
+      { id: 'blonde', name: 'Butter Blonde', fill: '#F7D060', hi: '#FFF0A8' },
+      { id: 'platinum', name: 'Cloud White', fill: '#F4F4F9', hi: '#FFFFFF' },
+      { id: 'pink', name: 'Bubblegum Pink', fill: '#FF70A6', hi: '#FFA6C9' },
+      { id: 'lilac', name: 'Pastel Lilac', fill: '#B388EB', hi: '#D4B8FF' },
+      { id: 'mint', name: 'Cyber Mint', fill: '#57CC99', hi: '#80ED99' },
+      { id: 'sky', name: 'Electric Blue', fill: '#4EA8DE', hi: '#80CED7' },
+      { id: 'tangerine', name: 'Sunset Peach', fill: '#FF9770', hi: '#FFB997' }
+    ];
+
+    const EXPRESSIONS = [
+      {
+        id: 'happy',
+        name: 'Sweet Smile',
+        svg: (g) => `
+          ${g === 'girl'
+            ? `<path d="M-21 -44 L-24 -47 M13 -44 L10 -47" stroke="${STROKE}" stroke-width="2.4" stroke-linecap="round"/>`
+            : `<path d="M-21 -50 Q-16 -52 -12 -50 M12 -50 Q16 -52 21 -50" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>`
+          }
+          <circle cx="-16" cy="-42" r="4" fill="${STROKE}"/>
+          <circle cx="-17.3" cy="-43.5" r="1.4" fill="#FFFFFF"/>
+          <circle cx="16" cy="-42" r="4" fill="${STROKE}"/>
+          <circle cx="14.7" cy="-43.5" r="1.4" fill="#FFFFFF"/>
+          <path d="M-7 -31 Q0 -24 7 -31" fill="none" stroke="${STROKE}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'wink',
+        name: 'Cheeky Wink',
+        svg: (g) => `
+          ${g === 'boy' ? `<path d="M-21 -50 Q-16 -52 -12 -50 M12 -50 Q16 -52 21 -50" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>` : ''}
+          <circle cx="-16" cy="-42" r="4" fill="${STROKE}"/>
+          <circle cx="-17.3" cy="-43.5" r="1.4" fill="#FFFFFF"/>
+          <path d="M11 -42 Q16 -47 21 -42" fill="none" stroke="${STROKE}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M-8 -31 Q0 -21 8 -31 Z" fill="#FF6B8B" stroke="${STROKE}" stroke-width="2.6" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'starry',
+        name: 'Star Struck',
+        svg: () => `
+          <path d="M-16 -49 L-14 -44 L-9 -43 L-13 -39 L-12 -34 L-16 -37 L-20 -34 L-19 -39 L-23 -43 L-18 -44 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2"/>
+          <path d="M16 -49 L18 -44 L23 -43 L19 -39 L20 -34 L16 -37 L12 -34 L13 -39 L9 -43 L14 -44 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2"/>
+          <ellipse cx="0" cy="-29" rx="5.5" ry="6.5" fill="#FF6B8B" stroke="${STROKE}" stroke-width="2.6"/>
+        `
+      },
+      {
+        id: 'catmouth',
+        name: 'Kawaii Cat',
+        svg: (g) => `
+          ${g === 'girl' ? `<path d="M-21 -44 L-24 -47 M13 -44 L10 -47" stroke="${STROKE}" stroke-width="2.4" stroke-linecap="round"/>` : ''}
+          <circle cx="-16" cy="-42" r="4.2" fill="${STROKE}"/>
+          <circle cx="-17.2" cy="-43.5" r="1.5" fill="#FFFFFF"/>
+          <circle cx="16" cy="-42" r="4.2" fill="${STROKE}"/>
+          <circle cx="14.8" cy="-43.5" r="1.5" fill="#FFFFFF"/>
+          <path d="M-9 -31 Q-4.5 -25 0 -31 Q4.5 -25 9 -31" fill="none" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'cool',
+        name: 'Too Cool',
+        svg: () => `
+          <path d="M-21 -49 L-11 -47 M11 -47 L21 -49" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="-16" cy="-41" r="3.6" fill="${STROKE}"/>
+          <circle cx="16" cy="-41" r="3.6" fill="${STROKE}"/>
+          <path d="M-7 -30 Q1 -27 9 -33" fill="none" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'shades',
+        name: '90s Sunnies',
+        svg: () => `
+          <rect x="-28" y="-49" width="24" height="14" rx="5" fill="#2D2438" stroke="${STROKE}" stroke-width="2.5"/>
+          <rect x="4" y="-49" width="24" height="14" rx="5" fill="#2D2438" stroke="${STROKE}" stroke-width="2.5"/>
+          <line x1="-4" y1="-44" x2="4" y2="-44" stroke="${STROKE}" stroke-width="3.2"/>
+          <line x1="-22" y1="-46" x2="-17" y2="-39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <line x1="10" y1="-46" x2="15" y2="-39" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <path d="M-6 -29 Q0 -24 6 -29" fill="none" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'bubblegum',
+        name: 'Bubble Pop',
+        svg: () => `
+          <path d="M-21 -42 Q-16 -47 -11 -42" fill="none" stroke="${STROKE}" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="16" cy="-42" r="4" fill="${STROKE}"/>
+          <circle cx="14.7" cy="-43.5" r="1.4" fill="#FFFFFF"/>
+          <circle cx="5" cy="-27" r="10.5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.8"/>
+          <circle cx="2" cy="-30" r="2.6" fill="#FFFFFF" opacity="0.8"/>
+        `
+      },
+      {
+        id: 'sleepy',
+        name: 'Cozy Dreamy',
+        svg: () => `
+          <path d="M-21 -41 Q-16 -36 -11 -41" fill="none" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+          <path d="M11 -41 Q16 -36 21 -41" fill="none" stroke="${STROKE}" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-29" rx="4" ry="3" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.4"/>
+        `
+      }
+    ];
+
+    // 14 FULL-CROWN HAIRSTYLES (Zero Scalp Exposure + Intentional Sleek Buzz)
+    const HAIRSTYLES = [
+      {
+        id: 'spacebuns',
+        name: 'Space Buns',
+        back: (c) => `
+          <circle cx="-35" cy="-76" r="17" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4"/>
+          <circle cx="35" cy="-76" r="17" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4"/>
+        `,
+        front: (c) => `
+          <path d="M-43 -42 C-47 -75 -24 -89 0 -89 C24 -89 47 -75 43 -42 C38 -52 24 -58 0 -58 C-24 -58 -38 -52 -43 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-16 -74 Q0 -79 16 -74" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'bob',
+        name: 'Fluffy Bob',
+        back: (c) => `
+          <path d="M-47 -46 C-50 -80 -26 -90 0 -90 C26 -90 50 -80 47 -46 L52 -8 C52 2 34 6 0 6 C-34 6 -52 2 -52 -8 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -42 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -42 L38 -56 L22 -55 L11 -61 L0 -55 L-11 -61 L-22 -55 L-38 -56 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-18 -74 Q0 -79 18 -74" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'ponytail',
+        name: 'High Ponytail',
+        back: (c) => `
+          <path d="M12 -74 C38 -88 64 -68 58 -34 C54 -14 40 -10 34 -22 C42 -38 34 -56 14 -58 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <circle cx="22" cy="-72" r="7" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.8"/>
+        `,
+        front: (c) => `
+          <path d="M-43 -42 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 43 -42 C34 -54 14 -60 0 -58 C-16 -60 -34 -54 -43 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-15 -74 Q0 -79 15 -74" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'curtain',
+        name: 'Curtain Bangs',
+        back: (c) => `
+          <path d="M-46 -44 C-48 -78 -24 -89 0 -89 C24 -89 48 -78 46 -44 L51 30 Q0 38 -51 30 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -40 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -40 C38 -40 31 -46 24 -56 C15 -62 6 -63 0 -60 C-6 -63 -15 -62 -24 -56 C-31 -46 -38 -40 -44 -40 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <line x1="0" y1="-87" x2="0" y2="-61" stroke="${STROKE}" stroke-width="2.6" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'braids',
+        name: 'Twin Braids',
+        back: (c) => `
+          <g fill="${c.fill}" stroke="${STROKE}" stroke-width="3.2">
+            <circle cx="-43" cy="-22" r="9"/>
+            <circle cx="-44" cy="-7" r="8.5"/>
+            <circle cx="-43" cy="8" r="8"/>
+            <circle cx="43" cy="-22" r="9"/>
+            <circle cx="44" cy="-7" r="8.5"/>
+            <circle cx="43" cy="8" r="8"/>
+          </g>
+          <rect x="-49" y="14" width="12" height="6" rx="3" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="37" y="14" width="12" height="6" rx="3" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -42 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -42 C34 -56 18 -60 0 -60 C-18 -60 -34 -56 -44 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-16 -74 Q0 -79 16 -74" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'pixie',
+        name: 'Spiky Pixie',
+        back: () => ``,
+        front: (c) => `
+          <path d="M-43 -42 C-47 -64 -38 -82 -24 -86 L-18 -96 L-6 -87 L4 -98 L14 -87 L26 -93 L28 -82 C41 -75 47 -60 43 -42 C36 -54 24 -59 12 -57 L4 -64 L-6 -56 L-18 -62 C-28 -58 -37 -52 -43 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'waves',
+        name: 'Long Waves',
+        back: (c) => `
+          <path d="M-46 -44 C-48 -78 -24 -89 0 -89 C24 -89 48 -78 46 -44 C56 -26 56 -8 48 8 C56 24 52 44 38 48 H-38 C-52 44 -56 24 -48 8 C-56 -8 -56 -26 -46 -44 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -42 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -42 C35 -54 22 -58 8 -57 Q-6 -61 -22 -56 C-32 -53 -39 -48 -44 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-14 -74 Q2 -79 18 -74" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'quiff',
+        name: 'Skater Quiff',
+        back: () => ``,
+        front: (c) => `
+          <path d="M-42 -44 C-44 -72 -28 -88 -6 -94 C8 -98 24 -94 30 -84 C41 -76 45 -60 42 -44 C35 -55 20 -61 0 -61 C-20 -61 -35 -55 -42 -44 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-10 -82 Q6 -88 20 -80" fill="none" stroke="${c.hi}" stroke-width="3.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'curlyfro',
+        name: 'Curly Fro',
+        back: (c) => `
+          <g fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4">
+            <circle cx="-38" cy="-68" r="18"/>
+            <circle cx="-18" cy="-84" r="19"/>
+            <circle cx="8" cy="-86" r="19"/>
+            <circle cx="34" cy="-72" r="18"/>
+            <circle cx="-44" cy="-46" r="16"/>
+            <circle cx="44" cy="-46" r="16"/>
+          </g>
+        `,
+        front: (c) => `
+          <path d="M-43 -44 C-45 -72 -26 -86 0 -86 C26 -86 45 -72 43 -44 C34 -55 20 -60 0 -60 C-20 -60 -34 -55 -43 -44 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'wolfcut',
+        name: 'Wolf Cut',
+        back: (c) => `
+          <path d="M-46 -44 C-48 -78 -24 -89 0 -89 C24 -89 48 -78 46 -44 L54 -6 L42 -10 L46 14 L-46 14 L-42 -10 L-54 -6 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -40 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -40 L34 -54 L20 -52 L8 -60 L-4 -53 L-18 -58 L-32 -51 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'sidepart',
+        name: 'Side Part Crop',
+        back: () => ``,
+        front: (c) => `
+          <path d="M-42 -44 C-44 -76 -22 -89 2 -89 C26 -89 44 -76 42 -44 C34 -54 18 -58 2 -56 L-12 -64 C-24 -60 -35 -53 -42 -44 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <line x1="-12" y1="-86" x2="-12" y2="-65" stroke="${STROKE}" stroke-width="2.6" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'messyshag',
+        name: 'Messy Shag',
+        back: (c) => `
+          <path d="M-45 -44 L-50 -14 L-38 -18 L-34 -4 L34 -4 L38 -18 L50 -14 L45 -44 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-43 -42 C-45 -76 -24 -89 0 -89 C24 -89 45 -76 43 -42 L31 -55 L17 -51 L4 -59 L-9 -51 L-23 -56 L-34 -50 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'halfbow',
+        name: 'Half-Up Bow',
+        back: (c) => `
+          <path d="M-46 -44 C-48 -78 -24 -89 0 -89 C24 -89 48 -78 46 -44 L50 26 Q0 34 -50 26 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+        `,
+        front: (c) => `
+          <path d="M-44 -42 C-46 -75 -24 -89 0 -89 C24 -89 46 -75 44 -42 C34 -55 18 -59 0 -59 C-18 -59 -34 -55 -44 -42 Z" fill="${c.fill}" stroke="${STROKE}" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-16 -92 L0 -84 L-16 -76 Z M16 -92 L0 -84 L16 -76 Z" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.8" stroke-linejoin="round"/>
+          <circle cx="0" cy="-84" r="4.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+        `
+      },
+      {
+        id: 'buzz',
+        name: 'Sleek Buzz',
+        back: () => ``,
+        front: () => ``
+      }
+    ];
+
+    // 14 SIMS-STYLE OUTFITS (Mix & Match with Any Shoes!)
+    const OUTFITS = [
+      {
+        id: 'pastelplaid',
+        name: '90s Pleated Skirt',
+        svg: () => `
+          <path d="M-23 -6 H23 L35 16 L24 23 L17 14 V34 H-17 V14 L-24 23 L-35 16 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <polygon points="0,8 4,14 0,20 -4,14" fill="#FF7AA2"/>
+          <path d="M-17 34 H17 L24 74 H-24 Z" fill="#FF9EBB" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <line x1="-9" y1="34" x2="-12" y2="74" stroke="${STROKE}" stroke-width="2.4"/>
+          <line x1="0" y1="34" x2="0" y2="74" stroke="${STROKE}" stroke-width="2.4"/>
+          <line x1="9" y1="34" x2="12" y2="74" stroke="${STROKE}" stroke-width="2.4"/>
+        `
+      },
+      {
+        id: 'overalls',
+        name: 'Denim Overalls',
+        svg: () => `
+          <path d="M-23 -6 H23 L34 15 L23 22 L17 14 V34 H-17 V14 L-23 22 L-34 15 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-16 8 H16 V42 H22 V86 H4 V56 H-4 V86 H-22 V42 H-16 Z" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-14" y="-6" width="6" height="16" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.8"/>
+          <rect x="8" y="-6" width="6" height="16" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.8"/>
+          <circle cx="-11" cy="10" r="2.4" fill="#FFD166" stroke="${STROKE}" stroke-width="1.5"/>
+          <circle cx="11" cy="10" r="2.4" fill="#FFD166" stroke="${STROKE}" stroke-width="1.5"/>
+          <rect x="-8" y="20" width="16" height="12" rx="3" fill="#9BF6FF" stroke="${STROKE}" stroke-width="2.2"/>
+        `
+      },
+      {
+        id: 'skaterhoodie',
+        name: 'Skater Hoodie',
+        svg: () => `
+          <path d="M-24 -6 H24 L38 24 L27 30 L18 14 V44 H-18 V14 L-27 30 L-38 24 Z" fill="#BDB2FF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-11" y="24" width="22" height="14" rx="4" fill="#9D8DF1" stroke="${STROKE}" stroke-width="2.2"/>
+          <path d="M-18 44 H18 L24 88 H5 L2 60 H-2 L-5 88 H-24 Z" fill="#4A4E69" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-24" y="64" width="7" height="10" rx="2" fill="#80ED99" stroke="${STROKE}" stroke-width="2"/>
+          <rect x="17" y="64" width="7" height="10" rx="2" fill="#80ED99" stroke="${STROKE}" stroke-width="2"/>
+        `
+      },
+      {
+        id: 'sailor',
+        name: 'Kawaii Sailor',
+        svg: () => `
+          <path d="M-23 -6 H23 L35 16 L24 23 L17 14 V34 H-17 V14 L-24 23 L-35 16 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-18 -6 L0 14 L18 -6 Z" fill="#64B5F6" stroke="${STROKE}" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M-8 10 L0 14 L-6 24 Z M8 10 L0 14 L6 24 Z" fill="#FF5D8F" stroke="${STROKE}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-17 34 H17 L24 72 H-24 Z" fill="#64B5F6" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'frogonesie',
+        name: 'Froggy Onesie',
+        svg: () => `
+          <path d="M-23 -6 H23 L38 24 L27 30 L18 14 V44 L23 86 H5 L2 58 H-2 L-5 86 H-23 L-18 44 V14 L-27 30 L-38 24 Z" fill="#80ED99" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <ellipse cx="0" cy="24" rx="11" ry="14" fill="#D8F3DC"/>
+          <circle cx="-11" cy="-9" r="6.5" fill="#80ED99" stroke="${STROKE}" stroke-width="2.8"/>
+          <circle cx="-11" cy="-9" r="3" fill="#FFFFFF"/>
+          <circle cx="-11" cy="-9" r="1.5" fill="${STROKE}"/>
+          <circle cx="11" cy="-9" r="6.5" fill="#80ED99" stroke="${STROKE}" stroke-width="2.8"/>
+          <circle cx="11" cy="-9" r="3" fill="#FFFFFF"/>
+          <circle cx="11" cy="-9" r="1.5" fill="${STROKE}"/>
+        `
+      },
+      {
+        id: 'velvetdress',
+        name: '90s Velvet Slip',
+        svg: () => `
+          <line x1="-13" y1="-6" x2="-13" y2="8" stroke="${STROKE}" stroke-width="3.2"/>
+          <line x1="13" y1="-6" x2="13" y2="8" stroke="${STROKE}" stroke-width="3.2"/>
+          <path d="M-17 8 H17 L25 74 H-25 Z" fill="#9B5DE5" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-17 8 Q0 16 17 8" fill="none" stroke="#E0AAFF" stroke-width="3"/>
+          <circle cx="0" cy="26" r="4" fill="#FFD166" stroke="${STROKE}" stroke-width="2"/>
+        `
+      },
+      {
+        id: 'tracksuit',
+        name: 'Retro Tracksuit',
+        svg: () => `
+          <path d="M-23 -6 H23 L38 24 L27 30 L18 14 V44 L23 88 H5 L2 58 H-2 L-5 88 H-23 L-18 44 V14 L-27 30 L-38 24 Z" fill="#FF7AA2" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <line x1="0" y1="-6" x2="0" y2="44" stroke="${STROKE}" stroke-width="2.8"/>
+          <line x1="-20" y1="46" x2="-20" y2="86" stroke="#FFFFFF" stroke-width="3.5"/>
+          <line x1="20" y1="46" x2="20" y2="86" stroke="#FFFFFF" stroke-width="3.5"/>
+        `
+      },
+      {
+        id: 'strawberry',
+        name: 'Berry Cardigan',
+        svg: () => `
+          <path d="M-23 -6 H23 L37 22 L27 28 L18 14 V38 H-18 V14 L-27 28 L-37 22 Z" fill="#FFCAD4" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <line x1="0" y1="-6" x2="0" y2="38" stroke="${STROKE}" stroke-width="2.6"/>
+          <circle cx="-9" cy="14" r="3" fill="#FF4D6D"/>
+          <circle cx="9" cy="22" r="3" fill="#FF4D6D"/>
+          <path d="M-18 38 H18 L22 86 H4 L2 58 H-2 L-4 86 H-22 Z" fill="#A2D2FF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'varsity',
+        name: 'Varsity Jacket',
+        svg: () => `
+          <path d="M-24 -6 H24 L38 24 L27 30 L18 14 V42 H-18 V14 L-27 30 L-38 24 Z" fill="#FF5D8F" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-24 -6 L-38 24 L-27 30 L-18 14 V-6 Z M24 -6 L38 24 L27 30 L18 14 V-6 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.8" stroke-linejoin="round"/>
+          <rect x="-18" y="36" width="36" height="6" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.2"/>
+          <path d="M-18 42 H18 L22 86 H4 L2 58 H-2 L-4 86 H-22 Z" fill="#2D2438" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'denimjacket',
+        name: '90s Double Denim',
+        svg: () => `
+          <path d="M-24 -6 H24 L38 24 L27 30 L18 14 V40 H-18 V14 L-27 30 L-38 24 Z" fill="#4EA8DE" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-7" y="-6" width="14" height="46" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.4"/>
+          <path d="M-18 40 H18 L22 86 H4 L2 58 H-2 L-4 86 H-22 Z" fill="#4895EF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'fairy',
+        name: 'Fairy Tulle Dress',
+        svg: () => `
+          <path d="M-19 -4 H19 L16 32 H-16 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-16 32 H16 L28 72 Q14 78 0 72 Q-14 78 -28 72 Z" fill="#FFC8DD" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-21 52 Q0 60 21 52" fill="none" stroke="#FF7AA2" stroke-width="2.6"/>
+        `
+      },
+      {
+        id: 'pinafore',
+        name: 'Check Pinafore',
+        svg: () => `
+          <path d="M-23 -6 H23 L35 16 L24 23 L17 14 V34 H-17 V14 L-24 23 L-35 16 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-15 6 H15 L23 74 H-23 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-13" y="-6" width="5" height="14" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="8" y="-6" width="5" height="14" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4"/>
+          <line x1="-18" y1="44" x2="18" y2="44" stroke="#FF7AA2" stroke-width="3"/>
+        `
+      },
+      {
+        id: 'surf',
+        name: 'Aussie Surf Tee',
+        svg: () => `
+          <path d="M-24 -6 H24 L36 16 L25 23 L18 14 V40 H-18 V14 L-25 23 L-36 16 Z" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="0" cy="18" r="8" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+          <path d="M-18 40 H18 L23 72 H4 L2 54 H-2 L-4 72 H-23 Z" fill="#FF9EBB" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'vesttie',
+        name: 'Preppy Vest & Tie',
+        svg: () => `
+          <path d="M-23 -6 H23 L37 22 L27 28 L18 14 V38 H-18 V14 L-27 28 L-37 22 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-17 -6 H17 V38 H-17 Z" fill="#BDB2FF" stroke="${STROKE}" stroke-width="3"/>
+          <polygon points="-3,-6 3,-6 5,18 0,24 -5,18" fill="#FF5D8F" stroke="${STROKE}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M-18 38 H18 L22 86 H4 L2 58 H-2 L-4 86 H-22 Z" fill="#6D5D7A" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+        `
+      }
+    ];
+
+    // 10 DEDICATED SHOES (Own Sims-Style Container!)
+    const SHOES = [
+      {
+        id: 'platforms',
+        name: '90s Platforms',
+        svg: () => `
+          <rect x="-24" y="96" width="21" height="16" rx="7" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="96" width="21" height="16" rx="7" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="-24" y="105" width="21" height="7" rx="3.5" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="3" y="105" width="21" height="7" rx="3.5" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.4"/>
+        `
+      },
+      {
+        id: 'hightops',
+        name: 'Skater Hi-Tops',
+        svg: () => `
+          <rect x="-23" y="88" width="20" height="24" rx="6" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="88" width="20" height="24" rx="6" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="-23" y="105" width="20" height="7" rx="3.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="3" y="105" width="20" height="7" rx="3.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.4"/>
+          <circle cx="-13" cy="96" r="2.5" fill="#80ED99"/>
+          <circle cx="13" cy="96" r="2.5" fill="#80ED99"/>
+        `
+      },
+      {
+        id: 'maryjanes',
+        name: 'Mary Janes & Socks',
+        svg: () => `
+          <rect x="-21" y="86" width="15" height="14" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.6"/>
+          <rect x="6" y="86" width="15" height="14" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.6"/>
+          <rect x="-24" y="98" width="21" height="14" rx="7" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="98" width="21" height="14" rx="7" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <line x1="-22" y1="101" x2="-5" y2="101" stroke="#FF7AA2" stroke-width="2.5"/>
+          <line x1="5" y1="101" x2="22" y2="101" stroke="#FF7AA2" stroke-width="2.5"/>
+        `
+      },
+      {
+        id: 'combat',
+        name: 'Chunky Boots',
+        svg: () => `
+          <rect x="-23" y="86" width="20" height="26" rx="6" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="86" width="20" height="26" rx="6" fill="#2D2438" stroke="${STROKE}" stroke-width="3"/>
+          <line x1="-17" y1="93" x2="-9" y2="93" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="-17" y1="99" x2="-9" y2="99" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="9" y1="93" x2="17" y2="93" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="9" y1="99" x2="17" y2="99" stroke="#FFD166" stroke-width="2.4" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'jelly',
+        name: 'Pastel Jelly Sandals',
+        svg: () => `
+          <rect x="-24" y="98" width="21" height="14" rx="7" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="98" width="21" height="14" rx="7" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3"/>
+          <circle cx="-13.5" cy="103" r="3" fill="#FFD166" stroke="${STROKE}" stroke-width="1.6"/>
+          <circle cx="13.5" cy="103" r="3" fill="#FFD166" stroke="${STROKE}" stroke-width="1.6"/>
+        `
+      },
+      {
+        id: 'cowboy',
+        name: 'Western Boots',
+        svg: () => `
+          <path d="M-23 86 H-4 V112 H-25 C-25 104 -23 102 -23 86 Z" fill="#D4A373" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M4 86 H23 C23 102 25 104 25 112 H4 Z" fill="#D4A373" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M-18 95 L-13 91 L-8 95" fill="none" stroke="#FFF3B0" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M8 95 L13 91 L18 95" fill="none" stroke="#FFF3B0" stroke-width="2.2" stroke-linecap="round"/>
+        `
+      },
+      {
+        id: 'rollerskates',
+        name: '90s Roller Skates',
+        svg: () => `
+          <rect x="-23" y="88" width="20" height="18" rx="6" fill="#BDB2FF" stroke="${STROKE}" stroke-width="2.8"/>
+          <rect x="3" y="88" width="20" height="18" rx="6" fill="#BDB2FF" stroke="${STROKE}" stroke-width="2.8"/>
+          <circle cx="-18" cy="110" r="4.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+          <circle cx="-8" cy="110" r="4.5" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.2"/>
+          <circle cx="8" cy="110" r="4.5" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.2"/>
+          <circle cx="18" cy="110" r="4.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+        `
+      },
+      {
+        id: 'loafers',
+        name: 'Penny Loafers',
+        svg: () => `
+          <rect x="-21" y="88" width="15" height="12" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="6" y="88" width="15" height="12" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.4"/>
+          <rect x="-24" y="98" width="21" height="14" rx="7" fill="#6F452E" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="3" y="98" width="21" height="14" rx="7" fill="#6F452E" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="-18" y="100" width="9" height="4" rx="2" fill="#FFF3B0"/>
+          <rect x="9" y="100" width="9" height="4" rx="2" fill="#FFF3B0"/>
+        `
+      },
+      {
+        id: 'slippers',
+        name: 'Fluffy Bunny Slippers',
+        svg: () => `
+          <rect x="-25" y="97" width="23" height="15" rx="7.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="2" y="97" width="23" height="15" rx="7.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+          <ellipse cx="-16" cy="94" rx="2.5" ry="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2"/>
+          <ellipse cx="-10" cy="94" rx="2.5" ry="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2"/>
+          <ellipse cx="10" cy="94" rx="2.5" ry="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2"/>
+          <ellipse cx="16" cy="94" rx="2.5" ry="5" fill="#FF85A1" stroke="${STROKE}" stroke-width="2"/>
+        `
+      },
+      {
+        id: 'barefoot',
+        name: 'Barefoot',
+        svg: () => ``
+      }
+    ];
+
+    // 10 ACCESSORIES & HEADWEAR
+    const ACCESSORIES = [
+      { id: 'none', name: 'None', svg: () => `` },
+      {
+        id: 'starclips',
+        name: '90s Star Clips',
+        svg: () => `
+          <polygon points="-28,-63 -25,-57 -19,-56 -24,-52 -23,-46 -28,-49 -33,-46 -32,-52 -37,-56 -31,-57" fill="#FFD166" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+          <polygon points="28,-63 31,-57 37,-56 32,-52 33,-46 28,-49 23,-46 24,-52 19,-56 25,-57" fill="#FF7AA2" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+        `
+      },
+      {
+        id: 'heartglasses',
+        name: 'Heart Sunnies',
+        svg: () => `
+          <path d="M-16 -35 C-16 -35 -27 -41 -27 -47 C-27 -51 -24 -53 -21 -53 C-18.5 -53 -17 -51.5 -16 -50 C-15 -51.5 -13.5 -53 -11 -53 C-8 -53 -5 -51 -5 -47 C-5 -41 -16 -35 -16 -35 Z" fill="#FF85A1" fill-opacity="0.88" stroke="${STROKE}" stroke-width="2.6"/>
+          <path d="M16 -35 C16 -35 5 -41 5 -47 C5 -51 8 -53 11 -53 C13.5 -53 15 -51.5 16 -50 C17 -51.5 18.5 -53 21 -53 C24 -53 27 -51 27 -47 C27 -41 16 -35 16 -35 Z" fill="#FF85A1" fill-opacity="0.88" stroke="${STROKE}" stroke-width="2.6"/>
+          <line x1="-5" y1="-47" x2="5" y2="-47" stroke="${STROKE}" stroke-width="2.8"/>
+        `
+      },
+      {
+        id: 'catears',
+        name: 'Kitty Headband',
+        svg: () => `
+          <path d="M-32 -66 Q0 -88 32 -66" fill="none" stroke="${STROKE}" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="-32,-66 -37,-94 -14,-77" fill="#2D2438" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="-30,-70 -33,-87 -19,-76" fill="#FF85A1"/>
+          <polygon points="32,-66 37,-94 14,-77" fill="#2D2438" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="30,-70 33,-87 19,-76" fill="#FF85A1"/>
+        `
+      },
+      {
+        id: 'buckethat',
+        name: 'Y2K Bucket Hat',
+        svg: () => `
+          <path d="M-30 -64 L-24 -94 Q0 -100 24 -94 L30 -64 Z" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-46 -62 Q0 -54 46 -62 L38 -70 Q0 -64 -38 -70 Z" fill="#9BF6FF" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <circle cx="0" cy="-79" r="5" fill="#FFD166" stroke="${STROKE}" stroke-width="2"/>
+        `
+      },
+      {
+        id: 'skaterbeanie',
+        name: 'Slouchy Beanie',
+        svg: () => `
+          <path d="M-36 -62 C-38 -94 38 -94 36 -62 Z" fill="#80ED99" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-38" y="-68" width="76" height="12" rx="6" fill="#57CC99" stroke="${STROKE}" stroke-width="3"/>
+          <circle cx="0" cy="-94" r="7" fill="#FFD166" stroke="${STROKE}" stroke-width="2.6"/>
+        `
+      },
+      {
+        id: 'tiara',
+        name: 'Popstar Crown',
+        svg: () => `
+          <polygon points="-22,-72 -18,-96 -6,-82 0,-102 6,-82 18,-96 22,-72" fill="#FFD166" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="0" cy="-80" r="3.5" fill="#FF5D8F" stroke="${STROKE}" stroke-width="1.8"/>
+        `
+      },
+      {
+        id: 'headphones',
+        name: 'Retro Headphones',
+        svg: () => `
+          <path d="M-42 -42 C-42 -94 42 -94 42 -42" fill="none" stroke="#FF7AA2" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-42 -42 C-42 -94 42 -94 42 -42" fill="none" stroke="${STROKE}" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="-48" y="-52" width="12" height="22" rx="6" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.8"/>
+          <rect x="36" y="-52" width="12" height="22" rx="6" fill="#7BDFF2" stroke="${STROKE}" stroke-width="2.8"/>
+        `
+      },
+      {
+        id: 'nerdglasses',
+        name: 'Smarty Frames',
+        svg: () => `
+          <rect x="-27" y="-49" width="22" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.35" stroke="${STROKE}" stroke-width="2.8"/>
+          <rect x="5" y="-49" width="22" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.35" stroke="${STROKE}" stroke-width="2.8"/>
+          <line x1="-5" y1="-43" x2="5" y2="-43" stroke="${STROKE}" stroke-width="2.8"/>
+        `
+      },
+      {
+        id: 'halocrown',
+        name: 'Daisy Crown',
+        svg: () => `
+          <g stroke="${STROKE}" stroke-width="2">
+            <circle cx="-24" cy="-68" r="6" fill="#FFFFFF"/><circle cx="-24" cy="-68" r="2.5" fill="#FFD166"/>
+            <circle cx="-8" cy="-73" r="6.5" fill="#FFFFFF"/><circle cx="-8" cy="-73" r="2.5" fill="#FF7AA2"/>
+            <circle cx="8" cy="-73" r="6.5" fill="#FFFFFF"/><circle cx="8" cy="-73" r="2.5" fill="#FFD166"/>
+            <circle cx="24" cy="-68" r="6" fill="#FFFFFF"/><circle cx="24" cy="-68" r="2.5" fill="#FF7AA2"/>
+          </g>
+        `
+      }
+    ];
+
+    // ============================================================================
+    // 4. ALL 12 FULL-BODY KAWAII DIE-CUT PET STICKERS (NO FLOATING HEADS!)
+    //    Cat, Dog, Gecko, Alpaca, Snake, Crocodile, Otter, Cockatoo, Bunny,
+    //    Guinea Pig, Chicken, Fluffy Cow
+    // ============================================================================
+    const PET_STICKERS = [
+      {
+        id: 'pet-cat',
+        name: 'Cat',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Curled Fluffy Tail -->
+            <path d="M16 24 C34 24 38 6 28 2 C22 -1 21 8 27 8" fill="none" stroke="#F4A261" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M16 24 C34 24 38 6 28 2 C22 -1 21 8 27 8" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Sitting Body -->
+            <path d="M-16 28 C-20 12 -14 -2 0 -2 C14 -2 20 12 16 28 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Calico Patch on Body -->
+            <path d="M6 4 C14 6 16 16 11 22 C6 19 4 11 6 4 Z" fill="#F4A261"/>
+            <!-- Head & Pointed Ears -->
+            <path d="M-19 -12 C-20 -22 -14 -28 -10 -29 L-15 -42 L-3 -33 Q0 -34 3 -33 L15 -42 L10 -29 C14 -28 20 -22 19 -12 C18 -3 10 1 0 1 C-10 1 -18 -3 -19 -12 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M-13 -28 C-17 -22 -16 -14 -10 -12 C-6 -14 -7 -23 -13 -28 Z" fill="#F4A261"/>
+            <!-- Whiskers & Face -->
+            <line x1="-22" y1="-14" x2="-15" y2="-13" stroke="${STROKE}" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="-22" y1="-10" x2="-15" y2="-10" stroke="${STROKE}" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="22" y1="-14" x2="15" y2="-13" stroke="${STROKE}" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="22" y1="-10" x2="15" y2="-10" stroke="${STROKE}" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="-7" cy="-16" r="2.5" fill="${STROKE}"/>
+            <circle cx="7" cy="-16" r="2.5" fill="${STROKE}"/>
+            <polygon points="-2.5,-12 2.5,-12 0,-9" fill="#FF7AA2"/>
+            <path d="M-4 -8 Q0 -5 4 -8" fill="none" stroke="${STROKE}" stroke-width="2" stroke-linecap="round"/>
+            <!-- Front Sitting Paws -->
+            <rect x="-11" y="16" width="8" height="13" rx="4" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.5"/>
+            <rect x="3" y="16" width="8" height="13" rx="4" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.5"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-dog',
+        name: 'Dog',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Wagging Tail -->
+            <path d="M16 18 Q32 10 29 -2" fill="none" stroke="#D4A373" stroke-width="7" stroke-linecap="round"/>
+            <path d="M16 18 Q32 10 29 -2" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Puppy Sitting Body -->
+            <path d="M-16 28 C-19 12 -13 -2 0 -2 C13 -2 19 12 16 28 Z" fill="#FAEDCD" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Red Collar & Gold Tag -->
+            <rect x="-13" y="-3" width="26" height="6" rx="3" fill="#FF5D8F" stroke="${STROKE}" stroke-width="2.2"/>
+            <circle cx="0" cy="4" r="3.2" fill="#FFD166" stroke="${STROKE}" stroke-width="1.8"/>
+            <!-- Floppy Ears & Puppy Head -->
+            <ellipse cx="-20" cy="-16" rx="6.5" ry="13" fill="#D4A373" stroke="${STROKE}" stroke-width="2.8" transform="rotate(14 -20 -16)"/>
+            <ellipse cx="20" cy="-16" rx="6.5" ry="13" fill="#D4A373" stroke="${STROKE}" stroke-width="2.8" transform="rotate(-14 20 -16)"/>
+            <rect x="-18" y="-32" width="36" height="30" rx="15" fill="#FAEDCD" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-7" cy="-19" r="2.6" fill="${STROKE}"/>
+            <circle cx="7" cy="-19" r="2.6" fill="${STROKE}"/>
+            <ellipse cx="0" cy="-13" rx="4" ry="2.8" fill="${STROKE}"/>
+            <path d="M-2.5 -8 Q0 -3 2.5 -8" fill="#FF8FA3" stroke="${STROKE}" stroke-width="1.8"/>
+            <!-- Front Paws -->
+            <rect x="-11" y="16" width="8" height="13" rx="4" fill="#FAEDCD" stroke="${STROKE}" stroke-width="2.5"/>
+            <rect x="3" y="16" width="8" height="13" rx="4" fill="#FAEDCD" stroke="${STROKE}" stroke-width="2.5"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-gecko',
+        name: 'Gecko',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Curly Gecko Tail -->
+            <path d="M10 22 C28 28 38 14 28 5 C21 0 18 9 25 11" fill="none" stroke="#80ED99" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M10 22 C28 28 38 14 28 5 C21 0 18 9 25 11" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- 4 Splayed Gecko Legs & Toes -->
+            <path d="M-13 4 L-25 -2 M-25 -2 L-29 -6 M-25 -2 L-30 0 M-25 -2 L-27 4" stroke="#57CC99" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M-13 4 L-25 -2 M-25 -2 L-29 -6 M-25 -2 L-30 0 M-25 -2 L-27 4" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M11 4 L23 -2 M23 -2 L27 -6 M23 -2 L28 0 M23 -2 L25 4" stroke="#57CC99" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M11 4 L23 -2 M23 -2 L27 -6 M23 -2 L28 0 M23 -2 L25 4" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M-12 19 L-24 25 M-24 25 L-29 23 M-24 25 L-28 29 M-24 25 L-22 30" stroke="#57CC99" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M-12 19 L-24 25 M-24 25 L-29 23 M-24 25 L-28 29 M-24 25 L-22 30" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Full Lizard Torso -->
+            <ellipse cx="-1" cy="11" rx="13" ry="17" fill="#80ED99" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-4" cy="7" r="2.2" fill="#57CC99"/>
+            <circle cx="3" cy="13" r="2.5" fill="#57CC99"/>
+            <circle cx="-3" cy="19" r="2" fill="#57CC99"/>
+            <!-- Cute Gecko Head -->
+            <ellipse cx="-1" cy="-16" rx="15" ry="13" fill="#80ED99" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-9" cy="-20" r="4.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+            <circle cx="-9" cy="-20" r="2" fill="${STROKE}"/>
+            <circle cx="7" cy="-20" r="4.5" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+            <circle cx="7" cy="-20" r="2" fill="${STROKE}"/>
+            <path d="M-6 -11 Q-1 -7 4 -11" fill="none" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-alpaca',
+        name: 'Alpaca',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Fluffy Puff Tail -->
+            <circle cx="24" cy="10" r="6" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.8"/>
+            <!-- Four Alpaca Legs -->
+            <rect x="-14" y="18" width="7" height="16" rx="3.5" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="-4" y="18" width="7" height="16" rx="3.5" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="8" y="18" width="7" height="16" rx="3.5" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="17" y="18" width="7" height="16" rx="3.5" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.6"/>
+            <!-- Pointed Ears -->
+            <path d="M-19 -28 L-21 -43 L-13 -32 Z M-5 -32 L3 -43 L1 -28 Z" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Long Woolly Neck + Full Woolly Body -->
+            <path d="M-20 -18 C-20 -32 2 -32 2 -18 V0 C18 -2 27 4 27 13 C27 22 18 24 4 24 H-12 C-20 24 -20 16 -20 6 Z" fill="#FFF8E8" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Fluffy Crown Tuft & Face -->
+            <circle cx="-9" cy="-30" r="6.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.3"/>
+            <circle cx="-13" cy="-20" r="2.2" fill="${STROKE}"/>
+            <circle cx="-4" cy="-20" r="2.2" fill="${STROKE}"/>
+            <ellipse cx="-8.5" cy="-14" rx="4.5" ry="3.2" fill="#FFE5D9"/>
+            <path d="M-11 -14 Q-8.5 -11.5 -6 -14" fill="none" stroke="${STROKE}" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-snake',
+        name: 'Snake',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Tail Tip -->
+            <path d="M24 22 Q34 22 33 14" fill="none" stroke="#9BF6FF" stroke-width="6" stroke-linecap="round"/>
+            <path d="M24 22 Q34 22 33 14" fill="none" stroke="${STROKE}" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Bottom Coiled Body Ring -->
+            <ellipse cx="0" cy="21" rx="25" ry="8.5" fill="#9BF6FF" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-12" cy="21" r="2.5" fill="#BDB2FF"/>
+            <circle cx="0" cy="22" r="2.5" fill="#BDB2FF"/>
+            <circle cx="12" cy="21" r="2.5" fill="#BDB2FF"/>
+            <!-- Middle Coiled Body Ring -->
+            <ellipse cx="-1" cy="10" rx="20" ry="8" fill="#CAFFBF" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-9" cy="10" r="2.2" fill="#FF85A1"/>
+            <circle cx="7" cy="10" r="2.2" fill="#FF85A1"/>
+            <!-- Upper Neck & Kawaii Snake Head -->
+            <ellipse cx="-2" cy="-5" rx="14" ry="11" fill="#9BF6FF" stroke="${STROKE}" stroke-width="3"/>
+            <path d="M-2 6 L-2 12 L-5 15 M-2 12 L1 15" fill="none" stroke="#FF5D8F" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="-8" cy="-7" r="2.8" fill="${STROKE}"/>
+            <circle cx="-9" cy="-8" r="1" fill="#FFFFFF"/>
+            <circle cx="4" cy="-7" r="2.8" fill="${STROKE}"/>
+            <circle cx="3" cy="-8" r="1" fill="#FFFFFF"/>
+            <circle cx="-10" cy="-2" r="2.3" fill="#FF8FA3"/>
+            <circle cx="6" cy="-2" r="2.3" fill="#FF8FA3"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-crocodile',
+        name: 'Crocodile',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Spiky Tail -->
+            <path d="M16 14 Q36 14 35 0" fill="none" stroke="#57CC99" stroke-width="9" stroke-linecap="round"/>
+            <path d="M16 14 Q36 14 35 0" fill="none" stroke="${STROKE}" stroke-width="2.8" stroke-linecap="round"/>
+            <!-- Four Stubby Croc Legs -->
+            <rect x="-20" y="16" width="8" height="12" rx="4" fill="#57CC99" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="-8" y="18" width="8" height="12" rx="4" fill="#57CC99" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="6" y="18" width="8" height="12" rx="4" fill="#57CC99" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="16" y="16" width="8" height="12" rx="4" fill="#57CC99" stroke="${STROKE}" stroke-width="2.6"/>
+            <!-- Dorsal Gold Ridges -->
+            <path d="M6 -6 L11 -13 L15 -4 L21 -10 L23 0" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2" stroke-linejoin="round"/>
+            <!-- Full Crocodile Body + Big Snout -->
+            <path d="M-30 -6 C-30 -16 -14 -18 -4 -12 C6 -10 22 -6 24 8 C25 18 16 22 -4 22 C-22 22 -30 16 -30 4 Z" fill="#57CC99" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Lighter Tummy Scales -->
+            <path d="M-16 12 Q2 16 16 12" fill="none" stroke="#B7E4C7" stroke-width="4" stroke-linecap="round"/>
+            <!-- Bumpy Eyes & Toothsome Grin -->
+            <circle cx="-16" cy="-16" r="5" fill="#57CC99" stroke="${STROKE}" stroke-width="2.8"/>
+            <circle cx="-2" cy="-15" r="5" fill="#57CC99" stroke="${STROKE}" stroke-width="2.8"/>
+            <circle cx="-16" cy="-16" r="2.2" fill="${STROKE}"/>
+            <circle cx="-2" cy="-15" r="2.2" fill="${STROKE}"/>
+            <path d="M-28 2 Q-14 7 -2 2" fill="none" stroke="${STROKE}" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="-22,3 -19,8 -16,3" fill="#FFFFFF" stroke="${STROKE}" stroke-width="1.4"/>
+            <polygon points="-12,4 -9,9 -6,4" fill="#FFFFFF" stroke="${STROKE}" stroke-width="1.4"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-otter',
+        name: 'Otter',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Flat Otter Tail -->
+            <path d="M14 22 C28 24 34 14 26 9 C20 6 16 14 14 22 Z" fill="#9C6644" stroke="${STROKE}" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Full Chubby Otter Body -->
+            <ellipse cx="0" cy="10" rx="17" ry="19" fill="#B07D62" stroke="${STROKE}" stroke-width="3"/>
+            <ellipse cx="0" cy="12" rx="11" ry="13" fill="#E6CCB2"/>
+            <!-- Cute Otter Head & Ears -->
+            <circle cx="-14" cy="-22" r="4.5" fill="#B07D62" stroke="${STROKE}" stroke-width="2.6"/>
+            <circle cx="14" cy="-22" r="4.5" fill="#B07D62" stroke="${STROKE}" stroke-width="2.6"/>
+            <ellipse cx="0" cy="-14" rx="16" ry="13" fill="#B07D62" stroke="${STROKE}" stroke-width="3"/>
+            <ellipse cx="0" cy="-11" rx="10" ry="7" fill="#E6CCB2"/>
+            <circle cx="-6" cy="-16" r="2.3" fill="${STROKE}"/>
+            <circle cx="6" cy="-16" r="2.3" fill="${STROKE}"/>
+            <ellipse cx="0" cy="-12" rx="3.5" ry="2.4" fill="${STROKE}"/>
+            <!-- Paws Holding Pink Scallop Shell -->
+            <path d="M0 4 L-8 12 H8 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="-8" cy="10" rx="4.5" ry="3.5" fill="#9C6644" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="8" cy="10" rx="4.5" ry="3.5" fill="#9C6644" stroke="${STROKE}" stroke-width="2.2"/>
+            <!-- Bottom Flipper Feet -->
+            <ellipse cx="-9" cy="27" rx="6" ry="3.5" fill="#9C6644" stroke="${STROKE}" stroke-width="2.4"/>
+            <ellipse cx="9" cy="27" rx="6" ry="3.5" fill="#9C6644" stroke="${STROKE}" stroke-width="2.4"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-cockatoo',
+        name: 'Cockatoo',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Tail Feathers -->
+            <path d="M-6 20 L-10 34 L0 31 L10 34 L6 20 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Sulphur-Yellow Crest -->
+            <path d="M-3 -24 C-12 -40 2 -45 6 -30 C11 -41 20 -35 11 -23 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Full Plump White Bird Body & Head -->
+            <path d="M-14 -12 C-14 -24 14 -24 14 -12 C19 -2 20 14 12 22 H-12 C-20 14 -19 -2 -14 -12 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Folded Wings -->
+            <path d="M-15 0 C-21 6 -18 16 -10 16" fill="none" stroke="${STROKE}" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M15 0 C21 6 18 16 10 16" fill="none" stroke="${STROKE}" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Cute Eyes, Blush & Curved Beak -->
+            <circle cx="-6" cy="-13" r="2.4" fill="${STROKE}"/>
+            <circle cx="6" cy="-13" r="2.4" fill="${STROKE}"/>
+            <circle cx="-10" cy="-9" r="2.6" fill="#FF8FA3"/>
+            <circle cx="10" cy="-9" r="2.6" fill="#FF8FA3"/>
+            <path d="M-3.5 -10 Q0 -3 3.5 -10 Z" fill="#2D2438" stroke="${STROKE}" stroke-width="1.8"/>
+            <!-- Two Bird Feet -->
+            <path d="M-6 22 V28 M-9 28 H-3 M6 22 V28 M3 28 H9" stroke="#6D5D7A" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-bunny',
+        name: 'Bunny',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Fluffy Cotton Tail -->
+            <circle cx="17" cy="18" r="6.5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.8"/>
+            <!-- Tall Bunny Ears -->
+            <ellipse cx="-8" cy="-31" rx="5.5" ry="15" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.8"/>
+            <ellipse cx="-8" cy="-31" rx="2.5" ry="10" fill="#FF85A1"/>
+            <ellipse cx="8" cy="-31" rx="5.5" ry="15" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.8"/>
+            <ellipse cx="8" cy="-31" rx="2.5" ry="10" fill="#FF85A1"/>
+            <!-- Chubby Bunny Body -->
+            <ellipse cx="0" cy="12" rx="16" ry="16" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+            <!-- Bunny Head -->
+            <ellipse cx="0" cy="-10" rx="16" ry="13" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-6" cy="-12" r="2.4" fill="${STROKE}"/>
+            <circle cx="6" cy="-12" r="2.4" fill="${STROKE}"/>
+            <circle cx="0" cy="-8" r="2.2" fill="#FF7AA2"/>
+            <path d="M-3.5 -5.5 Q0 -2.5 3.5 -5.5" fill="none" stroke="${STROKE}" stroke-width="2" stroke-linecap="round"/>
+            <!-- Little Front Paws & Feet -->
+            <ellipse cx="-7" cy="10" rx="4" ry="5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="7" cy="10" rx="4" ry="5" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="-9" cy="27" rx="6" ry="3.8" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.5"/>
+            <ellipse cx="9" cy="27" rx="6" ry="3.8" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.5"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-guineapig',
+        name: 'Guinea Pig',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Four Tiny Pink Feet -->
+            <ellipse cx="-18" cy="22" rx="5" ry="3.2" fill="#FFCCD5" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="-6" cy="23" rx="5" ry="3.2" fill="#FFCCD5" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="8" cy="23" rx="5" ry="3.2" fill="#FFCCD5" stroke="${STROKE}" stroke-width="2.2"/>
+            <ellipse cx="19" cy="22" rx="5" ry="3.2" fill="#FFCCD5" stroke="${STROKE}" stroke-width="2.2"/>
+            <!-- Plump Tri-Colour Loaf Body -->
+            <rect x="-27" y="-12" width="54" height="34" rx="17" fill="#FFF8E8" stroke="${STROKE}" stroke-width="3"/>
+            <!-- Ginger & Chestnut Patches -->
+            <path d="M-26 4 C-26 -8 -12 -12 -6 -4 C-10 6 -18 10 -26 4 Z" fill="#F4A261"/>
+            <path d="M26 2 C26 -9 10 -12 4 -4 C8 6 18 10 26 2 Z" fill="#6F452E"/>
+            <!-- Cute Floppy Ears & Face -->
+            <circle cx="-19" cy="-11" r="4" fill="#F4A261" stroke="${STROKE}" stroke-width="2.3"/>
+            <circle cx="-5" cy="-11" r="4" fill="#6F452E" stroke="${STROKE}" stroke-width="2.3"/>
+            <circle cx="-17" cy="-1" r="2.4" fill="${STROKE}"/>
+            <circle cx="-5" cy="-1" r="2.4" fill="${STROKE}"/>
+            <circle cx="-20" cy="4" r="2.5" fill="#FF8FA3"/>
+            <circle cx="-2" cy="4" r="2.5" fill="#FF8FA3"/>
+            <path d="M-13 4 Q-11 7 -9 4" fill="none" stroke="${STROKE}" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-chicken',
+        name: 'Chicken',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Two Orange Chicken Feet -->
+            <path d="M-7 22 V30 M-11 30 H-3 M7 22 V30 M3 30 H11" stroke="#F4A261" stroke-width="3" stroke-linecap="round"/>
+            <!-- Fluffy Tail Feathers -->
+            <path d="M16 4 L27 -4 L24 6 L30 11 L18 15 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Red Comb -->
+            <path d="M-12 -22 C-14 -30 -8 -30 -6 -24 C-4 -30 2 -30 0 -22 Z" fill="#FF5D8F" stroke="${STROKE}" stroke-width="2.3" stroke-linejoin="round"/>
+            <!-- Plump Hen Body -->
+            <path d="M-18 -10 C-18 -24 4 -24 6 -10 C16 -8 22 2 20 14 C18 22 8 24 -6 24 C-18 24 -22 14 -18 -10 Z" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Cute Wing -->
+            <path d="M-2 2 C8 0 12 10 4 14 C-2 15 -5 8 -2 2 Z" fill="#FFF8E8" stroke="${STROKE}" stroke-width="2.3"/>
+            <!-- Eye, Beak & Red Wattle -->
+            <circle cx="-11" cy="-12" r="2.5" fill="${STROKE}"/>
+            <polygon points="-18,-10 -25,-7 -18,-4" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="-16" cy="-2" r="2.6" fill="#FF5D8F"/>
+          </g>
+        `
+      },
+      {
+        id: 'pet-fluffycow',
+        name: 'Fluffy Cow',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <!-- Swishy Fluffy Tail -->
+            <path d="M18 14 Q31 10 29 0" fill="none" stroke="#B07D62" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="29" cy="-1" r="4" fill="#6F452E" stroke="${STROKE}" stroke-width="2"/>
+            <!-- Four Little Dark Hooves / Legs -->
+            <rect x="-15" y="18" width="7" height="14" rx="3" fill="#D4A373" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="-15" y="27" width="7" height="5" rx="2" fill="#2D2438"/>
+            <rect x="-5" y="19" width="7" height="14" rx="3" fill="#D4A373" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="-5" y="28" width="7" height="5" rx="2" fill="#2D2438"/>
+            <rect x="6" y="19" width="7" height="14" rx="3" fill="#D4A373" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="6" y="28" width="7" height="5" rx="2" fill="#2D2438"/>
+            <rect x="15" y="18" width="7" height="14" rx="3" fill="#D4A373" stroke="${STROKE}" stroke-width="2.6"/>
+            <rect x="15" y="27" width="7" height="5" rx="2" fill="#2D2438"/>
+            <!-- Shaggy Highland Cow Full Body -->
+            <rect x="-18" y="-2" width="38" height="24" rx="12" fill="#D4A373" stroke="${STROKE}" stroke-width="3"/>
+            <path d="M4 0 C12 2 14 10 9 15 C4 12 2 5 4 0 Z" fill="#B07D62"/>
+            <!-- Curved Cream Horns & Fluffy Ears -->
+            <path d="M-15 -24 L-22 -34 L-9 -27 Z M13 -24 L20 -34 L7 -27 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.5" stroke-linejoin="round"/>
+            <ellipse cx="-21" cy="-15" rx="6" ry="3.8" fill="#C98A5B" stroke="${STROKE}" stroke-width="2.4"/>
+            <ellipse cx="19" cy="-15" rx="6" ry="3.8" fill="#C98A5B" stroke="${STROKE}" stroke-width="2.4"/>
+            <!-- Shaggy Highland Head & Forehead Bangs -->
+            <rect x="-18" y="-26" width="34" height="28" rx="13" fill="#D4A373" stroke="${STROKE}" stroke-width="3"/>
+            <path d="M-17 -14 C-14 -27 12 -27 15 -14 L9 -18 L3 -13 L-1 -18 L-6 -13 L-11 -18 Z" fill="#B07D62" stroke="${STROKE}" stroke-width="2.3" stroke-linejoin="round"/>
+            <ellipse cx="-1" cy="-4" rx="10.5" ry="6.5" fill="#FFCCD5" stroke="${STROKE}" stroke-width="2.3"/>
+            <circle cx="-4.5" cy="-4" r="1.6" fill="${STROKE}"/>
+            <circle cx="2.5" cy="-4" r="1.6" fill="${STROKE}"/>
+            <circle cx="-9" cy="-12" r="2" fill="${STROKE}"/>
+            <circle cx="7" cy="-12" r="2" fill="${STROKE}"/>
+          </g>
+        `
+      }
+    ];
+
+    // ============================================================================
+    // 5. STAGE PROPS & FOUR ILLUSTRATED 90s STAGES
+    // ============================================================================
+    const STAGE_PROPS = [
+      {
+        id: 'boba',
+        name: 'Giant Boba',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <line x1="6" y1="-44" x2="0" y2="-22" stroke="#FF5D8F" stroke-width="7" stroke-linecap="round"/>
+            <path d="M-20 -22 H20 L15 30 H-15 Z" fill="#F4D5B8" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+            <ellipse cx="0" cy="-22" rx="22" ry="6" fill="#FF85A1" stroke="${STROKE}" stroke-width="3"/>
+            <circle cx="-6" cy="18" r="4" fill="${STROKE}"/>
+            <circle cx="5" cy="20" r="4" fill="${STROKE}"/>
+            <circle cx="0" cy="10" r="4" fill="${STROKE}"/>
+          </g>
+        `
+      },
+      {
+        id: 'boombox',
+        name: '90s Boombox',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <path d="M-24 -22 V-34 H24 V-22" fill="none" stroke="${STROKE}" stroke-width="5" stroke-linejoin="round"/>
+            <rect x="-42" y="-22" width="84" height="46" rx="10" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3.2"/>
+            <circle cx="-22" cy="2" r="13" fill="#2D2438" stroke="#FFFFFF" stroke-width="2.5"/>
+            <circle cx="22" cy="2" r="13" fill="#2D2438" stroke="#FFFFFF" stroke-width="2.5"/>
+            <rect x="-8" y="-8" width="16" height="18" rx="3" fill="#FFD166" stroke="${STROKE}" stroke-width="2.2"/>
+          </g>
+        `
+      },
+      {
+        id: 'skateboard',
+        name: 'Skateboard',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <rect x="-46" y="-10" width="92" height="18" rx="9" fill="#FF7AA2" stroke="${STROKE}" stroke-width="3.2"/>
+            <circle cx="-26" cy="13" r="7" fill="#FFD166" stroke="${STROKE}" stroke-width="2.8"/>
+            <circle cx="26" cy="13" r="7" fill="#FFD166" stroke="${STROKE}" stroke-width="2.8"/>
+          </g>
+        `
+      },
+      {
+        id: 'cassette',
+        name: '90s Mixtape',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <rect x="-42" y="-26" width="84" height="52" rx="8" fill="#BDB2FF" stroke="${STROKE}" stroke-width="3.2"/>
+            <rect x="-32" y="-17" width="64" height="24" rx="4" fill="#FFF3B0" stroke="${STROKE}" stroke-width="2.4"/>
+            <circle cx="-16" cy="-5" r="6.5" fill="#2D2438" stroke="#FFFFFF" stroke-width="2"/>
+            <circle cx="16" cy="-5" r="6.5" fill="#2D2438" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M-24 26 L-18 14 H18 L24 26 Z" fill="#9D8DF1" stroke="${STROKE}" stroke-width="2.4" stroke-linejoin="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'daisy',
+        name: 'Happy Daisy',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <g fill="#FFFFFF" stroke="${STROKE}" stroke-width="3">
+              <circle cx="0" cy="-22" r="11"/>
+              <circle cx="0" cy="22" r="11"/>
+              <circle cx="-22" cy="0" r="11"/>
+              <circle cx="22" cy="0" r="11"/>
+              <circle cx="-15.5" cy="-15.5" r="11"/>
+              <circle cx="15.5" cy="15.5" r="11"/>
+              <circle cx="15.5" cy="-15.5" r="11"/>
+              <circle cx="-15.5" cy="15.5" r="11"/>
+            </g>
+            <circle cx="0" cy="0" r="14" fill="#FFD166" stroke="${STROKE}" stroke-width="3.2"/>
+            <circle cx="-4.5" cy="-2" r="2" fill="${STROKE}"/>
+            <circle cx="4.5" cy="-2" r="2" fill="${STROKE}"/>
+            <path d="M-4 3.5 Q0 7 4 3.5" fill="none" stroke="${STROKE}" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        `
+      },
+      {
+        id: 'sparkles',
+        name: 'Star Sparkles',
+        svg: `
+          <g filter="url(#die-cut-sticker)">
+            <path d="M-10 -32 L-4 -14 L14 -8 L-4 -2 L-10 16 L-16 -2 L-34 -8 L-16 -14 Z" fill="#FFD166" stroke="${STROKE}" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M22 -2 L25 7 L34 10 L25 13 L22 22 L19 13 L10 10 L19 7 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+        `
+      }
+    ];
+
+    const ALL_PLACEABLE_STICKERS = [...STAGE_PROPS, ...PET_STICKERS];
+
+    const STAGES = [
+      {
+        id: 'bedroom',
+        name: 'Pastel Bedroom',
+        icon: 'stageBedroom',
+        render: () => `
+          <rect width="800" height="390" fill="#FFE5EC"/>
+          <rect y="390" width="800" height="170" fill="#F8EDEB"/>
+          <line x1="0" y1="390" x2="800" y2="390" stroke="${STROKE}" stroke-width="4"/>
+          <rect x="75" y="65" width="165" height="185" rx="22" fill="#BDE0FE" stroke="${STROKE}" stroke-width="4"/>
+          <circle cx="130" cy="130" r="24" fill="#FFFFFF"/>
+          <circle cx="156" cy="130" r="28" fill="#FFFFFF"/>
+          <circle cx="182" cy="136" r="20" fill="#FFFFFF"/>
+          <line x1="157" y1="65" x2="157" y2="250" stroke="${STROKE}" stroke-width="4"/>
+          <line x1="75" y1="158" x2="240" y2="158" stroke="${STROKE}" stroke-width="4"/>
+          <rect x="560" y="75" width="110" height="145" rx="14" fill="#FFF3B0" stroke="${STROKE}" stroke-width="4" transform="rotate(3 615 147)"/>
+          <path d="M615 110 L625 135 L652 138 L632 155 L638 182 L615 167 L592 182 L598 155 L578 138 L605 135 Z" fill="#FF7AA2" stroke="${STROKE}" stroke-width="3"/>
+          <rect x="520" y="290" width="245" height="135" rx="24" fill="#BDB2FF" stroke="${STROKE}" stroke-width="4"/>
+          <rect x="545" y="275" width="90" height="45" rx="16" fill="#FFFFFF" stroke="${STROKE}" stroke-width="3.5"/>
+          <path d="M520 335 H765 V405 A20 20 0 0 1 745 425 H540 A20 20 0 0 1 520 405 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="4"/>
+          <ellipse cx="400" cy="468" rx="215" ry="52" fill="#FFD6E0" stroke="${STROKE}" stroke-width="4"/>
+        `
+      },
+      {
+        id: 'boba',
+        name: 'Boba Café',
+        icon: 'stageBoba',
+        render: () => `
+          <rect width="800" height="390" fill="#FFF1D0"/>
+          <rect y="390" width="800" height="170" fill="#E6CCB2"/>
+          <line x1="0" y1="390" x2="800" y2="390" stroke="${STROKE}" stroke-width="4"/>
+          <path d="M0 0 H800 V72 Q750 102 700 72 Q650 102 600 72 Q550 102 500 72 Q450 102 400 72 Q350 102 300 72 Q250 102 200 72 Q150 102 100 72 Q50 102 0 72 Z" fill="#FF7AA2" stroke="${STROKE}" stroke-width="4"/>
+          <rect x="85" y="125" width="190" height="145" rx="18" fill="#2D2438" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="135" cy="175" r="18" fill="#FFD166"/>
+          <rect x="170" y="162" width="78" height="10" rx="5" fill="#FF85A1"/>
+          <rect x="170" y="182" width="60" height="10" rx="5" fill="#7BDFF2"/>
+          <rect x="120" y="218" width="128" height="10" rx="5" fill="#80ED99"/>
+          <rect x="535" y="275" width="235" height="145" rx="20" fill="#9BF6FF" stroke="${STROKE}" stroke-width="4"/>
+          <rect x="525" y="262" width="255" height="24" rx="12" fill="#FFFFFF" stroke="${STROKE}" stroke-width="4"/>
+          <ellipse cx="400" cy="472" rx="225" ry="50" fill="#FFE5EC" stroke="${STROKE}" stroke-width="4"/>
+        `
+      },
+      {
+        id: 'skatepark',
+        name: 'Sunset Skatepark',
+        icon: 'stageSkate',
+        render: () => `
+          <defs>
+            <linearGradient id="sunset-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FF9EBB"/>
+              <stop offset="55%" stop-color="#FFD166"/>
+              <stop offset="100%" stop-color="#FFF3B0"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="400" fill="url(#sunset-sky)"/>
+          <circle cx="620" cy="145" r="64" fill="#FFF3B0" stroke="${STROKE}" stroke-width="4"/>
+          <path d="M0 245 Q130 390 280 390 H520 Q670 390 800 245 V560 H0 Z" fill="#CED4DA" stroke="${STROKE}" stroke-width="4"/>
+          <rect y="395" width="800" height="165" fill="#ADB5BD"/>
+          <line x1="0" y1="395" x2="800" y2="395" stroke="${STROKE}" stroke-width="4"/>
+          <path d="M125 320 L135 342 L160 345 L141 360 L146 384 L125 371 L104 384 L109 360 L90 345 L115 342 Z" fill="#7BDFF2" stroke="${STROKE}" stroke-width="3.5"/>
+        `
+      },
+      {
+        id: 'photobooth',
+        name: 'Y2K Photo Booth',
+        icon: 'stagePhoto',
+        render: () => `
+          <rect width="800" height="560" fill="#E0AAFF"/>
+          <rect y="400" width="800" height="160" fill="#FFFFFF"/>
+          <g fill="#2D2438">
+            <rect x="0" y="400" width="100" height="80"/>
+            <rect x="200" y="400" width="100" height="80"/>
+            <rect x="400" y="400" width="100" height="80"/>
+            <rect x="600" y="400" width="100" height="80"/>
+            <rect x="100" y="480" width="100" height="80"/>
+            <rect x="300" y="480" width="100" height="80"/>
+            <rect x="500" y="480" width="100" height="80"/>
+            <rect x="700" y="480" width="100" height="80"/>
+          </g>
+          <line x1="0" y1="400" x2="800" y2="400" stroke="${STROKE}" stroke-width="4"/>
+          <path d="M400 355 C400 355 215 245 215 135 C215 75 262 35 318 35 C355 35 385 55 400 82 C415 55 445 35 482 35 C538 35 585 75 585 135 C585 245 400 355 400 355 Z" fill="#FF85A1" stroke="${STROKE}" stroke-width="5"/>
+          <path d="M400 320 C400 320 250 228 250 140 C250 92 288 62 332 62 C362 62 388 78 400 100 C412 78 438 62 468 62 C512 62 550 92 550 140 C550 228 400 320 400 320 Z" fill="#FFF3B0" stroke="${STROKE}" stroke-width="4"/>
+        `
+      }
+    ];
+
+    // ============================================================================
+    // 6. AI MAGIC STYLIST THEMES (Coordinates Girl/Boy, Outfit, Shoes & Full-Body Pet!)
+    // ============================================================================
+    const AI_THEMES = [
+      {
+        label: '90s Pastel Pop',
+        icon: 'aiBerry',
+        keywords: ['pastel', 'kawaii', 'cute', 'pink', 'sweet', 'berry', 'pop'],
+        recipe: { gender: 'girl', hair: 'spacebuns', hairColor: 'pink', outfit: 'pastelplaid', shoes: 'maryjanes', acc: 'heartglasses', face: 'catmouth', stage: 'bedroom', pet: 'pet-bunny' }
+      },
+      {
+        label: 'Skater Kid',
+        icon: 'stageSkate',
+        keywords: ['skate', 'skater', 'boy', 'street', 'cool', 'cargo', 'sport'],
+        recipe: { gender: 'boy', hair: 'quiff', hairColor: 'mint', outfit: 'skaterhoodie', shoes: 'hightops', acc: 'skaterbeanie', face: 'shades', stage: 'skatepark', pet: 'pet-gecko' }
+      },
+      {
+        label: 'Cozy Boba Date',
+        icon: 'stageBoba',
+        keywords: ['cozy', 'boba', 'cafe', 'tea', 'overalls', 'chill'],
+        recipe: { gender: 'girl', hair: 'halfbow', hairColor: 'blonde', outfit: 'overalls', shoes: 'slippers', acc: 'starclips', face: 'happy', stage: 'boba', pet: 'pet-cat' }
+      },
+      {
+        label: 'Aussie Outback Crew',
+        icon: 'aiOutback',
+        keywords: ['aussie', 'outback', 'cowboy', 'croc', 'cockatoo', 'farm', 'animal', 'cow'],
+        recipe: { gender: 'boy', hair: 'messyshag', hairColor: 'tangerine', outfit: 'denimjacket', shoes: 'cowboy', acc: 'buckethat', face: 'wink', stage: 'skatepark', pet: 'pet-cockatoo' }
+      },
+      {
+        label: 'Y2K Popstar',
+        icon: 'heart',
+        keywords: ['y2k', 'star', 'velvet', 'glam', 'idol', 'party'],
+        recipe: { gender: 'girl', skin: 'pastel-lavender', hair: 'waves', hairColor: 'lilac', outfit: 'velvetdress', shoes: 'platforms', acc: 'tiara', face: 'starry', stage: 'photobooth', pet: 'pet-alpaca' }
+      },
+      {
+        label: 'Preppy Campus',
+        icon: 'aiCampus',
+        keywords: ['preppy', 'campus', 'school', 'varsity', 'smart', 'tie'],
+        recipe: { gender: 'boy', hair: 'sidepart', hairColor: 'chestnut', outfit: 'varsity', shoes: 'loafers', acc: 'nerdglasses', face: 'happy', stage: 'boba', pet: 'pet-dog' }
+      }
+    ];
+
+    // ============================================================================
+    // 7. APPLICATION STATE
+    // ============================================================================
+    const DEFAULT_DOLL = {
+      gender: 'girl',
+      skin: 'peach',
+      face: 'happy',
+      hair: 'spacebuns',
+      hairColor: 'pink',
+      outfit: 'pastelplaid',
+      shoes: 'platforms',
+      acc: 'starclips'
+    };
+
+    const state = {
+      stageId: 'bedroom',
+      activeTab: 'outfits',
+      doll: { ...DEFAULT_DOLL },
+      dollPos: { x: 380, y: 305 },
+      placedProps: [
+        { uid: 1, propId: 'pet-fluffycow', x: 525, y: 390 }
+      ],
+      nextPropUid: 2
+    };
+
+    // ============================================================================
+    // 8. CHARACTER COMPOSITOR (Girl & Boy Silhouettes + Layered Sticker SVG)
+    // ============================================================================
+    function renderDoll() {
+      const root = document.getElementById('doll-sticker-root');
+      if (!root) return;
+
+      const skin = SKIN_TONES.find(s => s.id === state.doll.skin) || SKIN_TONES[1];
+      const hairColor = HAIR_COLORS.find(c => c.id === state.doll.hairColor) || HAIR_COLORS[5];
+      const hairStyle = HAIRSTYLES.find(h => h.id === state.doll.hair) || HAIRSTYLES[0];
+      const expression = EXPRESSIONS.find(e => e.id === state.doll.face) || EXPRESSIONS[0];
+      const outfit = OUTFITS.find(o => o.id === state.doll.outfit) || OUTFITS[0];
+      const shoes = SHOES.find(s => s.id === state.doll.shoes) || SHOES[0];
+      const acc = ACCESSORIES.find(a => a.id === state.doll.acc) || ACCESSORIES[0];
+      const g = state.doll.gender;
+
+      const torsoMarkup = g === 'boy'
+        ? `<rect x="-25" y="-6" width="50" height="66" rx="14" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>`
+        : `<path d="M-23 -6 H23 C25 12 20 22 21 30 C23 40 24 52 22 60 H-22 C-24 52 -23 40 -21 30 C-20 22 -25 12 -23 -6 Z" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>`;
+
+      root.innerHTML = `
+        <!-- 1. Back Hair -->
+        ${hairStyle.back(hairColor)}
+
+        <!-- 2. Base Paper Doll Body -->
+        <g id="doll-base-body">
+          <path d="M-26 2 L-45 36 A7 7 0 0 0 -33 43 L-18 14 Z" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M26 2 L45 36 A7 7 0 0 1 33 43 L18 14 Z" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="-21" y="54" width="15" height="54" rx="7" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>
+          <rect x="6" y="54" width="15" height="54" rx="7" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>
+          <rect x="-9" y="-16" width="18" height="18" rx="6" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>
+          ${torsoMarkup}
+          <circle cx="-39" cy="-40" r="8" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>
+          <circle cx="39" cy="-40" r="8" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.2"/>
+          <rect x="-40" y="-76" width="80" height="66" rx="33" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3.4"/>
+          <ellipse cx="-24" cy="-32" rx="6.5" ry="4" fill="${skin.blush}" opacity="0.78"/>
+          <ellipse cx="24" cy="-32" rx="6.5" ry="4" fill="${skin.blush}" opacity="0.78"/>
+        </g>
+
+        <!-- 3. Shoes -->
+        ${shoes.svg()}
+
+        <!-- 4. Outfit -->
+        ${outfit.svg()}
+
+        <!-- 5. Expression -->
+        ${expression.svg(g)}
+
+        <!-- 6. Front Hair Bangs -->
+        ${hairStyle.front(hairColor)}
+
+        <!-- 7. Accessories / Hats / Glasses -->
+        ${acc.svg()}
+      `;
+    }
+
+    function triggerCharacterBounce() {
+      const el = document.getElementById('doll-bounce-wrapper');
+      if (!el) return;
+      el.classList.remove('animate-doll-bounce');
+      void el.offsetWidth;
+      el.classList.add('animate-doll-bounce');
+    }
+
+    function spawnSparkles(count = 14) {
+      const layer = document.getElementById('sparkle-layer');
+      if (!layer) return;
+      const types = ['sparkle', 'heart', 'daisy', 'bolt'];
+      for (let i = 0; i < count; i++) {
+        const holder = document.createElement('div');
+        holder.className = 'sparkle-particle';
+        const type = types[Math.floor(Math.random() * types.length)];
+        holder.innerHTML = renderStickerIcon(type, 28);
+        holder.style.left = `${22 + Math.random() * 54}%`;
+        holder.style.top = `${18 + Math.random() * 56}%`;
+        holder.style.animationDelay = `${Math.random() * 0.22}s`;
+        layer.appendChild(holder);
+        setTimeout(() => holder.remove(), 1100);
+      }
+    }
+
+    // ============================================================================
+    // 9. STAGE, DRAGGING & STICKER PROPS / PETS LOGIC
+    // ============================================================================
+    function renderStage() {
+      const stage = STAGES.find(s => s.id === state.stageId) || STAGES[0];
+      const bgLayer = document.getElementById('stage-bg-layer');
+      if (bgLayer) bgLayer.innerHTML = stage.render();
+
+      const pills = document.getElementById('stage-pills');
+      if (pills) {
+        pills.innerHTML = STAGES.map(s => {
+          const active = s.id === state.stageId;
+          return `
+            <button
+              data-stage="${s.id}"
+              class="sticker-btn px-3 py-1.5 rounded-2xl font-display font-semibold text-xs sm:text-sm border-2 border-[#2D2438] flex items-center gap-1.5 ${
+                active ? 'bg-[#FFD166] text-[#2D2438]' : 'bg-white text-[#6D5D7A] hover:bg-[#FFF6EC]'
+              }"
+            >
+              ${renderStickerIcon(s.icon, 20)}
+              <span>${s.name}</span>
+            </button>
+          `;
+        }).join('');
+
+        pills.querySelectorAll('button[data-stage]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.stageId = btn.dataset.stage;
+            sfx.playPop();
+            renderStage();
+          });
+        });
+      }
+    }
+
+    function renderStageProps() {
+      const layer = document.getElementById('stage-props-layer');
+      const clearBtn = document.getElementById('btn-clear-props');
+      if (!layer) return;
+
+      if (clearBtn) {
+        if (state.placedProps.length > 0) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      layer.innerHTML = state.placedProps.map(item => {
+        const def = ALL_PLACEABLE_STICKERS.find(p => p.id === item.propId);
+        if (!def) return '';
+        return `
+          <g class="placed-prop" data-uid="${item.uid}" transform="translate(${item.x}, ${item.y})" style="cursor: grab;">
+            ${def.svg}
+          </g>
+        `;
+      }).join('');
+    }
+
+    function addStageProp(propId, x = null, y = null) {
+      const targetX = x !== null ? x : 160 + Math.random() * 480;
+      const targetY = y !== null ? y : 340 + Math.random() * 140;
+      state.placedProps.push({
+        uid: state.nextPropUid++,
+        propId,
+        x: Math.round(targetX),
+        y: Math.round(targetY)
+      });
+      sfx.playPeel();
+      renderStageProps();
+    }
+
+    function renderPropTray() {
+      const tray = document.getElementById('stage-prop-tray');
+      if (!tray) return;
+      tray.innerHTML = STAGE_PROPS.map(prop => `
+        <button
+          data-prop="${prop.id}"
+          title="Stick ${prop.name} onto stage"
+          class="sticker-btn bg-[#FFF9F2] hover:bg-[#FFF0D6] border-2 border-[#2D2438] rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5"
+        >
+          <svg viewBox="-52 -48 104 96" width="30" height="30" style="width:30px;height:30px;flex-shrink:0;overflow:visible;">
+            ${prop.svg}
+          </svg>
+          <span class="font-display font-semibold text-xs text-[#2D2438] hidden sm:inline">${prop.name}</span>
+        </button>
+      `).join('');
+
+      tray.querySelectorAll('button[data-prop]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          addStageProp(btn.dataset.prop);
+        });
+      });
+    }
+
+    function setupStageDrag() {
+      const svg = document.getElementById('stage-svg');
+      const dollAnchor = document.getElementById('doll-anchor');
+      if (!svg || !dollAnchor) return;
+
+      let dragTarget = null;
+      let offset = { x: 0, y: 0 };
+      let lastTapTime = 0;
+      let lastTapUid = null;
+
+      function clientToSvg(clientX, clientY) {
+        const rect = svg.getBoundingClientRect();
+        return {
+          x: ((clientX - rect.left) / rect.width) * 800,
+          y: ((clientY - rect.top) / rect.height) * 560
+        };
+      }
+
+      svg.addEventListener('pointerdown', (e) => {
+        const pt = clientToSvg(e.clientX, e.clientY);
+        const propEl = e.target.closest('.placed-prop');
+
+        if (propEl) {
+          const uid = Number(propEl.dataset.uid);
+          const now = Date.now();
+          if (lastTapUid === uid && now - lastTapTime < 350) {
+            state.placedProps = state.placedProps.filter(p => p.uid !== uid);
+            sfx.playPop();
+            renderStageProps();
+            if (state.activeTab === 'pets') renderDrawer();
+            lastTapUid = null;
+            return;
+          }
+          lastTapUid = uid;
+          lastTapTime = now;
+
+          const idx = state.placedProps.findIndex(p => p.uid === uid);
+          if (idx !== -1) {
+            const [picked] = state.placedProps.splice(idx, 1);
+            state.placedProps.push(picked);
+            renderStageProps();
+            dragTarget = { type: 'prop', uid };
+            offset = { x: pt.x - picked.x, y: pt.y - picked.y };
+            svg.setPointerCapture(e.pointerId);
+          }
+          return;
+        }
+
+        if (e.target.closest('#doll-anchor')) {
+          dragTarget = { type: 'doll' };
+          offset = { x: pt.x - state.dollPos.x, y: pt.y - state.dollPos.y };
+          dollAnchor.style.cursor = 'grabbing';
+          svg.setPointerCapture(e.pointerId);
+        }
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!dragTarget) return;
+        const pt = clientToSvg(e.clientX, e.clientY);
+        const clampedX = Math.max(70, Math.min(730, pt.x - offset.x));
+        const clampedY = Math.max(120, Math.min(480, pt.y - offset.y));
+
+        if (dragTarget.type === 'doll') {
+          state.dollPos.x = clampedX;
+          state.dollPos.y = clampedY;
+          dollAnchor.setAttribute('transform', `translate(${clampedX}, ${clampedY})`);
+        } else if (dragTarget.type === 'prop') {
+          const prop = state.placedProps.find(p => p.uid === dragTarget.uid);
+          if (prop) {
+            prop.x = clampedX;
+            prop.y = clampedY;
+            const el = svg.querySelector(`.placed-prop[data-uid="${prop.uid}"]`);
+            if (el) el.setAttribute('transform', `translate(${clampedX}, ${clampedY})`);
+          }
+        }
+      });
+
+      const endDrag = (e) => {
+        if (!dragTarget) return;
+        if (dragTarget.type === 'doll') {
+          dollAnchor.style.cursor = 'grab';
+        }
+        dragTarget = null;
+        try { svg.releasePointerCapture(e.pointerId); } catch (_) {}
+      };
+
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+    }
+
+    // ============================================================================
+    // 10. SIMS-STYLE EXPANDED WARDROBE DRAWER (7 TABS INCLUDING SHOES & PETS!)
+    // ============================================================================
+    const TABS = [
+      { id: 'body', label: 'Body', icon: 'tabFace' },
+      { id: 'hair', label: 'Hair', icon: 'tabHair' },
+      { id: 'outfits', label: 'Outfits', icon: 'tabOutfits' },
+      { id: 'shoes', label: 'Shoes', icon: 'tabShoes' },
+      { id: 'accs', label: 'Accs', icon: 'tabExtras' },
+      { id: 'pets', label: 'Pets', icon: 'tabPets' },
+      { id: 'ai', label: 'AI Stylist', icon: 'tabAi' }
+    ];
+
+    function renderStickerCard(label, selected, previewSvgMarkup, idx, badgeText = null) {
+      return `
+        <button
+          data-card-idx="${idx}"
+          class="wardrobe-card sticker-btn relative rounded-xl p-1.5 border-2 border-[#2D2438] flex flex-col items-center justify-between gap-1 transition ${
+            selected ? 'bg-[#FFF3B0] ring-2 ring-[#FF7AA2]' : 'bg-white hover:bg-[#FFF6EC]'
+          }"
+          style="min-height:76px;"
+        >
+          ${badgeText ? `<span class="absolute top-1 right-1 bg-[#FF7AA2] text-white text-[8px] font-extrabold px-1 py-0.2 rounded-full border border-[#2D2438] leading-tight">${badgeText}</span>` : ''}
+          <div class="w-full h-12 flex items-center justify-center overflow-hidden">
+            ${previewSvgMarkup}
+          </div>
+          <span class="font-display font-semibold text-[10px] text-center text-[#2D2438] leading-tight line-clamp-1">
+            ${label}
+          </span>
+        </button>
+      `;
+    }
+
+    function renderDrawer() {
+      const elTabs = document.getElementById('category-tabs');
+      const elSubbar = document.getElementById('drawer-subbar');
+      const elGrid = document.getElementById('wardrobe-grid');
+      if (!elTabs || !elSubbar || !elGrid) return;
+
+      elTabs.innerHTML = TABS.map(tab => {
+        const active = tab.id === state.activeTab;
+        return `
+          <button
+            data-tab="${tab.id}"
+            class="py-1 px-0.5 rounded-xl font-display font-bold text-[9px] flex flex-col items-center justify-center gap-0.5 transition cursor-pointer ${
+              active
+                ? 'bg-[#FF7AA2] text-white border-2 border-[#2D2438] shadow-sm'
+                : 'text-[#6D5D7A] hover:bg-white/75'
+            }"
+          >
+            ${renderStickerIcon(tab.icon, 18)}
+            <span class="truncate max-w-full">${tab.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      elTabs.querySelectorAll('button[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          sfx.playPop();
+          renderDrawer();
+        });
+      });
+
+      const tab = state.activeTab;
+      elSubbar.classList.remove('hidden');
+
+      if (tab === 'body') {
+        elSubbar.innerHTML = `
+          <div class="w-full flex flex-col gap-1.5">
+            <!-- Girl / Boy Selector -->
+            <div class="flex items-center gap-1.5">
+              <button
+                data-gender="girl"
+                class="flex-1 sticker-btn px-2 py-1 rounded-xl font-display font-bold text-xs border-2 border-[#2D2438] flex items-center justify-center gap-1 ${
+                  state.doll.gender === 'girl' ? 'bg-[#FF85A1] text-white' : 'bg-white text-[#2D2438]'
+                }"
+              >
+                ${renderStickerIcon('girlBadge', 16)}
+                <span>Girl</span>
+              </button>
+              <button
+                data-gender="boy"
+                class="flex-1 sticker-btn px-2 py-1 rounded-xl font-display font-bold text-xs border-2 border-[#2D2438] flex items-center justify-center gap-1 ${
+                  state.doll.gender === 'boy' ? 'bg-[#4EA8DE] text-white' : 'bg-white text-[#2D2438]'
+                }"
+              >
+                ${renderStickerIcon('boyBadge', 16)}
+                <span>Boy</span>
+              </button>
+            </div>
+
+            <!-- 8 Skin Tone Swatches -->
+            <div class="flex items-center justify-between gap-1">
+              ${SKIN_TONES.map(s => `
+                <button
+                  data-skin="${s.id}"
+                  title="${s.name}"
+                  style="background-color:${s.fill};width:22px;height:22px;"
+                  class="rounded-full border-2 border-[#2D2438] cursor-pointer transition ${
+                    state.doll.skin === s.id ? 'scale-115 ring-2 ring-[#FF5D8F]' : 'hover:scale-105'
+                  }"
+                ></button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        elSubbar.querySelectorAll('button[data-gender]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.doll.gender = btn.dataset.gender;
+            sfx.playPeel();
+            triggerCharacterBounce();
+            renderDoll();
+            renderDrawer();
+          });
+        });
+
+        elSubbar.querySelectorAll('button[data-skin]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.doll.skin = btn.dataset.skin;
+            sfx.playPop();
+            renderDoll();
+            renderDrawer();
+          });
+        });
+
+        const skin = SKIN_TONES.find(s => s.id === state.doll.skin) || SKIN_TONES[1];
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = EXPRESSIONS.map((exp, idx) => renderStickerCard(
+          exp.name,
+          state.doll.face === exp.id,
+          `<svg viewBox="-46 -80 92 74" width="52" height="46" style="width:52px;height:46px;flex-shrink:0;overflow:visible;">
+            <g filter="url(#die-cut-sticker)">
+              <rect x="-38" y="-74" width="76" height="62" rx="31" fill="${skin.fill}" stroke="${STROKE}" stroke-width="3"/>
+              <ellipse cx="-22" cy="-32" rx="6" ry="3.5" fill="${skin.blush}" opacity="0.8"/>
+              <ellipse cx="22" cy="-32" rx="6" ry="3.5" fill="${skin.blush}" opacity="0.8"/>
+              ${exp.svg(state.doll.gender)}
+            </g>
+          </svg>`,
+          idx
+        )).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const item = EXPRESSIONS[Number(card.dataset.cardIdx)];
+            if (item) {
+              state.doll.face = item.id;
+              sfx.playPeel();
+              triggerCharacterBounce();
+              renderDoll();
+              renderDrawer();
+            }
+          });
+        });
+
+      } else if (tab === 'hair') {
+        elSubbar.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-1 flex-wrap">
+            ${HAIR_COLORS.map(c => `
+              <button
+                data-hcolor="${c.id}"
+                title="${c.name}"
+                style="background-color:${c.fill};width:20px;height:20px;"
+                class="rounded-full border-2 border-[#2D2438] cursor-pointer transition ${
+                  state.doll.hairColor === c.id ? 'scale-115 ring-2 ring-[#FF5D8F]' : 'hover:scale-105'
+                }"
+              ></button>
+            `).join('')}
+          </div>
+        `;
+        elSubbar.querySelectorAll('button[data-hcolor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.doll.hairColor = btn.dataset.hcolor;
+            sfx.playPop();
+            renderDoll();
+            renderDrawer();
+          });
+        });
+
+        const hc = HAIR_COLORS.find(c => c.id === state.doll.hairColor) || HAIR_COLORS[5];
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = HAIRSTYLES.map((hs, idx) => renderStickerCard(
+          hs.name,
+          state.doll.hair === hs.id,
+          hs.id === 'buzz'
+            ? `<svg viewBox="-46 -80 92 74" width="48" height="46" style="width:48px;height:46px;flex-shrink:0;overflow:visible;">
+                <g filter="url(#die-cut-sticker)">
+                  <rect x="-36" y="-72" width="72" height="60" rx="30" fill="#FFE8D6" stroke="${STROKE}" stroke-width="3"/>
+                  <path d="M-20 -62 Q0 -68 20 -62" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                </g>
+              </svg>`
+            : `<svg viewBox="-58 -102 116 144" width="48" height="50" style="width:48px;height:50px;flex-shrink:0;overflow:visible;">
+                <g filter="url(#die-cut-sticker)">
+                  ${hs.back(hc)}
+                  <rect x="-36" y="-72" width="72" height="60" rx="30" fill="#FFE8D6" stroke="${STROKE}" stroke-width="3"/>
+                  ${hs.front(hc)}
+                </g>
+              </svg>`,
+          idx
+        )).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const item = HAIRSTYLES[Number(card.dataset.cardIdx)];
+            if (item) {
+              state.doll.hair = item.id;
+              sfx.playPeel();
+              triggerCharacterBounce();
+              renderDoll();
+              renderDrawer();
+            }
+          });
+        });
+
+      } else if (tab === 'outfits') {
+        elSubbar.innerHTML = `<p class="font-display font-semibold text-[11px] text-[#6D5D7A]">14 Sims-style outfits to mix & match!</p>`;
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = OUTFITS.map((outfit, idx) => renderStickerCard(
+          outfit.name,
+          state.doll.outfit === outfit.id,
+          `<svg viewBox="-54 -14 108 124" width="48" height="50" style="width:48px;height:50px;flex-shrink:0;overflow:visible;">
+            <g filter="url(#die-cut-sticker)">${outfit.svg()}</g>
+          </svg>`,
+          idx
+        )).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const item = OUTFITS[Number(card.dataset.cardIdx)];
+            if (item) {
+              state.doll.outfit = item.id;
+              sfx.playPeel();
+              triggerCharacterBounce();
+              renderDoll();
+              renderDrawer();
+            }
+          });
+        });
+
+      } else if (tab === 'shoes') {
+        elSubbar.innerHTML = `<p class="font-display font-semibold text-[11px] text-[#6D5D7A]">Dedicated Shoe Rack — 10 footwear stickers!</p>`;
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = SHOES.map((shoe, idx) => renderStickerCard(
+          shoe.name,
+          state.doll.shoes === shoe.id,
+          `<svg viewBox="-36 80 72 44" width="52" height="44" style="width:52px;height:44px;flex-shrink:0;overflow:visible;">
+            <g filter="url(#die-cut-sticker)">${shoe.svg()}</g>
+          </svg>`,
+          idx
+        )).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const item = SHOES[Number(card.dataset.cardIdx)];
+            if (item) {
+              state.doll.shoes = item.id;
+              sfx.playPeel();
+              triggerCharacterBounce();
+              renderDoll();
+              renderDrawer();
+            }
+          });
+        });
+
+      } else if (tab === 'accs') {
+        elSubbar.innerHTML = `<p class="font-display font-semibold text-[11px] text-[#6D5D7A]">Hats, Sunnies & Headwear</p>`;
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = ACCESSORIES.map((acc, idx) => {
+          const preview = acc.id !== 'none'
+            ? `<svg viewBox="-54 -115 108 92" width="50" height="48" style="width:50px;height:48px;flex-shrink:0;overflow:visible;">
+                <g filter="url(#die-cut-sticker)">${acc.svg()}</g>
+              </svg>`
+            : renderStickerIcon('noneCross', 32);
+          return renderStickerCard(acc.name, state.doll.acc === acc.id, preview, idx);
+        }).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const item = ACCESSORIES[Number(card.dataset.cardIdx)];
+            if (item) {
+              state.doll.acc = item.id;
+              sfx.playPeel();
+              triggerCharacterBounce();
+              renderDoll();
+              renderDrawer();
+            }
+          });
+        });
+
+      } else if (tab === 'pets') {
+        elSubbar.innerHTML = `<p class="font-display font-semibold text-[11px] text-[#6D5D7A]">Tap any full-body pet sticker to adopt!</p>`;
+        elGrid.className = 'flex-1 p-2 overflow-y-auto cute-scroll grid grid-cols-3 gap-1.5 content-start bg-[#FFFCF9]';
+        elGrid.innerHTML = PET_STICKERS.map((pet, idx) => {
+          const onStageCount = state.placedProps.filter(p => p.propId === pet.id).length;
+          return renderStickerCard(
+            pet.name,
+            onStageCount > 0,
+            `<svg viewBox="-46 -50 92 92" width="52" height="50" style="width:52px;height:50px;flex-shrink:0;overflow:visible;">
+              ${pet.svg}
+            </svg>`,
+            idx,
+            onStageCount > 0 ? `x${onStageCount}` : '+ Pet'
+          );
+        }).join('');
+
+        elGrid.querySelectorAll('.wardrobe-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const pet = PET_STICKERS[Number(card.dataset.cardIdx)];
+            if (pet) {
+              const offsetX = Math.min(710, state.dollPos.x + 125 + (Math.random() * 80 - 40));
+              const offsetY = Math.min(460, state.dollPos.y + 75 + (Math.random() * 40 - 20));
+              addStageProp(pet.id, offsetX, offsetY);
+              spawnSparkles(8);
+              renderDrawer();
+              showToast(`${pet.name} joined your stage!`);
+            }
+          });
+        });
+
+      } else if (tab === 'ai') {
+        elSubbar.classList.add('hidden');
+        elGrid.className = 'flex-1 p-3 overflow-y-auto cute-scroll flex flex-col gap-3 bg-gradient-to-b from-[#FFF5F9] to-[#F4F1FF]';
+        elGrid.innerHTML = `
+          <div class="bg-white rounded-2xl p-3 border-2 border-[#2D2438] shadow-sm flex flex-col gap-2.5">
+            <div class="flex items-center gap-2">
+              ${renderStickerIcon('tabAi', 26)}
+              <div>
+                <h3 class="font-display font-bold text-sm text-[#2D2438]">AI Magic Stylist</h3>
+                <p class="text-[10px] font-semibold text-[#8E7C93]">Describe a vibe or tap a magic chip!</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <input
+                id="ai-prompt-input"
+                type="text"
+                placeholder="e.g. Aussie outback..."
+                class="w-full bg-[#FFF9F2] border-2 border-[#2D2438] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#2D2438] focus:outline-none focus:ring-2 focus:ring-[#FF7AA2]"
+              />
+              <button
+                id="btn-ai-generate"
+                class="w-full sticker-btn bg-gradient-to-r from-[#FF7AA2] to-[#9B5DE5] text-white font-display font-bold text-xs px-3 py-1.5 rounded-xl border-2 border-[#2D2438] flex items-center justify-center gap-1.5"
+              >
+                ${renderStickerIcon('sparkle', 16)}
+                <span>Style Me</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${AI_THEMES.map((t, idx) => `
+                <button
+                  data-ai-idx="${idx}"
+                  class="ai-chip sticker-btn bg-[#FFF3B0] hover:bg-[#FFE570] text-[#2D2438] font-display font-semibold text-[10px] px-2.5 py-1 rounded-full border-2 border-[#2D2438] flex items-center gap-1"
+                >
+                  ${renderStickerIcon(t.icon, 16)}
+                  <span>${t.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-white/90 rounded-2xl p-2.5 border-2 border-dashed border-[#BDB2FF] text-[10px] font-semibold text-[#6D5D7A] leading-relaxed flex items-start gap-2">
+            ${renderStickerIcon('bolt', 18)}
+            <div>
+              <strong>Stylist Tip:</strong> Try <em>"90s pastel pop"</em>, <em>"skater kid"</em>, <em>"cozy boba date"</em>, <em>"Aussie outback"</em>, <em>"Y2K popstar"</em>, or <em>"preppy campus"</em> — it even spawns a matching full-body pet!
+            </div>
+          </div>
+        `;
+
+        const promptInput = document.getElementById('ai-prompt-input');
+        const genBtn = document.getElementById('btn-ai-generate');
+
+        if (genBtn && promptInput) {
+          genBtn.addEventListener('click', () => runAiStylist(promptInput.value));
+          promptInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') runAiStylist(promptInput.value);
+          });
+        }
+
+        elGrid.querySelectorAll('.ai-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const theme = AI_THEMES[Number(chip.dataset.aiIdx)];
+            if (theme) {
+              if (promptInput) promptInput.value = theme.label;
+              runAiStylist(theme.label, theme);
+            }
+          });
+        });
+      }
+    }
+
+    function runAiStylist(rawPrompt, explicitTheme = null) {
+      const q = (rawPrompt || '').toLowerCase().trim();
+      let matched = explicitTheme;
+
+      if (!matched && q) {
+        matched = AI_THEMES.find(t => t.keywords.some(kw => q.includes(kw)));
+      }
+
+      if (matched) {
+        const r = matched.recipe;
+        if (r.gender) state.doll.gender = r.gender;
+        if (r.skin) state.doll.skin = r.skin;
+        state.doll.hair = r.hair;
+        state.doll.hairColor = r.hairColor;
+        state.doll.outfit = r.outfit;
+        state.doll.shoes = r.shoes;
+        state.doll.acc = r.acc;
+        state.doll.face = r.face;
+        if (r.stage) {
+          state.stageId = r.stage;
+          renderStage();
+        }
+        if (r.pet) {
+          state.placedProps = [{ uid: state.nextPropUid++, propId: r.pet, x: 525, y: 390 }];
+          renderStageProps();
+        }
+      } else {
+        const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+        state.doll.gender = Math.random() > 0.5 ? 'girl' : 'boy';
+        state.doll.hair = pick(HAIRSTYLES);
+        state.doll.hairColor = pick(HAIR_COLORS);
+        state.doll.outfit = pick(OUTFITS);
+        state.doll.shoes = pick(SHOES);
+        state.doll.acc = pick(ACCESSORIES);
+        state.doll.face = pick(EXPRESSIONS);
+        const randomPet = pick(PET_STICKERS);
+        state.placedProps = [{ uid: state.nextPropUid++, propId: randomPet, x: 525, y: 390 }];
+        renderStageProps();
+      }
+
+      sfx.playSparkle();
+      spawnSparkles(16);
+      triggerCharacterBounce();
+      renderDoll();
+      showToast(`Styled: "${rawPrompt || 'Magic Surprise'}"!`);
+    }
+
+    function randomiseAll() {
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
+      state.doll.gender = Math.random() > 0.5 ? 'girl' : 'boy';
+      state.doll.skin = pick(SKIN_TONES);
+      state.doll.hair = pick(HAIRSTYLES);
+      state.doll.hairColor = pick(HAIR_COLORS);
+      state.doll.outfit = pick(OUTFITS);
+      state.doll.shoes = pick(SHOES);
+      state.doll.acc = pick(ACCESSORIES);
+      state.doll.face = pick(EXPRESSIONS);
+
+      sfx.playSparkle();
+      spawnSparkles(12);
+      triggerCharacterBounce();
+      renderDoll();
+      renderDrawer();
+      showToast(`Randomised ${state.doll.gender === 'boy' ? 'Boy' : 'Girl'} sticker look!`);
+    }
+
+    function resetAll() {
+      state.doll = { ...DEFAULT_DOLL };
+      state.dollPos = { x: 380, y: 305 };
+      const anchor = document.getElementById('doll-anchor');
+      if (anchor) anchor.setAttribute('transform', 'translate(380, 305)');
+      sfx.playPop();
+      triggerCharacterBounce();
+      renderDoll();
+      renderDrawer();
+      showToast('Reset to starter doll!');
+    }
+
+    // ============================================================================
+    // 11. 90s POLAROID SNAPSHOT EXPORTER
+    // ============================================================================
+    function buildStageDataUrl() {
+      const stageSvg = document.getElementById('stage-svg');
+      const defsSvg = document.querySelector('svg defs');
+      const clone = stageSvg.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      if (defsSvg) {
+        clone.insertBefore(defsSvg.cloneNode(true), clone.firstChild);
+      }
+      const xml = new XMLSerializer().serializeToString(clone);
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    }
+
+    function openPolaroidModal() {
+      sfx.playShutter();
+      const modal = document.getElementById('polaroid-modal');
+      const previewImg = document.getElementById('polaroid-preview-img');
+      if (!modal || !previewImg) return;
+      previewImg.src = buildStageDataUrl();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function downloadPolaroidPng() {
+      const url = buildStageDataUrl();
+      const img = new Image();
+      img.onload = () => {
+        const pad = 36;
+        const bottomCaptionSpace = 115;
+        const canvas = document.createElement('canvas');
+        canvas.width = 800 + pad * 2;
+        canvas.height = 560 + pad + bottomCaptionSpace;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.drawImage(img, pad, pad, 800, 560);
+
+        ctx.strokeStyle = '#2D2438';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(pad, pad, 800, 560);
+
+        const caption = document.getElementById('polaroid-caption-input').value || 'Sticker Pop Studio 1998';
+        ctx.fillStyle = '#2D2438';
+        ctx.font = 'bold 34px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(caption, canvas.width / 2, 560 + pad + 72);
+
+        const drawStar = (cx, cy, r, fill) => {
+          ctx.save();
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const angle = (Math.PI / 5) * i - Math.PI / 2;
+            const x = cx + Math.cos(angle) * rad;
+            const y = cy + Math.sin(angle) * rad;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = fill;
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#2D2438';
+          ctx.stroke();
+          ctx.restore();
+        };
+        drawStar(82, 560 + pad + 60, 20, '#FFD166');
+        drawStar(canvas.width - 82, 560 + pad + 60, 20, '#FF7AA2');
+
+        const link = document.createElement('a');
+        link.download = `sticker-pop-${Date.now()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        sfx.playSparkle();
+        showToast('Polaroid PNG downloaded!');
+      };
+      img.src = url;
+    }
+
+    // ============================================================================
+    // 12. TOAST & STATIC ICON HYDRATION
+    // ============================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      const icon = document.getElementById('toast-icon');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      if (icon) icon.innerHTML = renderStickerIcon('sparkle', 18);
+      banner.classList.remove('opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.add('opacity-0'), 2200);
+    }
+
+    function hydrateStaticIcons() {
+      const slots = {
+        'icon-slot-shuffle': renderStickerIcon('dice', 20),
+        'icon-slot-reset': renderStickerIcon('reset', 20),
+        'icon-slot-camera': renderStickerIcon('camera', 20),
+        'icon-slot-sound': renderStickerIcon(sfx.muted ? 'soundOff' : 'soundOn', 20),
+        'icon-slot-hand': renderStickerIcon('hand', 16),
+        'icon-slot-broom': renderStickerIcon('broom', 16),
+        'icon-slot-tray-sparkle': renderStickerIcon('sparkle', 28),
+        'icon-slot-modal-star': renderStickerIcon('sparkle', 24),
+        'icon-slot-polaroid-heart': renderStickerIcon('heart', 24),
+        'icon-slot-polaroid-daisy': renderStickerIcon('daisy', 24),
+        'icon-slot-save': renderStickerIcon('save', 20)
+      };
+      Object.entries(slots).forEach(([id, svgMarkup]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = svgMarkup;
+      });
+    }
+
+    // ============================================================================
+    // 13. INITIALISATION
+    // ============================================================================
+    let initialised = false;
+    function init() {
+      if (initialised) return;
+      initialised = true;
+
+      hydrateStaticIcons();
+      renderStage();
+      renderDoll();
+      renderStageProps();
+      renderPropTray();
+      renderDrawer();
+      setupStageDrag();
+
+      document.getElementById('btn-randomize')?.addEventListener('click', randomiseAll);
+      document.getElementById('btn-reset')?.addEventListener('click', resetAll);
+      document.getElementById('btn-snap')?.addEventListener('click', openPolaroidModal);
+      document.getElementById('btn-download-png')?.addEventListener('click', downloadPolaroidPng);
+
+      document.getElementById('btn-clear-props')?.addEventListener('click', () => {
+        state.placedProps = [];
+        sfx.playPop();
+        renderStageProps();
+        if (state.activeTab === 'pets') renderDrawer();
+      });
+
+      document.getElementById('btn-mute')?.addEventListener('click', () => {
+        sfx.muted = !sfx.muted;
+        const slot = document.getElementById('icon-slot-sound');
+        if (slot) slot.innerHTML = renderStickerIcon(sfx.muted ? 'soundOff' : 'soundOn', 20);
+        if (!sfx.muted) sfx.playPop();
+      });
+
+      const modal = document.getElementById('polaroid-modal');
+      document.getElementById('btn-close-modal')?.addEventListener('click', () => {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      });
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
