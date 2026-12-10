@@ -3290,7 +3290,7 @@
                       </div>
                       <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
                         <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">12</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Die-Cut Pet Stickers</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Full-Body Pet Stickers</div>
                       </div>
                       <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
                         <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">14</div>
@@ -3417,7 +3417,7 @@
                         <strong>The Unintentional Bald Era:</strong> In the very next version, every hairstyle sat a fraction too low on the forehead—leaving our poor paper doll sporting a dramatic, shiny bald crown across every single look. Describing the disaster in plain English was all it took for Gemini to pull the hairlines up over the crown (while keeping the bald look around as an intentional Sleek Buzz style for good measure).
                       </li>
                       <li>
-                        <strong>Surviving a Blank-Screen Plot Twist:</strong> Even playful side projects have their dramatic moments, including a brief hiccup where an overzealous update wiped the entire sticker stage blank before we untangled the studio and brought everyone back.
+                        <strong>Surviving Blank-Screen Plot Twists:</strong> Even playful side projects have their dramatic moments, including a couple of hiccups where overzealous updates wiped the entire sticker stage blank before we untangled the studio and brought everyone back.
                       </li>
                     </ul>
                   </div>
@@ -3454,14 +3454,14 @@
                     </div>
 
                     <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 sm:pr-12">
-                      Pillar 3: Expanding the Closet Like The Sims
+                      Pillar 3: The 9-Year-Old Playtest &amp; Expanding the Closet Like The Sims
                     </h2>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Giving Shoes the Respect They Deserve:</strong> A handful of outfits was never going to satisfy a seasoned Toca Boca veteran. Taking a page straight out of The Sims, we split shoes, accessories, outfits, hairstyles, and pets into their own dedicated wardrobe containers—and added Boy and Girl body options where every single piece stays mix-and-matchable.
+                        <strong>Bigger Stage, Sleeker Wardrobe:</strong> Once my nine-year-old business partner clocked off from school and tested the prototype, her first UX critique was spot-on: give the paper doll a much bigger canvas to shine on, and slim down the wardrobe menu so the character stays the star of the show.
                       </li>
                       <li>
-                        <strong>A 12-Animal Sticker Menagerie:</strong> Cats and dogs were a given, obviously. Less obvious—and infinitely more fun—was building custom die-cut stickers for a gecko, alpaca, snake, crocodile, otter, cockatoo, bunny, guinea pig, chicken, and a very fluffy cow, all ready to be peeled and dropped onto any stage.
+                        <strong>Giving Shoes (and Floating-Head Pets) Full Bodies:</strong> Taking a page straight out of The Sims, we split shoes, accessories, outfits, hairstyles, and pets into their own dedicated containers with Boy and Girl body options where every single piece stays mix-and-matchable. She also immediately called out why the fluffy cow and a few other animals only had floating heads—prompting a full redraw so all 12 pets (including a gecko, alpaca, snake, crocodile, otter, cockatoo, bunny, guinea pig, chicken, and fluffy cow) now have complete bodies, hooves, paws, and tails.
                       </li>
                     </ul>
                     <div className="overflow-x-auto rounded-xl border border-emerald-200/90 dark:border-emerald-800/70 bg-white dark:bg-[#111827]">
@@ -3489,6 +3489,14 @@
                             </td>
                             <td className="py-3 px-4 align-top">
                               Replaced every default icon with a matching custom-illustrated sticker set.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC] w-2/5">
+                              Tough 9-Year-Old QA
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Expanded the stage canvas, slimmed the wardrobe sidebar, and gave every pet a full body.
                             </td>
                           </tr>
                         </tbody>
