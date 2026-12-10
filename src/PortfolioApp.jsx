@@ -4337,5 +4337,37 @@
       );
     }
 
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<PortfolioApp />);
+    class PortfolioErrorBoundary extends React.Component {
+      constructor(props) {
+        super(props);
+        this.state = { error: null };
+      }
+      static getDerivedStateFromError(error) {
+        return { error };
+      }
+      render() {
+        if (this.state.error) {
+          return (
+            <div style={{ padding: '2rem', fontFamily: 'monospace', color: '#b91c1c' }}>
+              <h2>Render Error</h2>
+              <pre>{String(this.state.error && (this.state.error.stack || this.state.error.message || this.state.error))}</pre>
+            </div>
+          );
+        }
+        return this.props.children;
+      }
+    }
+
+    try {
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(
+        <PortfolioErrorBoundary>
+          <PortfolioApp />
+        </PortfolioErrorBoundary>
+      );
+    } catch (err) {
+      const el = document.getElementById('root');
+      if (el) {
+        el.innerHTML = '<pre style="padding:2rem;color:#b91c1c;">' + String(err && (err.stack || err.message || err)) + '</pre>';
+      }
+    }
