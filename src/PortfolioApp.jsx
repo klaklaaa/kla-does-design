@@ -807,6 +807,7 @@
       '/case-studies/harbourview/': 'Harbourview Specialist & Day Surgery — Case Study — Klarisse',
       '/case-studies/harbourview/brd/': 'Harbourview BRD v2.4 Specifications — Case Study — Klarisse',
       '/case-studies/nexus-rlm/': 'Designing Nexus RLM — Case Study — Klarisse',
+      '/case-studies/purrsync-sydney/': 'PurrSync Sydney — Case Study — Klarisse',
       '/blog/': 'Blog — Writing on AI DesignOps, Regulated UX & Weekend Craft — Klarisse',
       '/blog/harbourview/': 'Designing Enterprise Healthcare Under NDA with an AI Clinical SME — Klarisse',
       '/blog/orchestrating-ai-portfolio/': 'Shipping My Portfolio Without Being a Developer: How I Orchestrated Gemini, Claude & Antigravity — Klarisse',
@@ -873,6 +874,14 @@
           article: 'harbourview',
           hvTab: 'casestudy',
           canonicalPath: '/case-studies/nexus-rlm/'
+        };
+      }
+      if (clean === '/case-studies/purrsync-sydney') {
+        return {
+          view: 'case-study-purrsync-sydney',
+          article: 'harbourview',
+          hvTab: 'casestudy',
+          canonicalPath: '/case-studies/purrsync-sydney/'
         };
       }
       if (clean === '/blog') {
@@ -999,6 +1008,7 @@
         else if (activeView === 'case-study-harbourview') {
           canonical = hvActiveTab === 'brd' ? '/case-studies/harbourview/brd/' : '/case-studies/harbourview/';
         } else if (activeView === 'case-study-nexus-rlm') canonical = '/case-studies/nexus-rlm/';
+        else if (activeView === 'case-study-purrsync-sydney') canonical = '/case-studies/purrsync-sydney/';
         else if (activeView === 'blog') canonical = '/blog/';
         else if (activeView === 'blog-post') canonical = `/blog/${activeArticle}/`;
 
@@ -1259,7 +1269,8 @@
       const isCaseStudiesActive =
         activeView === 'case-studies' ||
         activeView === 'case-study-harbourview' ||
-        activeView === 'case-study-nexus-rlm';
+        activeView === 'case-study-nexus-rlm' ||
+        activeView === 'case-study-purrsync-sydney';
       const isBlogActive = activeView === 'blog' || activeView === 'blog-post';
 
       return (
@@ -1616,6 +1627,28 @@
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Unifying 35 student accommodation properties and 300 beds across Sydney &amp; Brisbane into a single live, role-aware operations cockpit—validated directly through task-based usability testing across v3.1–v3.15.
+                    </p>
+                  </div>
+
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white dark:border dark:border-teal-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Case Study
+                    </span>
+                  </div>
+                </a>
+
+                {/* CARD 3: PURRSYNC SYDNEY */}
+                <a
+                  href="/case-studies/purrsync-sydney/"
+                  onClick={(e) => handleRouteClick(e, '/case-studies/purrsync-sydney/')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F4C5C]/60 dark:hover:border-[#2DD4BF]/60 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0F4C5C] dark:group-hover:text-[#2DD4BF] leading-snug mb-3 transition-colors">
+                      PurrSync Sydney: How a Portfolio Prototype Became a Live Rescue Adoption Platform
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Designing a calm, zero-account discovery layer to help Greater Sydney&apos;s rescue cats and their right-fit humans match faster—and shipping it to live production.
                     </p>
                   </div>
 
@@ -4168,6 +4201,196 @@
 
                   {/* Interactive Before & After Prototype Comparison Slider (2025 v1 vs Dec 2026 v3.15) */}
                   <BeforeAfterSlider />
+                </article>
+              </div>
+            </section>
+          )}
+
+          {/* ================================================================= */}
+          {/* 6C. VIEW 5C: FULL-PAGE PURRSYNC SYDNEY CASE STUDY READER          */}
+          {/* ================================================================= */}
+          {activeView === 'case-study-purrsync-sydney' && (
+            <section className="view-panel max-w-6xl w-full mx-auto px-4 sm:px-8 pb-12 pt-4 sm:pt-6 flex-1 relative z-20 space-y-6" aria-labelledby="purrsync-page-title">
+              {/* Sticky Back to Case Studies Bar */}
+              <div className="sticky top-[65px] z-30 -mx-4 sm:-mx-8 px-4 sm:px-8 py-3 bg-[#F8FAFC]/92 dark:bg-[#090D16]/92 backdrop-blur-md border-b border-[#CBD5E1]/80 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <a
+                    href="/case-studies/"
+                    onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                    className={`min-h-[44px] px-3.5 py-2 rounded-xl bg-white dark:bg-[#111827] hover:bg-slate-100 dark:hover:bg-[#1E293B] border border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F8FAFC] font-mono-jb text-xs font-semibold transition cursor-pointer inline-flex items-center gap-1.5 shadow-2xs shrink-0 ${SHELL_FOCUS}`}
+                  >
+                    <span aria-hidden="true">←</span>
+                    <span>Back to Case Studies</span>
+                  </a>
+                  <h2 id="purrsync-page-title" className="font-jakarta text-sm font-extrabold text-[#0F172A] dark:text-[#F8FAFC] truncate hidden lg:block">
+                    PurrSync Sydney
+                  </h2>
+                </div>
+                <span className="px-2.5 py-1 rounded-md bg-[#0F4C5C] text-white dark:border dark:border-teal-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                  Case Study
+                </span>
+              </div>
+
+              {/* Full-Page PurrSync Sydney Case Study Body */}
+              <div className="relative">
+                <article className="max-w-5xl mx-auto space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  {/* Header Bento Card */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                        PORTFOLIO CASE STUDY
+                      </span>
+                      <a
+                        href="https://purrsync-sydney.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-3.5 py-2 rounded-xl bg-emerald-700 dark:bg-emerald-400 hover:bg-emerald-800 dark:hover:bg-emerald-300 text-white dark:text-[#090D16] text-xs font-semibold transition inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Visit Live App ↗
+                      </a>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                      PurrSync Sydney: How a Portfolio Prototype Became a Live Rescue Adoption Platform
+                    </h1>
+
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Designing a calm, zero-account discovery layer to help Greater Sydney&apos;s rescue cats and their right-fit humans match faster—and shipping it to live production.
+                    </p>
+
+                    <ul className="space-y-2 text-xs sm:text-sm bg-[#F8FAFC] dark:bg-[#090D16] p-4 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B]">
+                      <li><strong>Role:</strong> Sole Product Designer &amp; AI-Native Builder</li>
+                      <li><strong>Status &amp; Timeline:</strong> 2026 · Live &amp; Actively Maintained</li>
+                      <li><strong>Scope:</strong> Product Strategy, UX/UI Design, Copywriting, AI Prompt Architecture, Stakeholder Outreach</li>
+                      <li><strong>Stack:</strong> Next.js, Supabase, Gemini API, Vercel</li>
+                    </ul>
+                  </div>
+
+                  {/* Section 1 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      1. From Static Prototype to Living Product
+                    </h3>
+                    <p>
+                      PurrSync Sydney started out as a polished, interactive prototype meant solely for my portfolio.
+                    </p>
+                    <p>
+                      Once the experience came together and I saw how clearly it could help real Sydney rescue cats connect with adopters, leaving it inside a static Figma frame felt like a missed opportunity.
+                    </p>
+                    <p>
+                      Even with zero prior background in how APIs, scrapers, or database pipelines work, I saddled up and partnered with AI to build and deploy a sustainable production app at{' '}
+                      <a
+                        href="https://purrsync-sydney.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:underline ${SHELL_FOCUS}`}
+                      >
+                        https://purrsync-sydney.vercel.app
+                      </a>.
+                    </p>
+                  </div>
+
+                  {/* Section 2 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      2. The Problem: Fragmented Discovery &amp; Early Gatekeeping
+                    </h3>
+                    <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
+                      <li>
+                        <strong>Tab-hopping fatigue:</strong> Adoptable cats are spread across RSPCA NSW, Cat Protection Society of NSW, AWL NSW, local council pounds, and PetRescue, each with different layouts, filters, and dense bios.
+                      </li>
+                      <li>
+                        <strong>Lifestyle mismatch &amp; cognitive overload:</strong> Adopters can fall for a photo before noticing indoor-only needs, household dynamics, or ongoing care requirements.
+                      </li>
+                      <li>
+                        <strong>Discovery-stage gatekeeping:</strong> Being forced to create an account or submit personal details just to shortlist or compare cats—before reaching the point of applying to a shelter—adds friction early in the journey.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Section 3 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      3. Product Architecture: A Discovery Layer, Not a Gatekeeper
+                    </h3>
+                    <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
+                      <li>
+                        <strong>Zero-account shortlisting:</strong> Persistent browser storage (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">localStorage</code> via <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Saved (0)</code>) lets visitors save and compare cats without creating an account upfront, saving sign-ups for the specific rescue they apply to.
+                      </li>
+                      <li>
+                        <strong>Direct routing to rescues:</strong> Operates strictly as a discovery and routing layer with no middleman forms or platform fees, sending adopters directly to the official shelter listing once availability is checked.
+                      </li>
+                      <li>
+                        <strong>Rescue-aligned inventory:</strong> Focused on accredited shelters, council pounds, and verified rescue networks.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Section 4 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      4. Key UX &amp; UI Decisions &amp; Iterations
+                    </h3>
+                    <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
+                      <li>
+                        <strong>Warm editorial sanctuary aesthetic:</strong> Uses warm alabaster surfaces, serif headings, and clear status pills instead of clinical tables or cluttered pet-shop layouts.
+                      </li>
+                      <li>
+                        <strong>45-second Matchmaker Quiz:</strong> Guides adopters through lifestyle questions to surface compatible cats without overwhelming them with dense filter panels upfront.
+                      </li>
+                      <li>
+                        <strong>Replacing &ldquo;Standout Quirk&rdquo; with Grounded TL;DR:</strong> Replaced the earlier &ldquo;Standout Quirk&rdquo; quote card (which risked adding subjective &ldquo;pizazz&rdquo;) with a 3-bullet grounded <strong>TL;DR</strong> (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Vibe</code>, <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Ideal home</code>, <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Care notes</code>) anchored strictly to facts stated in the shelter&apos;s listing and labelled <em>&ldquo;Summarised from the shelter&apos;s listing&rdquo;</em>.
+                      </li>
+                      <li>
+                        <strong>Verification &amp; microcopy cleanup:</strong> Displays live verification timestamps (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Verified available · 59 mins ago</code>), removed redundant button-adjacent copy (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Direct link to shelter&apos;s official application</code>), and refined modal copy (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Takes you straight to {'{shelterName}'} without any extra third-party forms</code>).
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Section 5 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      5. Beyond Cats &amp; Beyond Sydney
+                    </h3>
+                    <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
+                      <li>
+                        <strong>Stakeholder outreach:</strong> Reached out directly to PetRescue with the live site to explore official API integration and gather feedback on how the experience aligns with rescue workflows.
+                      </li>
+                      <li>
+                        <strong>Scaling across places and species:</strong> Greater Sydney cats are the foundation, not the ceiling. The long-term vision is to refine the experience so it can expand across more locations and include <strong>dogs, horses, bunnies, hamsters, and other pets of all shapes and sizes</strong>, helping more animals find the right homes while making discovery effortless for adopters and rescue teams.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Section 6 */}
+                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 shadow-2xs space-y-4">
+                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                      6. Reflections
+                    </h3>
+                    <ul className="list-disc pl-5 space-y-2.5 text-xs sm:text-sm">
+                      <li>Real shelter data exposes edge cases and tone risks that static mockups miss.</li>
+                      <li>Restraint in AI-generated copy protects user trust.</li>
+                      <li>Collaborating with AI enables product designers to ship and maintain living products beyond handoff.</li>
+                    </ul>
+
+                    <div className="pt-4 border-t border-slate-100 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+                      <a
+                        href="/case-studies/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                        className={`min-h-[44px] text-xs font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:underline cursor-pointer rounded-lg px-2 -ml-2 inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        ← Back to All Case Studies
+                      </a>
+                      <a
+                        href="https://purrsync-sydney.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Visit Live App ↗
+                      </a>
+                    </div>
+                  </div>
                 </article>
               </div>
             </section>
