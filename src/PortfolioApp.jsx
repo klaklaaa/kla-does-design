@@ -797,7 +797,8 @@
       'brd-wireframes-workshop',
       'sydney-rail-shift',
       'nexus-rlm',
-      'sticker-pop-studio'
+      'sticker-pop-studio',
+      'synthetic-focus-groups'
     ];
 
     const ROUTE_TITLES = {
@@ -816,7 +817,8 @@
       '/blog/brd-wireframes-workshop/': 'Why "Just Add Wireframes to the BRD" Failed—And the 3-Part Workshop That Fixed Our Handoff — Klarisse',
       '/blog/sydney-rail-shift/': 'Co-Designing a 3D Sydney Train Simulator With a 9-Year-Old Rail Expert — Klarisse',
       '/blog/nexus-rlm/': 'Dusting Off a Year-Old Figma File to Solve “Shared Operational Trauma”: Designing Nexus RLM — Klarisse',
-      '/blog/sticker-pop-studio/': 'Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old — Klarisse'
+      '/blog/sticker-pop-studio/': 'Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old — Klarisse',
+      '/blog/synthetic-focus-groups/': 'From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research — Klarisse'
     };
 
     function parsePortfolioLocation(pathname = '/', search = '', hash = '') {
@@ -1839,6 +1841,30 @@
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Turning 1990s paper-doll nostalgia into a die-cut vinyl sticker dress-up studio with Gemini Canvas—complete with 12 animal stickers, 4 preset stages, and zero lines of code written.
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Blog
+                    </span>
+                  </div>
+                </a>
+
+                {/* BLOG CARD 9: SYNTHETIC FOCUS GROUPS */}
+                <a
+                  href="/blog/synthetic-focus-groups/"
+                  onClick={(e) => handleRouteClick(e, '/blog/synthetic-focus-groups/')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
+                      BLOG / RESEARCH OPS &amp; AI WORKFLOWS · ESSAY
+                    </div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                      From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Moving stakeholder friction upstream—from solo SME validation skills to a facilitated Synthetic Focus Group UI with animated chibi personas.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -3595,6 +3621,193 @@
                         View All Selected Work
                       </a>
                     </div>
+                  </div>
+                </article>
+              )}
+
+              {/* ARTICLE 8: FROM POST-LAUNCH TSUNAMIS TO SYNTHETIC FOCUS GROUPS */}
+              {activeArticle === 'synthetic-focus-groups' && (
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold">
+                      <span>BLOG / RESEARCH OPS &amp; AI WORKFLOWS · ESSAY</span>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                      From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research
+                    </h1>
+
+                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> AI Skill Maker &amp; One Amazed Colleague</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Focus:</strong> Research Ops, AI Prototyping &amp; Human-in-the-Loop Governance</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Inspiration &amp; Stack:</strong> Gemini Custom Skills, Enterprise LLMs, Facilitated Multi-Agent UX</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">0 → 1</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">Pre-Ship Validation</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">3+</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Synthetic Stakeholder Voices</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">100%</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Human Fact-Checked</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">0</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Client Data Exposed</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Introductory Narrative */}
+                  <div className="space-y-4">
+                    <h2 className="font-jakarta text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC]">
+                      The &ldquo;Feedback Tsunami&rdquo; Problem
+                    </h2>
+                    <p>
+                      In a fast-moving, remote product team, traditional user research is often the first casualty of shipping velocity. Without dedicated research ops or easy access to external participants before release, validation tends to follow a painful, predictable rhythm: you lean on internal subject matter experts (SMEs), ship the solution to production, and wait.
+                    </p>
+                    <p>
+                      For a while, nothing happens—just a few quiet ripples of feedback. Then, once real users hit edge cases in live workflows, a tsunami of client feedback crashes into the backlog all at once, followed by another quiet spell. Relying on post-deployment fallout to discover friction isn&apos;t sustainable, and it leaves design decisions reactive rather than intentional.
+                    </p>
+                    <p>
+                      My Eureka moment came when I stopped viewing AI merely as a copywriting or UI-generation shortcut, and started treating it as a pre-flight stress-testing environment—first through my own custom SME skill experiments, and soon after when a colleague blew me away with a prototype that turned synthetic stakeholders into a visual, facilitated focus group.
+                    </p>
+                  </div>
+
+                  {/* Card 1 — Pillar 1 */}
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      Pillar 1: Solo Stress-Testing with Custom SME Skills
+                    </h2>
+                    <p>
+                      Before tackling multi-agent workflows, I experimented with building a custom SME validation skill inside Gemini to pressure-test complex, regulated workflows. Instead of asking a generic chatbot &ldquo;Is this UX good?&rdquo;, I anchored the skill in strict domain constraints, compliance rules, and real-world operational edge cases.
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Catching invisible friction early:</strong> Acting as a simulated domain specialist, the skill immediately flagged compliance nuances, missing field mappings, and operational bottlenecks that would normally take weeks of back-and-forth with external stakeholders to uncover.
+                      </li>
+                      <li>
+                        <strong>Shifting from guesswork to structured critique:</strong> Having a repeatable validation lens meant I could iterate on user flows before a single line of production code was written, turning vague intuition into concrete design hypotheses.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Card 2 — Pillar 2 */}
+                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      Pillar 2: Giving Synthetic Personas a Stage (and Chibi Expressions)
+                    </h2>
+                    <p>
+                      While text-based SME prompts are powerful for solo critique, they still feel like a one-on-one interrogation. Recently, a fellow designer on my team took that core idea to a completely new level—and left me genuinely amazed at what is now possible for small, fast-moving product teams.
+                    </p>
+                    <p>
+                      Inspired by enterprise synthetic-research platforms like Simile—but tailored specifically to our own external stakeholder archetypes using existing enterprise AI tooling—he prototyped an interactive Synthetic Focus Group UI. Rather than burying insights in walls of markdown, the interface gave each stakeholder persona a distinct, animated chibi-style avatar that visually reacted to design proposals in real time.
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Emotional legibility at a glance:</strong> Seeing a stakeholder avatar visibly shift from curious to confused or frustrated when walking through a flow makes friction impossible to ignore—far more memorable than reading a bulleted critique.
+                      </li>
+                      <li>
+                        <strong>Facilitated group tension:</strong> Instead of evaluating feedback in isolation, the tool places multiple personas into a structured, step-by-step focus group moderated by a human designer. Watching different stakeholder priorities clash and debate trade-offs surfaces second-order consequences no single prompt would catch.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Card 3 — Pillar 3 */}
+                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                      Pillar 3: Why Humans Still Hold the Steering Wheel
+                    </h2>
+                    <p>
+                      Whenever a team sees AI personas debating product decisions with uncanny accuracy, the inevitable joke follows: &ldquo;Are we about to make ourselves redundant?&rdquo;
+                    </p>
+                    <p>
+                      The answer—immediately obvious the moment you run a session—is a firm no. Synthetic focus groups don&apos;t replace human judgment or real customer conversations; they raise the floor of what we bring to those conversations.
+                    </p>
+                    <div className="overflow-x-auto rounded-xl border border-emerald-200/90 dark:border-emerald-800/70 bg-white dark:bg-[#111827]">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
+                        <thead>
+                          <tr className="bg-emerald-50/80 dark:bg-emerald-950/50 border-b border-emerald-200 dark:border-emerald-800/70 font-mono-jb text-[11px] uppercase text-[#0F172A] dark:text-[#F8FAFC]">
+                            <th className="py-3 px-4 font-bold w-1/4">Capability</th>
+                            <th className="py-3 px-4 font-bold w-3/8">Synthetic Focus Group (AI)</th>
+                            <th className="py-3 px-4 font-bold w-3/8">Human Designer &amp; SME</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 dark:divide-[#1E293B]">
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                              Speed &amp; Availability
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Instant pre-flight stress-testing at any stage of wireframing
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Scheduled, high-trust validation with real-world context
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                              Bias &amp; Hallucination Risk
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Can invent plausible-sounding edge cases or over-index on prompt framing
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Fact-checks domain accuracy, legalities, and operational reality
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                              Synthesis &amp; Empathy
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Surfaces conflicting persona priorities and emotional friction points
+                            </td>
+                            <td className="py-3 px-4 align-top">
+                              Facilitates trade-offs, reads between the lines, and owns final product accountability
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Dark Callout Card */}
+                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      KEY TAKEAWAY FOR DESIGNERS
+                    </div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                      Synthetic users aren&apos;t a substitute for real people—they are a rehearsal space. By moving stakeholder friction upstream into facilitated, human-in-the-loop AI sessions, product designers can catch obvious blind spots before launch, walk into real customer interviews with sharper questions, and turn post-deployment tsunamis into calm, predictable iterations.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <a
+                      href="/blog/"
+                      onClick={(e) => handleRouteClick(e, '/blog/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to Blog
+                    </a>
+                    <a
+                      href="/case-studies/"
+                      onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      View All Selected Work →
+                    </a>
                   </div>
                 </article>
               )}
