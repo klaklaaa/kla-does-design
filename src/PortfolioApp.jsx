@@ -798,7 +798,8 @@
       'sydney-rail-shift',
       'nexus-rlm',
       'sticker-pop-studio',
-      'synthetic-focus-groups'
+      'synthetic-focus-groups',
+      'purrsync-sydney'
     ];
 
     const ROUTE_TITLES = {
@@ -818,7 +819,8 @@
       '/blog/sydney-rail-shift/': 'Co-Designing a 3D Sydney Train Simulator With a 9-Year-Old Rail Expert — Klarisse',
       '/blog/nexus-rlm/': 'Dusting Off a Year-Old Figma File to Solve “Shared Operational Trauma”: Designing Nexus RLM — Klarisse',
       '/blog/sticker-pop-studio/': 'Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old — Klarisse',
-      '/blog/synthetic-focus-groups/': 'From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research — Klarisse'
+      '/blog/synthetic-focus-groups/': 'From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research — Klarisse',
+      '/blog/purrsync-sydney/': 'Why Relentless Manual QA Matters When a Whim Turns Into a Real Project — Klarisse'
     };
 
     function parsePortfolioLocation(pathname = '/', search = '', hash = '') {
@@ -1865,6 +1867,30 @@
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Moving stakeholder friction upstream—from solo SME validation skills to a facilitated Synthetic Focus Group UI with animated chibi personas.
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Blog
+                    </span>
+                  </div>
+                </a>
+
+                {/* BLOG CARD 10: PURRSYNC SYDNEY */}
+                <a
+                  href="/blog/purrsync-sydney/"
+                  onClick={(e) => handleRouteClick(e, '/blog/purrsync-sydney/')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
+                      BLOG / WEEKEND AI LAB · CASE STUDY
+                    </div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                      Why Relentless Manual QA Matters When a Whim Turns Into a Real Project
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Collating public rescue cat listings into one place, catching subtle Supabase and fallback edge cases through hands-on QA, and designing calm, honest error states.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -3807,6 +3833,137 @@
                       className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
                     >
                       View All Selected Work →
+                    </a>
+                  </div>
+                </article>
+              )}
+
+              {/* ARTICLE 9: PURRSYNC SYDNEY — WHY RELENTLESS MANUAL QA MATTERS */}
+              {activeArticle === 'purrsync-sydney' && (
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold">
+                      <span>BLOG / WEEKEND AI LAB · CASE STUDY</span>
+                    </div>
+
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                      Why Relentless Manual QA Matters When a Whim Turns Into a Real Project
+                    </h1>
+
+                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> Product Designer &amp; Builder</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Collaborators / Muses:</strong> Built with Gemini, Antigravity, and hands-on edge-case testing</span>
+                      </div>
+                      <div>
+                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Stack:</strong> Next.js, TypeScript, Supabase, Playwright</span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">DAY 1</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">NO BRD, PURE CURIOSITY</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">100%</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">VERBATIM COPY GUARDRAIL</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">2</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">BUTTONS IN LIVE-CHECK FALLBACK</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">1</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">COUNCIL ADAPTER UP NEXT</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Intro */}
+                  <p>
+                    I didn&apos;t start PurrSync Sydney with a BRD or a master plan. It started on a whim—a straightforward idea to gather publicly available rescue cat listings into one place so people didn&apos;t have to bounce between separate sites. Somewhere between fixing bugs and watching the catalogue come together, it stopped feeling like a throwaway experiment and started feeling like something I genuinely want to invest more into.
+                  </p>
+
+                  {/* Card 1 */}
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      Card 1 — Collating Public Listings Without Overcomplicating Day One
+                    </h2>
+                    <p>
+                      The heart of the site is simple: gather as much publicly available rescue cat data as possible into one website, show when the last sync happened with a freshness checker, and run one final check on the cat&apos;s availability before leading users to the rescue&apos;s website. The matchmaker and saved shortlist weren&apos;t core problem-solvers, just added features that felt right and were non-negotiable on day one.
+                    </p>
+                  </div>
+
+                  {/* Card 2 */}
+                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      Card 2 — What Happens When You Actually Look Closely
+                    </h2>
+                    <p>
+                      Most subtle bugs don&apos;t announce themselves with a red banner. They hide in plain sight—a <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">rest/v1</code> suffix on a Supabase URL making data seem stale, extra card links that aren&apos;t needed when the whole card clicks, a live check timing out or erroring out, or &ldquo;What this cat needs at home&rdquo; inventing common answers when a listing has no home notes and should say &ldquo;No available data&rdquo;.
+                    </p>
+                  </div>
+
+                  {/* Card 3 */}
+                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      Card 3 — Designing Honest Fallbacks and Protecting the Catalogue
+                    </h2>
+                    <p>
+                      When a live availability check can&apos;t confirm status in time or hits a connection error, users don&apos;t need technical details—they just need to know it isn&apos;t working right now. Showing &ldquo;Couldn’t check live status&rdquo;, reassuring them that their saved shortlist stays safe, and giving just two clear options—&ldquo;Back to browsing&rdquo; and &ldquo;Open rescue listing&rdquo;—keeps things calm and honest. Just as importantly, sync errors must never leave users staring at a blank page.
+                    </p>
+                  </div>
+
+                  {/* Card 4 */}
+                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                      Card 4 — What Comes Next
+                    </h2>
+                    <p>
+                      Now that the project is growing from a whim into a serious passion project, I&apos;m focusing on hardening sync-failure resilience so users always see a populated catalogue rather than a blank page, adding local council shelter adapters (starting with BARC), and continuing hands-on QA as more sources come online.
+                    </p>
+                  </div>
+
+                  {/* Key Takeaway for Designers */}
+                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway for Designers
+                    </div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                      No product will ever be perfect on day one. But this passion project highlighted that processes that are already tried and tested—like making sure we iron out requirements, catch validation errors by really tearing apart the functional requirements, mapping out the user journey, and testing out early-stage designs or prototypes with users (or AI skills if you want to)—can help make sure what is shipped out is as close to flawless as possible.
+                    </p>
+                  </div>
+
+                  {/* P.S. */}
+                  <aside
+                    aria-label="Postscript"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-slate-200/90 dark:border-[#1E293B] space-y-1"
+                  >
+                    <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      P.S.
+                    </div>
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+                      Here&apos;s to every rescue cat waiting for a home in Greater Sydney, and every late-night edge case caught before a real adopter ever hits it.
+                    </p>
+                  </aside>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <a
+                      href="/blog/"
+                      onClick={(e) => handleRouteClick(e, '/blog/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to Blog
+                    </a>
+                    <a
+                      href="/case-studies/purrsync-sydney/"
+                      onClick={(e) => handleRouteClick(e, '/case-studies/purrsync-sydney/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      View PurrSync Sydney Case Study →
                     </a>
                   </div>
                 </article>
