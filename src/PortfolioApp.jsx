@@ -799,7 +799,8 @@
       'nexus-rlm',
       'sticker-pop-studio',
       'synthetic-focus-groups',
-      'purrsync-sydney'
+      'purrsync-sydney',
+      'ai-blog-workflow-split'
     ];
 
     const ROUTE_TITLES = {
@@ -820,7 +821,8 @@
       '/blog/nexus-rlm/': 'Dusting Off a Year-Old Figma File to Solve “Shared Operational Trauma”: Designing Nexus RLM — Klarisse',
       '/blog/sticker-pop-studio/': 'Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old — Klarisse',
       '/blog/synthetic-focus-groups/': 'From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research — Klarisse',
-      '/blog/purrsync-sydney/': 'Why Relentless Manual QA Matters When a Whim Turns Into a Real Project — Klarisse'
+      '/blog/purrsync-sydney/': 'Why Relentless Manual QA Matters When a Whim Turns Into a Real Project — Klarisse',
+      '/blog/ai-blog-workflow-split/': 'How I Fixed Voice Drift and Wasted Credits in My AI Blog Workflow by Splitting Drafting from Packaging — Klarisse'
     };
 
     function parsePortfolioLocation(pathname = '/', search = '', hash = '') {
@@ -1891,6 +1893,30 @@
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Collating public rescue cat listings into one place, catching subtle Supabase and fallback edge cases through hands-on QA, and designing calm, honest error states.
+                    </p>
+                  </div>
+                  <div className="flex justify-end">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                      Blog
+                    </span>
+                  </div>
+                </a>
+
+                {/* BLOG CARD 11: AI BLOG WORKFLOW SPLIT */}
+                <a
+                  href="/blog/ai-blog-workflow-split/"
+                  onClick={(e) => handleRouteClick(e, '/blog/ai-blog-workflow-split/')}
+                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                >
+                  <div>
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
+                      BLOG
+                    </div>
+                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                      How I Fixed Voice Drift and Wasted Credits in My AI Blog Workflow by Splitting Drafting from Packaging
+                    </h2>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      Turning a single over-extended prompt into two focused steps—plain-UX drafting in chat first, then locked-copy packaging for Antigravity.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -3945,6 +3971,84 @@
                       className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
                     >
                       View PurrSync Sydney Case Study →
+                    </a>
+                  </div>
+                </article>
+              )}
+
+              {/* ARTICLE 10: AI BLOG WORKFLOW SPLIT */}
+              {activeArticle === 'ai-blog-workflow-split' && (
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">How I Fixed Voice Drift and Wasted Credits in My AI Blog Workflow by Splitting Drafting from Packaging</h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">Turning a single over-extended prompt into two focused steps—plain-UX drafting in chat first, then locked-copy packaging for Antigravity.</p>
+                  </div>
+
+                  <div className="space-y-4">
+                    <p>As I started building out my blog and Weekend AI Lab articles, I noticed a frustrating pattern creeping in: the posts were starting to drift. Sometimes the writing sounded overly technical—leaning on engineering terms and code-level details that didn&apos;t match my background or make life easier for consumers and product readers. Other times, the layout and card colours felt inconsistent across posts, and reviewing a draft inside a plain-text build prompt made reading and editing feel like a chore. Even worse, letting Antigravity interpret and reshape copy on the fly risked unwanted rewrites and chewed through credits just trying to keep the words intact.</p>
+                    <p>My Eureka moment came when I stopped expecting one giant workflow to write, review, format, and package everything at once—and split the job in two. By separating drafting in plain chat from packaging into a build-ready prompt, I could stay focused on UX clarity, art direction, and honest storytelling first, while letting AI partners handle layout scaffolding and deployment once the copy was locked.</p>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl border bg-amber-50/60 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">Where the Drift Started</h2>
+                    <p>Looking closely at my posts side by side, three small cracks kept adding up:</p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li><strong>Technical jargon over plain UX:</strong> Several write-ups slipped into low-level technical language—such as accessibility attributes, styling rules, or build tooling terms—instead of explaining what changed for the user in plain, practical product language.</li>
+                      <li><strong>Hard-to-review draft output:</strong> Having a draft appear inside a plain-text prompt block made it harder to read casually, spot awkward phrasing, or ask for quick refinements in conversation.</li>
+                      <li><strong>Unpredictable edits and card colours:</strong> Without clear rules for card tints or strict guardrails against rewriting copy, layouts and colours felt scattered, and asking the coding tool to back off from changing my words cost extra iterations and credits.</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl border bg-sky-50/70 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">Splitting Drafting From Packaging</h2>
+                    <p>Instead of one all-in-one prompt, I broke the workflow into two distinct stages so each step has a clear job:</p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li><strong>Drafting in plain chat first:</strong> The writer produces a clean, readable draft directly in the conversation—Title, Subscript, Intro, flexible body sections, Key Takeaway, and an optional P.S.—using Australian English and everyday UX/product language so I can read, copy, and edit effortlessly.</li>
+                      <li><strong>Packaging into a locked prompt second:</strong> Once I am happy with the draft, a separate packager turns it into a single plain-text prompt for Antigravity with strict instructions not to rewrite or trim my wording.</li>
+                      <li><strong>Clear rules for links and buttons:</strong> Any links or buttons to a prototype, case study, or live website are checked up front and only shown when they actually exist for that post.</li>
+                    </ul>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl border bg-[#F8FAFC] dark:bg-[#090D16] border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Giving Card Colours and Layout Variety Real Purpose</h2>
+                    <p>I still love seeing Antigravity suggest varied layouts—like comparison tables, nested cards, or compact grids—as long as it doesn&apos;t invent unrequested gimmicks (like stickers unless I specifically ask for them on a piece like Sticker Pop Studio). To stop the coloured bento cards from feeling random, we gave each colour a clear role while keeping the dark navy Key Takeaway box consistent at the end:</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl border bg-[#F8FAFC] dark:bg-[#090D16] border-[#CBD5E1] dark:border-[#1E293B] space-y-1">
+                        <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Slate (default):</div>
+                        <p className="text-xs sm:text-[13px] leading-relaxed">Standard cards and general structural sections where no special signal is needed.</p>
+                      </div>
+                      <div className="p-4 rounded-xl border bg-sky-50/70 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800/70 space-y-1">
+                        <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">Blue:</div>
+                        <p className="text-xs sm:text-[13px] leading-relaxed">Systems, architecture, or structured workflows and models.</p>
+                      </div>
+                      <div className="p-4 rounded-xl border bg-amber-50/60 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/70 space-y-1">
+                        <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">Yellow:</div>
+                        <p className="text-xs sm:text-[13px] leading-relaxed">Friction, edge cases, surprises, or testing catches.</p>
+                      </div>
+                      <div className="p-4 rounded-xl border bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800/70 space-y-1">
+                        <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Green:</div>
+                        <p className="text-xs sm:text-[13px] leading-relaxed">Solutions, decisions, guardrails, or next steps.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2">
+                    <h2 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">Key Takeaway</h2>
+                    <p>Don&apos;t just accept everything AI spits out at face value—and don&apos;t jump straight into building just because you and Gemini can. Just like in real life, skills need constant calibration, shaping, exercise, and monitoring, along with pausing to adjust what needs adjusting and workshop what needs workshopping along the way.</p>
+                  </div>
+
+                  <aside aria-label="Postscript" className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-slate-200/90 dark:border-[#1E293B] space-y-1">
+                    <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">P.S.</div>
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">Shout-out to my own late-night habit of over-engineering a workflow before testing it in a real conversations.</p>
+                  </aside>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <a
+                      href="/blog/"
+                      onClick={(e) => handleRouteClick(e, '/blog/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to Blog
                     </a>
                   </div>
                 </article>
