@@ -1647,7 +1647,7 @@
                 >
                   <div>
                     <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#0F4C5C] dark:group-hover:text-[#2DD4BF] leading-snug mb-3 transition-colors">
-                      PurrSync Sydney: How a Portfolio Prototype Became a Live Rescue Adoption Platform
+                      PurrSync Sydney: Collating Public Rescue Cat Listings Into One Place
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       Designing a calm, zero-account discovery layer to help Greater Sydney&apos;s rescue cats and their right-fit humans match faster—and shipping it to live production.
@@ -4451,7 +4451,7 @@
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                        PORTFOLIO CASE STUDY
+                        BLOG / WEEKEND AI LAB · CASE STUDY
                       </span>
                       <a
                         href="https://purrsync-sydney.vercel.app"
@@ -4464,59 +4464,63 @@
                     </div>
 
                     <h1 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-                      PurrSync Sydney: How a Portfolio Prototype Became a Live Rescue Adoption Platform
+                      PurrSync Sydney: Collating Public Rescue Cat Listings Into One Place
                     </h1>
 
-                    <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Designing a calm, zero-account discovery layer to help Greater Sydney&apos;s rescue cats and their right-fit humans match faster—and shipping it to live production.
-                    </p>
-
                     <ul className="space-y-2 text-xs sm:text-sm bg-[#F8FAFC] dark:bg-[#090D16] p-4 rounded-xl border border-[#CBD5E1] dark:border-[#1E293B]">
-                      <li><strong>Role:</strong> Sole Product Designer &amp; AI-Native Builder</li>
-                      <li><strong>Status &amp; Timeline:</strong> 2026 · Live &amp; Actively Maintained</li>
-                      <li><strong>Scope:</strong> Product Strategy, UX/UI Design, Copywriting, AI Prompt Architecture, Stakeholder Outreach</li>
-                      <li><strong>Stack:</strong> Next.js, Supabase, Gemini API, Vercel</li>
+                      <li><strong>Role:</strong> Product Designer &amp; Builder</li>
+                      <li><strong>Collaborators / Muses:</strong> Built on a whim with AI sparring, manual QA, and Greater Sydney rescue cats</li>
+                      <li><strong>Stack:</strong> Next.js, TypeScript, Supabase, Playwright, Gemini, Antigravity</li>
                     </ul>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">12 hrs</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">AUTOMATED SYNC CADENCE</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">0 BRD</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">STARTED ON A WHIM</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">5</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">EDGE CASES CAUGHT IN QA</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">2</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">FINAL REDIRECT ACTIONS</div>
+                      </div>
+                    </div>
+
+                    <p className="pt-1">
+                      PurrSync Sydney started without a BRD, a formal roadmap, or a grand launch plan—just a weekend experiment built on a whim after noticing how scattered rescue cat listings are across Greater Sydney. What began as a casual build is slowly shaping into something I want to put real time and resources into, largely because relentless manual looking, clicking, and edge-case testing kept uncovering real flaws before adopters ever saw them.
+                    </p>
                   </div>
 
                   {/* Section 1 */}
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      1. From Static Prototype to Living Product
+                      Section 1 — The Core Problem
                     </h3>
                     <p>
-                      PurrSync Sydney started out as a polished, interactive prototype meant solely for my portfolio.
-                    </p>
-                    <p>
-                      Once the experience came together and I saw how clearly it could help real Sydney rescue cats connect with adopters, leaving it inside a static Figma frame felt like a missed opportunity.
-                    </p>
-                    <p>
-                      Even with zero prior background in how APIs, scrapers, or database pipelines work, I saddled up and partnered with AI to build and deploy a sustainable production app at{' '}
-                      <a
-                        href="https://purrsync-sydney.vercel.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:underline ${SHELL_FOCUS}`}
-                      >
-                        https://purrsync-sydney.vercel.app
-                      </a>.
+                      Adopters looking for a rescue cat in Greater Sydney have to jump across separate shelter websites and council pages just to see what is out there. Along the way, listings can be outdated, hard to compare, or point to pages that no longer reflect whether a cat is still available.
                     </p>
                   </div>
 
                   {/* Section 2 */}
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      2. The Problem: Fragmented Discovery &amp; Early Gatekeeping
+                      Section 2 — Core Solution: Public Data Aggregation, Freshness &amp; Final Check
                     </h3>
                     <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
                       <li>
-                        <strong>Tab-hopping fatigue:</strong> Adoptable cats are spread across RSPCA NSW, Cat Protection Society of NSW, AWL NSW, local council pounds, and PetRescue, each with different layouts, filters, and dense bios.
+                        <strong>Public Data Aggregation:</strong> Pull publicly available rescue cat information into one website so adopters don&apos;t have to hunt across multiple separate sites first.
                       </li>
                       <li>
-                        <strong>Lifestyle mismatch &amp; cognitive overload:</strong> Adopters can fall for a photo before noticing indoor-only needs, household dynamics, or ongoing care requirements.
+                        <strong>Freshness Checker:</strong> Show users when the last sync happened so they know how recent the catalogue is.
                       </li>
                       <li>
-                        <strong>Discovery-stage gatekeeping:</strong> Being forced to create an account or submit personal details just to shortlist or compare cats—before reaching the point of applying to a shelter—adds friction early in the journey.
+                        <strong>Final Availability Check Before Handoff:</strong> Run a live availability check before sending someone over to the rescue&apos;s website so they aren&apos;t sent blindly to a dead end—and if the check times out or hits a connection error, show &ldquo;Couldn&rsquo;t check live status&rdquo;, explain that we couldn&apos;t confirm live status in time while their saved shortlist stays safe, and offer only &ldquo;Back to browsing&rdquo; and &ldquo;Open rescue listing&rdquo;.
                       </li>
                     </ul>
                   </div>
@@ -4524,17 +4528,17 @@
                   {/* Section 3 */}
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      3. Product Architecture: A Discovery Layer, Not a Gatekeeper
+                      Section 3 — Day-One Non-Negotiables: Added Features That Felt Right
                     </h3>
+                    <p>
+                      These aren&apos;t solving the core aggregation problem on their own, but they were added features that felt right and were non-negotiable on day one of the website:
+                    </p>
                     <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
                       <li>
-                        <strong>Zero-account shortlisting:</strong> Persistent browser storage (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">localStorage</code> via <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Saved (0)</code>) lets visitors save and compare cats without creating an account upfront, saving sign-ups for the specific rescue they apply to.
+                        A quick lifestyle matchmaker flow to help narrow down options in plain language.
                       </li>
                       <li>
-                        <strong>Direct routing to rescues:</strong> Operates strictly as a discovery and routing layer with no middleman forms or platform fees, sending adopters directly to the official shelter listing once availability is checked.
-                      </li>
-                      <li>
-                        <strong>Rescue-aligned inventory:</strong> Focused on accredited shelters, council pounds, and verified rescue networks.
+                        A saved shortlist so people can keep track of cats they like while browsing.
                       </li>
                     </ul>
                   </div>
@@ -4542,20 +4546,26 @@
                   {/* Section 4 */}
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      4. Key UX &amp; UI Decisions &amp; Iterations
+                      Section 4 — What Manual QA &amp; Edge-Case Testing Caught
                     </h3>
+                    <p>
+                      Because there was no BRD or formal spec, I tested everything hands-on and kept looking closely at edge cases:
+                    </p>
                     <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
                       <li>
-                        <strong>Warm editorial sanctuary aesthetic:</strong> Uses warm alabaster surfaces, serif headings, and clear status pills instead of clinical tables or cluttered pet-shop layouts.
+                        Stale data from a Supabase URL that included <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">rest/v1</code>, which was making data look obsolete until fixed.
                       </li>
                       <li>
-                        <strong>45-second Matchmaker Quiz:</strong> Guides adopters through lifestyle questions to surface compatible cats without overwhelming them with dense filter panels upfront.
+                        Redundant card footer clutter (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Synced ... ago</code> and <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">View profile →</code> when the card itself is already clickable).
                       </li>
                       <li>
-                        <strong>Replacing &ldquo;Standout Quirk&rdquo; with Grounded TL;DR:</strong> Replaced the earlier &ldquo;Standout Quirk&rdquo; quote card (which risked adding subjective &ldquo;pizazz&rdquo;) with a 3-bullet grounded <strong>TL;DR</strong> (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Vibe</code>, <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Ideal home</code>, <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Care notes</code>) anchored strictly to facts stated in the shelter&apos;s listing and labelled <em>&ldquo;Summarised from the shelter&apos;s listing&rdquo;</em>.
+                        Live availability check timeouts and API/connection errors trapping users or exposing technical jargon instead of a calm, honest fallback.
                       </li>
                       <li>
-                        <strong>Verification &amp; microcopy cleanup:</strong> Displays live verification timestamps (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Verified available · 59 mins ago</code>), removed redundant button-adjacent copy (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Direct link to shelter&apos;s official application</code>), and refined modal copy (<code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">Takes you straight to {'{shelterName}'} without any extra third-party forms</code>).
+                        Sync errors potentially wiping out or leaving users with a blank page if <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">cats</code> and <code className="font-mono-jb text-xs bg-slate-100 dark:bg-[#1E293B] px-1.5 py-0.5 rounded text-[#0F172A] dark:text-[#F8FAFC]">sync_logs</code> aren&apos;t safely decoupled.
+                      </li>
+                      <li>
+                        Missing home-requirement details in &ldquo;What this cat needs at home&rdquo; defaulting to common/assumed answers instead of showing &ldquo;No available data&rdquo; when a listing doesn&apos;t state them.
                       </li>
                     </ul>
                   </div>
@@ -4563,46 +4573,53 @@
                   {/* Section 5 */}
                   <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-[#CBD5E1] dark:border-[#1E293B] shadow-2xs space-y-4">
                     <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      5. Beyond Cats &amp; Beyond Sydney
+                      Section 5 — What&apos;s Next
                     </h3>
-                    <ul className="list-disc pl-5 space-y-3 text-xs sm:text-sm">
-                      <li>
-                        <strong>Stakeholder outreach:</strong> Reached out directly to PetRescue with the live site to explore official API integration and gather feedback on how the experience aligns with rescue workflows.
-                      </li>
-                      <li>
-                        <strong>Scaling across places and species:</strong> Greater Sydney cats are the foundation, not the ceiling. The long-term vision is to refine the experience so it can expand across more locations and include <strong>dogs, horses, bunnies, hamsters, and other pets of all shapes and sizes</strong>, helping more animals find the right homes while making discovery effortless for adopters and rescue teams.
-                      </li>
-                    </ul>
+                    <p>
+                      Now that the project is growing from a whim into a serious passion project, the next steps are hardening sync-failure resilience so users always see a populated catalogue rather than a blank page, adding local council shelter adapters (starting with BARC), and continuing hands-on QA as more sources come online.
+                    </p>
                   </div>
 
-                  {/* Section 6 */}
-                  <div className="bg-white dark:bg-[#111827] p-5 sm:p-8 rounded-2xl border border-emerald-200 dark:border-emerald-800/70 shadow-2xs space-y-4">
-                    <h3 className="font-jakarta text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
-                      6. Reflections
-                    </h3>
-                    <ul className="list-disc pl-5 space-y-2.5 text-xs sm:text-sm">
-                      <li>Real shelter data exposes edge cases and tone risks that static mockups miss.</li>
-                      <li>Restraint in AI-generated copy protects user trust.</li>
-                      <li>Collaborating with AI enables product designers to ship and maintain living products beyond handoff.</li>
-                    </ul>
-
-                    <div className="pt-4 border-t border-slate-100 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
-                      <a
-                        href="/case-studies/"
-                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
-                        className={`min-h-[44px] text-xs font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:underline cursor-pointer rounded-lg px-2 -ml-2 inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        ← Back to All Case Studies
-                      </a>
-                      <a
-                        href="https://purrsync-sydney.vercel.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        Visit Live App ↗
-                      </a>
+                  {/* Key Takeaway for Designers */}
+                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
+                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway for Designers
                     </div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
+                      No product will ever be perfect on day one. But this passion project highlighted that processes that are already tried and tested—like making sure we iron out requirements, catch validation errors by really tearing apart the functional requirements, mapping out the user journey, and testing out early-stage designs or prototypes with users (or AI skills if you want to)—can help make sure what is shipped out is as close to flawless as possible.
+                    </p>
+                  </div>
+
+                  {/* P.S. */}
+                  <aside
+                    aria-label="Postscript"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-slate-200/90 dark:border-[#1E293B] space-y-1"
+                  >
+                    <div className="font-mono-jb text-[10px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      P.S.
+                    </div>
+                    <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
+                      Built for cat lovers and rescue teams across Greater Sydney—and fuelled by curious cats who test every boundary of your patience.
+                    </p>
+                  </aside>
+
+                  {/* Footer Actions */}
+                  <div className="pt-4 border-t border-slate-100 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href="/case-studies/"
+                      onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                      className={`min-h-[44px] text-xs font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:underline cursor-pointer rounded-lg px-2 -ml-2 inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to All Case Studies
+                    </a>
+                    <a
+                      href="https://purrsync-sydney.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      Visit Live App ↗
+                    </a>
                   </div>
                 </article>
               </div>
