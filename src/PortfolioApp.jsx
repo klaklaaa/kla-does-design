@@ -1823,7 +1823,7 @@
                       Dusting Off a Year-Old Figma File to Solve &ldquo;Shared Operational Trauma&rdquo;: Designing Nexus RLM
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Rebuilding a 2025 student accommodation workflow into a 15-iteration live React cockpit—and the five operational handoff blind spots surfaced by testing it with my sister, a practising Operations Manager.
+                      Rebuilding a student accommodation workspace around handoffs, edge cases, and live testing with my sister.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -3124,176 +3124,109 @@
               {activeArticle === 'nexus-rlm' && (
                 <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
                   <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold">
-                      <span>BLOG / ENTERPRISE SYSTEMS · CASE STUDY</span>
-                    </div>
-
                     <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
                       Dusting Off a Year-Old Figma File to Solve &ldquo;Shared Operational Trauma&rdquo;: Designing Nexus RLM
                     </h1>
-
-                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> Lead Product Designer (UX Architecture, Systems Thinking &amp; Prototyping)</span>
-                      </div>
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Collaborators:</strong> My Sister &amp; Operations Manager (Live Usability Testing), AI Engineering Partners (Gemini &amp; Antigravity)</span>
-                      </div>
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Build &amp; Stack:</strong> Interactive React Prototype, Tailwind CSS, WCAG 2.2 AA Accessible Primitives</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">35 Properties / 300 Beds</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">Sydney &amp; Brisbane Accommodation Provider</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">7 → 1–3 Tabs</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Validated Tab Reduction in Live Testing</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">12 Months of Growth</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Rebuilt from 2025 Figma to Dec 2026</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">Zero Missed Handoffs</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Tracked Emails &amp; Additive Status Pills</div>
-                      </div>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                      Rebuilding a student accommodation workspace around handoffs, edge cases, and live testing with my sister.
+                    </p>
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <a
+                        href={NEXUS_RLM_PROTOTYPE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Live Prototype ↗
+                      </a>
+                      <a
+                        href="/case-studies/nexus-rlm/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/nexus-rlm/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Full Case Study →
+                      </a>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                      The Hook: Why This File Never Stayed Archived
-                    </h2>
+                  <div className="space-y-4">
                     <p>
                       Five years ago, I worked as the Operations Manager for a student accommodation provider spanning 35 properties and 300 beds across Sydney and Brisbane—and when I moved on, I passed the baton to someone very near and dear to me: my sister. Over the years, our bond grew even tighter over what I half-jokingly call shared operational trauma: surviving the exact same tedious, manual, fragmented workflow where every arrival, flight delay, passport check, and lease extension lived across five disconnected spreadsheets, a legacy portal with zero real-time edit attribution, and seven open browser tabs.
                     </p>
                     <p>
-                      That fragmentation didn&apos;t just waste admin hours—it triggered real weekend emergencies. Without mandatory pre-arrival passport checks, staff had to guess gender from names on incomplete agency bookings, leading to 7:00 AM Saturday airport scrambles when a Japanese female student arrived instead of a male student booked into a boys&apos; twin-share room—leaving an onsite manager driving around with a student in the back seat while sending 50 frustrated messages to wake up the team. Meanwhile, missed emails meant students arrived not knowing house rules, left without sending bank details for their bond refund, or moved out assuming an approved lease extension had been rejected.
+                      That fragmentation didn&apos;t just waste admin hours—it triggered real weekend emergencies. Without mandatory pre-arrival passport checks, staff had to guess gender from names on incomplete agency bookings, leading to 7:00 AM Saturday airport scrambles when a female student arrived instead of a male student booked into a shared room—leaving an onsite manager driving around with a student in the back seat while sending 50 frustrated messages to wake up the team. Meanwhile, missed emails meant students arrived not knowing house rules, left without sending bank details for their bond refund, or moved out assuming an approved lease extension had been rejected.
                     </p>
                     <p>
-                      During one particularly chaotic turnover week—and a long breather session as she vented about the administrative load she still navigates to this very day—I said, <em>&ldquo;You know what? Maybe I can solve this for you.&rdquo;</em> At the time, the goal was to give it a real shot at being built internally. A year later, life took a different turn, and that initial design system sat tucked in the corners of my Figma workspace.
+                      During one particularly chaotic turnover week—and a long breather session as she vented about the administrative load she still navigates to this very day—I said, &ldquo;You know what? Maybe I can solve this for you.&rdquo; At the time, the goal was to give it a real shot at being built internally. A year later, life took a different turn, and that initial design system sat tucked in the corners of my Figma workspace.
                     </p>
                     <p>
-                      The <strong>Eureka moment</strong> happened in December 2026 when I opened that old file to add it to my portfolio—and realised I had completely outgrown my own work from a year earlier. My sister had already seen those flat 2025 screens, heard my pitch, and loved them, yet looking at them with 12 months of additional craft growth made me say: <em>&ldquo;No—this isn&apos;t good enough anymore.&rdquo;</em> Rebuilding Nexus RLM as a living, interactive React prototype let me stress-test my assumptions with the person still doing the job every morning.
+                      My Eureka moment happened in December 2026 when I opened that old file to add it to my portfolio—and realised I had completely outgrown my own work from a year earlier. My sister had already seen those flat 2025 screens, heard my pitch, and loved them, yet looking at them with 12 months of additional craft growth made me say: &ldquo;No—this isn&apos;t good enough anymore.&rdquo; Combining my UX architecture, systems thinking, and live usability testing with AI partners for coding and deployment let me rebuild Nexus RLM as an interactive prototype and test my assumptions with the person still doing the job every morning.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-4">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                  <div className="p-5 sm:p-6 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
                       Designing for Handoffs, Not Just Tables
                     </h2>
                     <p>
-                      When 300 beds are split across twin-share and single rooms in two cities, small data slip-ups turn into arrival-day emergencies. Instead of building another passive database, I structured Nexus RLM around clear operational guardrails across three roles (<strong>Operations Manager</strong>, <strong>Resident Relations Manager</strong>, and <strong>General Manager</strong>):
+                      When 300 beds are split across shared and single rooms in two cities, small data slip-ups turn into arrival-day emergencies. Instead of building another passive database, I structured Nexus RLM around clear operational handoffs across three roles—Operations Manager, Resident Relations Manager, and General Manager:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Separating exceptions from settled residents:</strong> With roughly two-thirds of residents settled in residence at any given time, surfacing only active queues (urgent items, move-outs, extensions, and arrivals) keeps daily triage calm while keeping live occupancy visible across all 35 properties
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Requiring a strict booking and passport check before bed allocation:</strong> Importing an agency booking requires a matching booking ID and surname plus a side-by-side passport check before a bed can be assigned—stopping name-based gender guesswork and shared-room mismatches before a flight lands
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Flagging, tracking, and labelling student emails:</strong> Key touchpoints—welcome packs, house rules, extension confirmations, and bond-return move-out instructions—appear in dedicated queues with clear sent status labels so nothing slips through during peak turnover weeks
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60 space-y-1.5">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Making property availability and low stock easy to scan:</strong> Combining property cards with multi-filters for occupancy, suburbs, and scarce single rooms helps a General Manager spot unexpected vacancies and trigger marketing pushes quickly
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      What Testing With My Sister Actually Changed
+                    </h2>
+                    <p>
+                      Putting a working prototype in front of a practising Operations Manager—who happens to know every edge case in the business—immediately exposed five UX blind spots I never would have caught from static screens:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Isolating Exceptions from Settled Residents:</strong> Roughly 63% of residents are settled (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">In Residence</code>) at any given time. Surfacing only active queues (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Urgent</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Move-Outs</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Extensions</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Arrivals</code>) in the <strong>Command Centre</strong> keeps daily triage calm while keeping live occupancy accurate across all 35 properties.
+                        <strong>Replacing a wordy welcome modal with a guided walkthrough:</strong> She barely read the multi-card role welcome modal because it felt abstract, grasping the tool much faster once walked through live screen elements via a short, interactive spotlight tour anchored to the main workspace and property views
                       </li>
                       <li>
-                        <strong>Strict Dual-Key Agent Portal Import Gate:</strong> Importing an agency booking requires an exact <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Booking ID</code> + <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Surname</code> match and a mandatory side-by-side Passport Bio-Page verification check before a bed can be assigned—eliminating name-based gender guesswork and twin-share mismatches before a flight lands.
+                        <strong>Keeping urgent context visible inside the slide-over drawer:</strong> When she clicked an urgent row and opened the slide-over drawer, the drawer covered the table and hid why the item was urgent—so I pinned a clear alert summary card at the top of the drawer paired with a matching action button (such as assigning a late-night lockbox or verifying passport details)
                       </li>
                       <li>
-                        <strong>Flagged, Tracked &amp; Labelled Student Emails:</strong> Critical touchpoints—welcome packs, house rules, extension confirmations, and bond-return move-out instructions—are surfaced in dedicated queues and explicitly labelled (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Email Sent</code>) so nothing slips through the cracks during peak turnover weeks.
+                        <strong>Scoping bulk actions to the active queue:</strong> Showing an extension confirmation action inside the move-outs menu invited accidental clicks, so each queue now only shows valid bulk actions for that tab—such as a dedicated four-step action menu for extensions reserved strictly for urgent items
                       </li>
                       <li>
-                        <strong>Retail-Style Property &amp; Scarcity Filtering:</strong> Collapsed building cards pair with a centred multi-filter modal (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Occupancy</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Suburbs</code>, and <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Single Rooms &lt;10% Scarce Stock</code>) so a General Manager can spot unexpected vacancies and trigger marketing pushes in seconds.
+                        <strong>Replacing a single &ldquo;Done&rdquo; tag with multi-status tracking:</strong> A single &ldquo;Done&rdquo; tag was too vague when one manager emailed a student and another logged the task elsewhere—causing teammates to overwrite each other&apos;s status—so status labels now sit side by side without conflicting to-do badges until all steps are complete
+                      </li>
+                      <li>
+                        <strong>Cleaning up visual noise and improving tablet ergonomics:</strong> Removing a redundant focus banner and crowded bed count text, adjusting the split-screen layout for landscape tablets, and adding proper focus containment inside modals and drawers kept the interface calm and accessible
                       </li>
                     </ul>
-                    <div className="overflow-x-auto rounded-xl border border-amber-200/90 dark:border-amber-800/70 bg-white dark:bg-[#111827]">
-                      <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[540px]">
-                        <thead>
-                          <tr className="bg-amber-50/80 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/70 font-mono-jb text-[11px] uppercase text-[#0F172A] dark:text-[#F8FAFC]">
-                            <th className="py-3 px-4 font-bold w-1/3">Legacy Workflow Friction</th>
-                            <th className="py-3 px-4 font-bold w-1/3">Nexus RLM Design Solution</th>
-                            <th className="py-3 px-4 font-bold w-1/3">Operational Impact</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-200 dark:divide-[#1E293B]">
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              Cross-referencing 5 spreadsheets and 7 browser tabs
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Unified 300-bed workspace with plain-English AI search &amp; live triage queues
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Cuts daily tab clutter from 7 tabs down to 1–3 tabs
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              Name-based gender guesswork causing 7:00 AM weekend airport scrambles
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Dual-key (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Booking ID</code> + <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Surname</code>) lookup + mandatory Passport Verification Gate
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Catches twin-share room/gender mismatches before arrival day
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              Missed student emails causing bond complaints &amp; accidental move-outs
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Tracked communication queues with explicit <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Email Sent</code> status labels
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Protects student experience and prevents avoidable empty beds
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              Zero real-time way to see who edited what in spreadsheets or the legacy portal
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Role-aware accounts, stamped audit trails &amp; additive multi-tag pills
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Gives Operations and Resident Relations instant visibility into teammate actions
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                      What Testing with My Sister Actually Changed
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2">
+                    <h2 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway
                     </h2>
                     <p>
-                      Putting a working prototype in front of a practising Operations Manager—who happened to know every edge case in the business—immediately exposed five UX blind spots I never would have caught from static Figma frames:
-                    </p>
-                    <ol className="list-decimal pl-5 space-y-2.5">
-                      <li>
-                        <strong>Scrapping the Wordy Onboarding Modal:</strong> She barely read the multi-card role welcome modal because it felt abstract, only grasping the tool once walked through live screen elements. I replaced the modal with a <strong>4-stop interactive spotlight tour</strong> anchored directly to the Command Centre and Properties views.
-                      </li>
-                      <li>
-                        <strong>Fixing Drawer Context Loss on <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Urgent</code> Items:</strong> The moment she clicked an <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Urgent</code> row, the slide-over drawer covered the table and she forgot <em>why</em> it was urgent. I pinned a high-contrast alert summary card at the very top of the drawer paired with a single, context-matched resolution CTA (such as <em>Assign Late-Night Lockbox</em> or <em>Verify Passport Bio-Page</em>).
-                      </li>
-                      <li>
-                        <strong>Tab-Scoped Bulk <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Actions (N)</code> Menus:</strong> Seeing <em>Confirm Extension</em> inside the <em>Move-Outs</em> dropdown invited accidental clicks. Every queue now exposes only its valid bulk actions—including a tailored 4-action menu for <strong>Extensions</strong> (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Email Extension Confirmation</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Update Extension Date</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Push to Trello</code>, and <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Mark as Done</code> reserved strictly for <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Urgent</code>).
-                      </li>
-                      <li>
-                        <strong>Ending Multi-Manager &ldquo;Hot Potato&rdquo; with Additive Pills:</strong> A single <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">&quot;Done&quot;</code> tag was too vague when Resident Relations emailed a student and Operations logged the Trello card—causing managers to overwrite each other&apos;s status. Status pills now accumulate side-by-side (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Email Sent</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Date Updated</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">In Trello</code>) without contradictory <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">To Do</code> badges, automatically graduating property bed cards to <strong><code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">In Residence</code></strong> once all open steps are complete.
-                      </li>
-                      <li>
-                        <strong>Stripping Visual Noise &amp; Hardening Tablet Ergonomics:</strong> We removed a redundant <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">OPERATIONS FOCUS</code> banner and <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">9/10 Beds Occupied</code> text, adjusted the split-panel breakpoint to <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">1280px</code> so iPad landscape calendar cells never collide, and built WCAG 2.2 AA dialog focus traps across every modal and drawer.
-                      </li>
-                    </ol>
-                  </div>
-
-                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
-                      KEY TAKEAWAY FOR DESIGNERS
-                    </div>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
-                      <strong className="text-white">The best benchmark in your portfolio isn&apos;t a trend—it&apos;s outgrowing your own work from a year ago.</strong> Dusting off a forgotten Figma file and turning it into a tested, interactive product taught me two things: first, that enterprise UX is won in the handoffs (preserving context in drawers, scoping actions to the active queue, and letting multi-user status pills coexist); and second, that revisiting old work with sharper standards is one of the most rewarding ways to measure how far you&apos;ve grown as a designer.
+                      The best benchmark in your portfolio isn&apos;t a trend—it&apos;s outgrowing your own work from a year ago. Dusting off a forgotten design file and turning it into a tested, interactive product showed me two things: first, that enterprise UX is won in the handoffs (keeping context visible in drawers, scoping actions to the active queue, and letting multiple status labels coexist); and second, that revisiting old work with sharper standards is one of the most rewarding ways to measure how far you&apos;ve grown as a designer.
                     </p>
                   </div>
 
@@ -3305,30 +3238,18 @@
                       P.S.
                     </div>
                     <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                      Special shoutout to my sister—my predecessor-in-reverse, chief breather-session co-conspirator, and brutally honest usability tester—who still wrestles with those spreadsheets every week and gave me the best validation a designer could ask for: <em>&ldquo;This will definitely make sure I only have 1 to 3 tabs open instead of 7.&rdquo;</em>
+                      Special shout-out to my sister—my predecessor-in-reverse, chief breather-session co-conspirator, and brutally honest usability tester—who still wrestles with those spreadsheets every week and gave me the best validation a designer could ask for: &ldquo;This will definitely make sure I only have 1 to 3 tabs open instead of 7.&rdquo;
                     </p>
                   </aside>
 
                   <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                      <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">EXPLORE NEXUS RLM</span>
-                      <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Inspect the full case study, test the live interactive prototype, or browse all work.</span>
-                    </div>
                     <div className="flex flex-wrap gap-2">
                       <a
-                        href="/case-studies/nexus-rlm/"
-                        onClick={(e) => handleRouteClick(e, '/case-studies/nexus-rlm/')}
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                        href="/blog/"
+                        onClick={(e) => handleRouteClick(e, '/blog/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
                       >
-                        View Full Case Study
-                      </a>
-                      <a
-                        href={NEXUS_RLM_PROTOTYPE_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        View Live Interactive Prototype ↗
+                        ← Back to Blog
                       </a>
                       <a
                         href="/case-studies/"
@@ -3336,6 +3257,23 @@
                         className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
                       >
                         View All Selected Work
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={NEXUS_RLM_PROTOTYPE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Live Prototype ↗
+                      </a>
+                      <a
+                        href="/case-studies/nexus-rlm/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/nexus-rlm/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Full Case Study →
                       </a>
                     </div>
                   </div>
