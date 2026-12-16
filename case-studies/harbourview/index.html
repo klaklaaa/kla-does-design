@@ -861,7 +861,7 @@
       '/case-studies/harbourview/brd/': 'Harbourview BRD v2.4 Specifications — Case Study — Klarisse',
       '/case-studies/nexus-rlm/': 'Designing Nexus RLM — Case Study — Klarisse',
       '/blog/': 'Blog — Writing on AI DesignOps, Regulated UX & Weekend Craft — Klarisse',
-      '/blog/harbourview/': 'Designing Enterprise Healthcare Under NDA with an AI Clinical SME — Klarisse',
+      '/blog/harbourview/': 'How I Designed an Enterprise Healthcare Portal Under NDA—Using “Coffee-Break Sprints” and a Custom AI Clinical SME — Klarisse',
       '/blog/orchestrating-ai-portfolio/': 'Shipping My Portfolio Without Being a Developer: How I Orchestrated Gemini, Claude & Antigravity — Klarisse',
       '/blog/ai-design-operating-model/': 'How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team — Klarisse',
       '/blog/cat-chaos-arcade/': 'How I Built and Shipped a 6-Game 3D Claymorphic Web Arcade With My 9-Year-Old — Klarisse',
@@ -1604,7 +1604,7 @@
                       Featured Blog
                     </div>
                     <h2 className="font-jakarta text-lg sm:text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-2.5 transition-colors">
-                      Designing Enterprise Healthcare Under NDA with an AI Clinical SME
+                      How I Designed an Enterprise Healthcare Portal Under NDA—Using &ldquo;Coffee-Break Sprints&rdquo; and a Custom AI Clinical SME
                     </h2>
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       How 15-minute coffee-break sprints and a custom AI domain critic surfaced clinical safety, surgical consent, and Medicare/DVA billing edge cases—and where human field testing must take over.
@@ -1711,10 +1711,10 @@
                 >
                   <div>
                     <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Designing Enterprise Healthcare Under NDA with an AI Clinical SME
+                      How I Designed an Enterprise Healthcare Portal Under NDA—Using &ldquo;Coffee-Break Sprints&rdquo; and a Custom AI Clinical SME
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      How 15-minute coffee-break sprints and a custom Australian Clinical Intake SME critic surfaced NSQHS consent traps, PMS diff queues, and accessibility blind spots—and why real human field testing always comes next.
+                      Building the Harbourview pre-admission and triage workflow in 15-minute sprints with a clinical subject-matter critic.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -2261,156 +2261,189 @@
 
               {/* ARTICLE 2: HARBOURVIEW COMPANION ARTICLE */}
               {activeArticle === 'harbourview' && (
-              <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
-                <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold mb-3">
-                    <span>BLOG · COMPANION ARTICLE</span>
-                    <a
-                      href={HARBOURVIEW_PROTOTYPE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`min-h-[44px] px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 hover:bg-teal-100 dark:hover:bg-teal-900/60 border border-teal-200 dark:border-teal-800 text-[#0F4C5C] dark:text-[#2DD4BF] transition inline-flex items-center ${SHELL_FOCUS}`}
-                    >
-                      Launch Harbourview v3.4 Prototype ↗
-                    </a>
+                <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
+                  <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
+                    <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
+                      How I Designed an Enterprise Healthcare Portal Under NDA—Using &ldquo;Coffee-Break Sprints&rdquo; and a Custom AI Clinical SME
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                      Building the Harbourview pre-admission and triage workflow in 15-minute sprints with a clinical subject-matter critic.
+                    </p>
+                    <div className="flex flex-wrap gap-2.5 pt-1">
+                      <a
+                        href={HARBOURVIEW_PROTOTYPE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Live Prototype ↗
+                      </a>
+                      <a
+                        href="/case-studies/harbourview/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/harbourview/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Full Case Study →
+                      </a>
+                    </div>
                   </div>
 
-                  <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-                    How I Designed an Enterprise Healthcare Portal Under NDA—Using "Coffee-Break Sprints" and a Custom AI Clinical SME
-                  </h1>
-                </div>
-
-                <p>
-                  Every senior product designer eventually hits the same portfolio paradox: <strong>the best systems work you've ever done is locked behind an NDA.</strong>
-                </p>
-
-                <p>
-                  In my day job, I solve complex, high-compliance enterprise workflows in finance. When it came time to refresh my portfolio, I couldn't show proprietary screens or internal data models. Creating a pretty "redesign" of a consumer app felt hollow—it wouldn't prove I could untangle multi-stakeholder rules, regulatory edge cases, and legacy database constraints.
-                </p>
-
-                <p>
-                  So I set myself a challenge: <strong>pick a completely different high-stakes domain, build a custom AI Subject Matter Expert (SME) to simulate real-world regulatory pressure, and ship an end-to-end, engineering-ready system in 15-minute "coffee-break" sprints.</strong>
-                </p>
-
-                <p>
-                  Here is how I designed the <strong>Harbourview Digital Pre-Admission &amp; Triage Portal</strong> for Australian private day surgery—and what building with an AI domain partner taught me about systems thinking, visual QA, and catching my own blind spots.
-                </p>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                  <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    Step 1: Turning AI Into a Domain Critic, Not a Yes-Man
-                  </h2>
-                  <p>
-                    Before sketching a single wireframe, I built a reusable <strong>Australian Clinical Nurse &amp; Practice Operations SME</strong> prompt persona grounded in real local standards: <strong>NSQHS Safety Standards, Medicare/DVA billing rules, ECLIPSE Online Eligibility Checking, Australian Privacy Principles (APP), and the 1 July 2026 Medicare Assignment of Benefit (AoB) electronic rules</strong>.
-                  </p>
-                  <p>
-                    Instead of asking <em>"Is this form good?"</em>, I forced the AI SME to audit my drafts for <strong>how a real clinic would break them</strong>. Within two coffee breaks, it surfaced four critical operational traps:
-                  </p>
-                  <ul className="list-disc pl-5 space-y-2.5">
-                    <li>
-                      <strong>Never silently overwrite master Practice Management Software (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">Gentu/Genie</code>) records:</strong> If a patient types a new allergy or address on their phone, an Intake RN must approve it in a <strong>side-by-side diff queue</strong> before it writes back to the clinical database.
-                    </li>
-                    <li>
-                      <strong>Split surgical consent in two:</strong> Surgeons must lock <strong>Part A (Procedure &amp; Laterality)</strong> at booking (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">T-14 Days</code>) so a patient or admin can never accidentally alter <em>Left Knee</em> to <em>Right Knee</em>. Meanwhile, if a family <strong>Carer</strong> (without legal guardianship) fills out the form, <strong>Part B Surgical Consent</strong> must automatically lock for on-site patient signature on admission day.
-                    </li>
-                    <li>
-                      <strong>Separate clinical clearance (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">T-3 Days</code>) from fasting (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">T-1 Day</code>):</strong> Adding a <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">T-1 Day (2:00 PM)</code> <strong>1-tap 24-hour micro-check</strong> catches last-minute antibiotics or infections before admission morning.
-                    </li>
-                    <li>
-                      <strong>Respect real role boundaries:</strong> Australian clinics don't build two separate portals for nurses and surgeons—they use <strong>one unified internal workspace</strong> with strict Role-Based Access Control (RBAC).
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
-                  <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
-                    Step 2: Testing Weird Real-World Edge Cases (Like Getting Married Two Weeks Before Surgery)
-                  </h2>
-                  <p>
-                    What happens when the clinic's database auto-fills a patient's <strong>maiden name</strong> (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Sarah Jenkins</code>), but she got married two weeks ago and updated her <strong>Medicare card</strong> (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Sarah Mitchell</code>)?
-                  </p>
-                  <p>
-                    If you simply overwrite <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Jenkins</code> with <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Mitchell</code>, you break the link to the GP referral written three months earlier; if you leave <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Jenkins</code>, Services Australia rejects the Medicare claim on theatre day. The UX solution: automatically retain the old surname in a <strong><code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-amber-200 dark:border-amber-800/70 text-[#0F172A] dark:text-[#F8FAFC]">Previous / Maiden Name (AKA)</code></strong> field to satisfy <strong>NSQHS 3-point patient identification</strong>, while triggering a Medicare card verification prompt before billing.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                  <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    Step 3: Why Visual QA Still Needs Human Eyes
-                  </h2>
-                  <p>
-                    Spinning up a live, interactive React prototype across three surfaces—<strong>Patient Mobile Magic-Link (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">390px</code>)</strong>, <strong>Chloe's RN Triage Workspace</strong>, and <strong>Dr. Marcus Thorne's Daily Theatre List</strong>—exposed UI flaws you only catch when clicking through on a tablet:
-                  </p>
-                  <ol className="list-decimal pl-5 space-y-2.5">
-                    <li>
-                      <strong>Cognitive Overload:</strong> Tucking demo controls into a collapsible floating drawer and converting sections into <strong>progressive accordions</strong>—paired with a <strong>44px Interactive Readiness Jump-Bar</strong>—gave the clinical workspace room to breathe.
-                    </li>
-                    <li>
-                      <strong>An Accidental RBAC Leak:</strong> Removing a leaked <em>"Switch to RN Triage Workspace"</em> button from Dr. Thorne's header restored clean AHPRA/NSQHS audit boundaries.
-                    </li>
-                    <li>
-                      <strong>Tablet Badge Wrapping:</strong> Capping status taxonomy at 13 characters (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">THEATRE READY</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">WARD SIGN-OFF</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">TRIAGE HOLD</code>, <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">LATE CHANGE</code>) with strict single-line <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">whitespace-nowrap</code> rules kept every row scannable on iPad viewports without touch-hostile hover tooltips.
-                    </li>
-                  </ol>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
-                  <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
-                    Step 4: Shifting Accessibility Left
-                  </h2>
-                  <p>
-                    Right as I was outlining the engineering handoff, I realised I had placed <strong>WCAG 2.2 AA accessibility</strong> inside Phase 4 instead of <strong>BRD v1.0</strong>. In Australian day surgery, patients are routinely elderly, visually impaired, or filling out intake forms one-handed after an injury. I immediately amended the BRD (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">FR-13</code>) and ran a full accessibility retrofit (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">v3.4</code>): hardening contrast ratios to <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">&gt;= 4.5:1</code>, enforcing <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">&gt;= 44x44px</code> touch targets, and wiring up <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">aria-expanded</code> accordions and <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800/70 text-[#0F172A] dark:text-[#F8FAFC]">aria-live</code> screen-reader alerts.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                  <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                    Step 5: Where AI Accelerates—and Where Real People Must Take Over
-                  </h2>
-                  <p>
-                    With how fast AI tooling is advancing, I could realistically use AI to accelerate several of the next technical steps on my roadmap—drafting API integration specs for Services Australia PRODA/ECLIPSE, stress-testing edge-case state matrices, or scaffolding tokenised WCAG 2.2 AA design system components.
-                  </p>
-                  <p>
-                    <strong>What AI cannot do is replace real people with real pain points.</strong>
-                  </p>
-                  <p>
-                    Simulated SME personas are phenomenal for catching compliance rules and structural blind spots early, but they cannot tell you how an anxious 74-year-old patient feels filling out a pre-admission link on their phone the night before knee surgery, or whether an intake nurse juggling back-to-back calls actually trusts a side-by-side PMS diff queue under real clinic pressure. In a real-world setting, the very next step isn't shipping code—it's sitting beside real patients, carers, nurses, and surgeons to test whether this workflow genuinely makes their lives easier.
-                  </p>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
-                  <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
-                    KEY TAKEAWAY FOR DESIGN LEADERS &amp; PRODUCT BUILDERS
+                  <div className="space-y-4">
+                    <p>
+                      Every senior product designer eventually hits the same portfolio paradox: the best systems work you&apos;ve ever done is locked behind an NDA.
+                    </p>
+                    <p>
+                      In my day job, I solve complex, high-compliance enterprise workflows in finance. When it came time to refresh my portfolio, I couldn&apos;t show proprietary screens or internal data models. Creating a pretty &ldquo;redesign&rdquo; of a consumer app felt hollow—it wouldn&apos;t prove I could untangle multi-stakeholder rules, regulatory edge cases, and legacy database constraints.
+                    </p>
+                    <p>
+                      My Eureka moment came when I decided to pick a completely different high-stakes domain, build a custom AI Subject Matter Expert (SME) to simulate real-world clinic and regulatory pressure, and ship an end-to-end, engineering-ready system in 15-minute &ldquo;coffee-break&rdquo; sprints—pairing my UX architecture, art direction, and systems thinking with AI partners for code and deployment. Here is how I designed the Harbourview Digital Pre-Admission &amp; Triage Portal for Australian private day surgery, and what building with an AI domain critic taught me about systems thinking, visual checking, and catching my own blind spots.
+                    </p>
                   </div>
-                  <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
-                    Breaking through an NDA portfolio block—or de-risking a complex enterprise domain—doesn't require waiting for permission or fabricating surface-level redesigns. When you treat <strong className="text-white">AI domain personas as structured sparring partners</strong>—grounded in real regulatory constraints, stress-tested through visual QA, and paired with <strong className="text-white">honest human field validation</strong>—you shift design from decorative screens to resilient systems thinking.
-                  </p>
-                </div>
 
-                <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                  <div>
-                    <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">EXPLORE THE COMPLETE SYSTEM</span>
-                    <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Read the full Harbourview Case Study or test the v3.4 WCAG 2.2 AA prototype.</span>
+                  {/* Section 1 — Blue (Systems, Architecture & Structured Workflows) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                      Turning AI Into a Domain Critic, Not a Yes-Man
+                    </h2>
+                    <p>
+                      Before sketching a single wireframe, I built a reusable Australian Clinical Nurse &amp; Practice Operations SME grounded in real local standards: national safety and quality standards, Medicare and DVA billing rules, electronic eligibility checking, privacy principles, and electronic assignment-of-benefit rules.
+                    </p>
+                    <p>
+                      Instead of asking &ldquo;Is this form good?&rdquo;, I pushed the AI SME to audit my drafts for how a real clinic would break them. Across two coffee breaks, it surfaced four critical operational traps:
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Never silently overwrite main clinic records:</strong> When a patient enters a new allergy or address on their mobile, a nurse needs to review and approve it in a side-by-side comparison queue before it updates the main clinical record
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Split surgical consent in two:</strong> Surgeons need to lock Part A (procedure and side) at booking so a patient or staff member cannot accidentally alter left versus right side, while a family carer without legal guardianship is locked into Part B consent for on-site patient signature on admission day
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Separate clinical clearance from fasting:</strong> Adding a quick check the afternoon before surgery helps catch last-minute antibiotics or infections before admission morning
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-sky-200/80 dark:border-sky-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Respect real clinic role boundaries:</strong> Australian clinics rarely run two separate portals for nurses and surgeons—they use one shared internal workspace with strict role-based access controls
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href="/case-studies/harbourview/"
-                      onClick={(e) => handleRouteClick(e, '/case-studies/harbourview/')}
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                    >
-                      Full Case Study
-                    </a>
-                    <a
-                      href={HARBOURVIEW_PROTOTYPE_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
-                    >
-                      Launch Harbourview Prototype ↗
-                    </a>
+
+                  {/* Section 2 — Amber (Edge Cases & Friction) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      Testing Weird Real-World Edge Cases
+                    </h2>
+                    <p>
+                      What happens when the clinic&apos;s system auto-fills a patient&apos;s maiden name, even though she got married two weeks ago and updated her Medicare card?
+                    </p>
+                    <p>
+                      Simply overwriting the old surname with the new one breaks the link to an earlier GP referral, while leaving the old surname alone leads to a rejected Medicare claim on surgery day. The UX solution was to keep the old surname in a dedicated previous/maiden name field to meet patient identity requirements, while prompting a Medicare card check before billing.
+                    </p>
                   </div>
-                </div>
-              </article>
+
+                  {/* Section 3 — Amber (Testing Catches & Visual QA) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      Why Visual Checking Still Needs Human Eyes
+                    </h2>
+                    <p>
+                      Clicking through an interactive prototype across three views—the mobile patient link, the nurse triage workspace, and the surgeon&apos;s daily list—exposed layout flaws you only catch by testing on a tablet:
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Clutter and crowding:</strong> Moving demo controls into a collapsible drawer, using progressive accordions, and adding a compact readiness jump-bar gave the clinical workspace room to breathe
+                      </li>
+                      <li>
+                        <strong>Accidental role access leak:</strong> Removing an unintended switch-to-nurse-triage button from the surgeon&apos;s header restored clean role boundaries
+                      </li>
+                      <li>
+                        <strong>Status labels wrapping on tablets:</strong> Capping status labels at 13 characters and keeping them on a single line without multi-line wrapping kept every row easy to scan on a tablet without relying on hover tooltips that do not work well on touchscreens
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Section 4 — Green (Solutions & Accessibility Guardrails) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                      Bringing Accessibility In Earlier
+                    </h2>
+                    <p>
+                      When I was drafting the next steps for this case study by writing in what an engineering team might need in a handoff, I realised I had left accessibility checks too late instead of building them in from the start. In Australian day surgery, patients are often older, visually impaired, or filling out intake forms one-handed after an injury.
+                    </p>
+                    <p>
+                      I pulled accessibility requirements into the initial scope and ran a full accessibility update—strengthening text contrast, enforcing generous tap targets, and wiring up clear expanded/collapsed states and live screen-reader alerts.
+                    </p>
+                  </div>
+
+                  {/* Section 5 — Slate (Standard Reflection / Next Perspective) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      Where AI Accelerates—and Where Real People Must Take Over
+                    </h2>
+                    <p>
+                      With how fast AI tools are moving, I could realistically use AI to speed up several next steps—drafting integration specifications, stress-testing edge-case state matrices, or scaffolding tokenised design system components.
+                    </p>
+                    <p>
+                      What AI cannot replace is real people with real pain points.
+                    </p>
+                    <p>
+                      Simulated clinical personas are helpful for catching compliance rules and structural blind spots early, but they cannot tell you how an anxious 74-year-old patient feels filling out a pre-admission link on their mobile the night before knee surgery, or whether an intake nurse juggling back-to-back calls trusts a side-by-side comparison queue under real clinic pressure. In a real-world setting, the next step is sitting alongside patients, carers, nurses, and surgeons to test whether this workflow genuinely makes their lives easier.
+                    </p>
+                  </div>
+
+                  {/* Key Takeaway — Dark Navy */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2">
+                    <h2 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway
+                    </h2>
+                    <p>
+                      Breaking through an NDA portfolio block—or de-risking a complex enterprise domain—doesn&apos;t require waiting for permission or fabricating surface-level redesigns. When you treat AI domain personas as structured sparring partners—grounded in real regulatory constraints, stress-tested through visual checking, and paired with honest human field validation—you shift design from decorative screens to resilient systems thinking.
+                    </p>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href="/blog/"
+                        onClick={(e) => handleRouteClick(e, '/blog/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        ← Back to Blog
+                      </a>
+                      <a
+                        href="/case-studies/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        View All Selected Work
+                      </a>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={HARBOURVIEW_PROTOTYPE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-indigo-600 dark:bg-indigo-500 hover:bg-indigo-700 dark:hover:bg-indigo-400 text-white text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Live Prototype ↗
+                      </a>
+                      <a
+                        href="/case-studies/harbourview/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/harbourview/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        Full Case Study →
+                      </a>
+                    </div>
+                  </div>
+                </article>
               )}
 
               {/* ARTICLE 3: CAT CHAOS ARCADE (WEEKEND AI LAB BLOG POST) */}
