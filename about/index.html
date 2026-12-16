@@ -1756,7 +1756,7 @@
                       How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Auditing bottlenecks across Pre-Contract Discovery and Post-Contract DBT, proving a self-hosted Figma MCP + Claude Code workflow, and packaging 4 standardised AI Skills backed by Ways of Working governance charters.
+                      Turning AI adoption from scattered experiments into a governed, four-part workflow across early scoping and delivery.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -2100,228 +2100,161 @@
               {activeArticle === 'ai-design-operating-model' && (
                 <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
                   <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold">
-                      <span>BLOG / DESIGNOPS · CASE STUDY</span>
-                    </div>
-
                     <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
                       How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
                     </h1>
-
-                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> Senior Product &amp; Systems Designer (Initiative Lead &amp; Architect)</span>
-                      </div>
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Scope:</strong> 6-Designer Product Team · Pre-Contract Discovery &amp; Post-Contract DBT Delivery</span>
-                      </div>
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Stack:</strong> Figma Enterprise, Figma MCP, Claude Code, Playwright, Internal Enterprise Cloud</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">4 Skills</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">Standardised Workflows</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">~50–80%</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Prototype &amp; Scoping Speed</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">2–3x</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Critique Throughput</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">$0</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">New Software Spend</div>
-                      </div>
-                    </div>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                      Turning AI adoption from scattered experiments into a governed, four-part workflow across early scoping and delivery.
+                    </p>
                   </div>
 
-                  <p>
-                    A few months ago, leadership issued a direct challenge: <strong>our design team was lagging behind the rest of the organisation on AI innovation, and we needed a concrete plan to close the gap.</strong>
-                  </p>
-
-                  <p>
-                    When most design teams hear <em>&ldquo;we need to adopt AI,&rdquo;</em> the default reaction is a scattered collection of personal prompt lists, random plug-ins, or shiny new SaaS subscriptions that stall in security review. Across a 6-designer team juggling parallel client streams, ad-hoc experiments don’t scale—they create inconsistent outputs and shadow workflows.
-                  </p>
-
-                  <p>
-                    My <strong>Eureka moment</strong> came when I stopped looking for AI tools to tack onto our existing habits and instead mapped where delivery actually stalled across both <strong>Pre-Contract Discovery</strong> and <strong>Post-Contract DBT (Design, Build, Test)</strong> execution. By building a working proof-of-concept first—and pairing every automated workflow with strict team governance—I turned an executive mandate into a scalable <strong>4-Skill operating model</strong> using tools we already owned.
-                  </p>
-
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                      Step 1: Prove Dual-Use Value Before Pitching Strategy
-                    </h2>
+                  <div className="space-y-4">
                     <p>
-                      Before writing a single slide for leadership, I wanted tangible proof that AI could solve real delivery bottlenecks without creating security or DevOps headaches.
+                      A few months ago, leadership issued a direct challenge: our design team was lagging behind the rest of the organisation on AI innovation, and we needed a concrete plan to close the gap.
                     </p>
                     <p>
-                      In a client-delivery environment, static Figma screens break down at two critical moments:
+                      When most design teams hear &ldquo;we need to adopt AI,&rdquo; the default reaction is a scattered collection of personal prompt lists, random plug-ins, or shiny new software subscriptions that stall in security review. Across a six-designer team juggling parallel client streams, ad-hoc experiments don&apos;t scale—they create inconsistent outputs and shadow workflows.
+                    </p>
+                    <p>
+                      My Eureka moment came when I stopped looking for AI tools to tack onto our existing habits and instead mapped where delivery actually stalled across both early scoping and post-contract build, test, and validation. Pairing my UX architecture, systems thinking, and team rollout planning with AI partners for coding and execution let me build a working proof of concept first and turn an executive mandate into a scalable four-workflow operating model using tools we already had—with zero extra software spend.
+                    </p>
+                  </div>
+
+                  {/* Step 1 — Amber (Friction & Bottlenecks) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                      Step 1: Prove Dual-Stage Value Before Pitching Strategy
+                    </h2>
+                    <p>
+                      Before writing a single slide for leadership, I wanted tangible proof that AI could solve real delivery bottlenecks without creating security or infrastructure headaches.
+                    </p>
+                    <p>
+                      In a client-delivery environment, static design screens break down at two critical moments:
                     </p>
                     <ul className="list-disc pl-5 space-y-2">
                       <li>
-                        <strong>Pre-Contract Discovery Workshops:</strong> Static mocks fail to surface complex business rules fast enough while scoping requirements with clients.
+                        <strong>Early scoping workshops:</strong> Static screens fail to surface complex business rules fast enough while shaping requirements with clients
                       </li>
                       <li>
-                        <strong>Post-Contract Client Validation:</strong> Click-through prototypes lack real text inputs, form validation, and end-to-end flow continuity—leading to misinterpretation and late feedback during client sign-off.
+                        <strong>Client sign-off and validation:</strong> Click-through prototypes lack real text inputs, form checking, and end-to-end flow continuity—leading to misinterpretation and late feedback during sign-off
                       </li>
                     </ul>
                     <p>
-                      Using <strong>Figma MCP and Claude Code</strong>, I architected a repeatable workflow that translates rough requirements or static Figma flows directly into a live, interactive web prototype—complete with real input validation, design system tokens, and a built-in pinned-commenting layer. Crucially, the entire prototype and feedback layer runs <strong>100% self-hosted inside our internal cloud infrastructure</strong>, meaning zero third-party vendor dependencies and zero external data exposure. Once Engineering and Security leadership greenlit that proof-of-concept, the conversation shifted from <em>&ldquo;Should we use AI?&rdquo;</em> to <em>&ldquo;How do we standardise this across the whole team?&rdquo;</em>
+                      Using a connected workflow across our design files and an AI coding partner, I built a repeatable setup that turns rough requirements or static screens into a live, interactive web app—complete with real input checking, design system styles, and a built-in pinned commenting layer. Crucially, the entire prototype and feedback layer runs self-hosted inside our internal cloud environment, meaning zero third-party vendor dependencies and zero external data exposure. Once engineering and security leadership approved that proof of concept, the conversation shifted from &ldquo;Should we use AI?&rdquo; to &ldquo;How do we standardise this across the whole team?&rdquo;
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-4">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                      Step 2: Map 4 Standardised AI Skills Across Pre-Contract &amp; DBT Delivery
+                  {/* Step 2 — Blue (Systems & Structured Workflows) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                      Step 2: Map Four Standardised AI Workflows Across Scoping and Delivery
                     </h2>
                     <p>
-                      Rather than treating AI as a novelty, I packaged four reusable <strong>AI Skills</strong> mapped directly to the lifecycle stages where our team experienced the highest friction:
+                      Rather than treating AI as a novelty, I packaged four reusable workflows mapped directly to the lifecycle stages where our team experienced the most friction:
                     </p>
-
-                    <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-2.5">
-                      <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                        Track A: Pre-Contract Discovery &amp; Solution Planning
-                      </h3>
-                      <ul className="list-disc pl-5 space-y-2.5">
-                        <li>
-                          <strong>Discovery Workshops → <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">rapid-prototype-builder</code> (Rapid Discovery Mode):</strong> Translates rough business requirements into quick interactive screens during early client workshops to uncover hidden business rules before contracts are locked.
-                        </li>
-                        <li>
-                          <strong>Estimation War Rooms → <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">brd-wireframe-builder</code>:</strong> Co-pilots live scoping sessions by converting BA/SME notes directly into low-fidelity, auto-layout Figma wireframes and structured developer estimation tags (<code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[DATA INPUTS]</code>, <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[CONDITIONAL LOGIC]</code>, <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[OPEN QUESTION]</code>) in <strong>60–90 seconds</strong>—cutting scoping wireframe turnaround by <strong>~50–60%</strong> and enabling simultaneous requirement + wireframe handoff for tighter engineering estimates.
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-[#1E293B] space-y-2.5">
-                      <h3 className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                        Track B: Post-Contract Delivery (Design, Build, Test)
-                      </h3>
-                      <ul className="list-disc pl-5 space-y-2.5">
-                        <li>
-                          <strong>DBT Design → <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">design-peer-reviewer</code>:</strong> With six designers across contracted streams, a single complex flow could easily consume an entire daily critique block on routine spacing, accessibility, or component-library fixes—delaying teammates by a full day. This Skill runs an automated first-pass audit against our multi-brand Design System libraries, WCAG 2.2 AA standards, NN/g heuristics, and Laws of UX, separating obvious <strong><code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[SELF-FIX]</code></strong> hygiene items from nuanced <strong><code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[DISCUSS WITH TEAM]</code></strong> UX trade-offs. <strong>Impact:</strong> <strong>2–3x more designs reviewed per session</strong> with zero spillover delays.
-                        </li>
-                        <li>
-                          <strong>DBT Validate (Proven) → <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">rapid-prototype-builder</code> (E2E Validation Mode):</strong> Converts full end-to-end happy paths (onboarding through submission) plus key edge cases into a self-hosted interactive web app with pinned client commenting—running <strong>~70–80% faster than manual conditional Figma wiring</strong>.
-                        </li>
-                        <li>
-                          <strong>DBT Test → <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">design-qa</code>:</strong> Pairs Figma MCP with Playwright to run a 1:1 diff between live staging builds and Figma specs, catching subtle CSS, token, and microinteraction drift and outputting an issue-tracker-ready visual bug list—cutting Design QA cycles by <strong>~60%</strong>.
-                        </li>
-                      </ul>
-                    </div>
+                    <ul className="list-disc pl-5 space-y-2.5">
+                      <li>
+                        <strong>Scoping workshops (rapid early prototyping):</strong> Turns rough business requirements into quick interactive screens during early client workshops to uncover hidden business rules before contracts are locked
+                      </li>
+                      <li>
+                        <strong>Estimation and scoping sessions (structured wireframing):</strong> Co-pilots live scoping sessions by turning analyst or subject-matter notes directly into low-fidelity wireframes and structured estimation tags (such as data inputs, conditional logic, and open questions) in 60–90 seconds—cutting scoping wireframe turnaround by roughly 50–60% and supporting faster engineering estimates
+                      </li>
+                      <li>
+                        <strong>Design critique (peer review helper):</strong> With six designers across client streams, a single complex flow could easily consume an entire critique session on routine spacing, accessibility, or component-library fixes—delaying teammates by a full day; this workflow runs a first-pass check against our multi-brand design system libraries, accessibility standards, usability heuristics, and UX principles, separating obvious self-fixes from nuanced team trade-offs so 2–3x more designs can be reviewed per session with zero spillover delays
+                      </li>
+                      <li>
+                        <strong>Client validation and testing (end-to-end interactive apps):</strong> Turns full happy paths plus one or two key edge cases into a self-hosted interactive web app with pinned client commenting—running roughly 70–80% faster than manual conditional screen wiring
+                      </li>
+                      <li>
+                        <strong>Visual checking before release (design quality check):</strong> Compares live staging builds against design specifications to catch subtle layout, style, and interaction drift and output a clear bug list—cutting design quality check cycles by roughly 60%
+                      </li>
+                    </ul>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-4">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
-                      Step 3: Pair Every Skill With Governance (Ways of Working)
+                  {/* Step 3 — Green (Guardrails & Ways of Working) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                      Step 3: Pair Every Workflow With Clear Ways of Working
                     </h2>
                     <p>
-                      <strong>Tools alone don’t scale a design team—clear operating rules do.</strong> Without guardrails, AI workflows quickly blur source-of-truth files or introduce scope creep during client sign-offs. Every Skill ships with a mandatory <strong>Ways of Working (WoW) Charter</strong> tailored to its delivery phase:
+                      Tools alone don&apos;t scale a design team—clear operating rules do. Without guardrails, AI workflows quickly blur source-of-truth files or introduce scope creep during client sign-offs. Every workflow ships with a clear Ways of Working charter tailored to its stage:
                     </p>
-                    <div className="overflow-x-auto rounded-xl border border-amber-200/90 dark:border-amber-800/70 bg-white dark:bg-[#111827]">
-                      <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[520px]">
-                        <thead>
-                          <tr className="bg-amber-50/80 dark:bg-amber-950/50 border-b border-amber-200 dark:border-amber-800/70 font-mono-jb text-[11px] uppercase text-[#0F172A] dark:text-[#F8FAFC]">
-                            <th className="py-3 px-4 font-bold w-1/3">Skill &amp; Phase</th>
-                            <th className="py-3 px-4 font-bold">Core Governance Rule</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-200 dark:divide-[#1E293B]">
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">brd-wireframe-builder</code>
-                              <div className="text-xs italic text-slate-600 dark:text-slate-400 mt-1">(Solution Planning)</div>
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Governs rapid low-fidelity wireframing strictly for pre-contract sizing, enforcing standardised estimation tags and mandatory BA/PO sign-off before engineering handoff.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">design-peer-reviewer</code>
-                              <div className="text-xs italic text-slate-600 dark:text-slate-400 mt-1">(DBT Design)</div>
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Enforces a mandatory self-audit gate before booking team review time: designers resolve all <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[SELF-FIX]</code> items independently and escalate only <code className="font-mono-jb text-xs bg-slate-50 dark:bg-[#1E293B] px-1 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">[DISCUSS WITH TEAM]</code> trade-offs.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">rapid-prototype-builder</code>
-                              <div className="text-xs italic text-slate-600 dark:text-slate-400 mt-1">(Discovery &amp; DBT Validate)</div>
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Enforces <strong>End-to-End Scope Discipline</strong> during DBT—building the complete happy path plus 1–2 critical edge cases for client sign-off—while keeping <strong>Figma (not coded prototypes)</strong> as the single source of truth for developer handoff.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top">
-                              <code className="font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC] bg-slate-50 dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700">design-qa</code>
-                              <div className="text-xs italic text-slate-600 dark:text-slate-400 mt-1">(DBT Test)</div>
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Scopes the dedicated QA designer strictly to visual, token, and microinteraction fidelity (separate from functional requirements QA) with clear bug-severity thresholds.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Scoping wireframing:</strong> Governs rapid low-fidelity wireframing strictly for pre-contract sizing, enforcing standard estimation tags and required analyst or product owner sign-off before engineering handoff
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Design peer review:</strong> Enforces a required self-check gate before booking team review time—designers resolve obvious self-fixes independently and bring nuanced trade-offs to the team
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Interactive build and validation:</strong> Enforces end-to-end scope discipline during delivery—building the complete happy path plus one or two critical edge cases for client sign-off while keeping design files as the single source of truth for developer handoff
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Visual quality check:</strong> Keeps the dedicated quality check focused on visual, style, and interaction fidelity—separate from functional testing—with clear severity thresholds
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                  {/* Step 4 — Green (Staged Rollout) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4">
                     <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                       Step 4: Roll Out Without Disrupting Active Sprints
                     </h2>
                     <p>
-                      The quickest way to kill an internal innovation initiative is to force unvetted tools onto a team mid-deadline. Instead, I structured an <strong>opportunity-driven, 3-phase rollout</strong>:
+                      The quickest way to kill an internal innovation initiative is to force untested tools onto a team mid-deadline. Instead, I structured a staged rollout built around real team opportunities:
                     </p>
-                    <ul className="list-disc pl-5 space-y-2.5">
-                      <li>
-                        <strong>Phase 1 — Build &amp; Govern (~90–120 mins per Skill):</strong> Package all four Skills, design system rules, and WoW charters inside our shared LLM workspace using existing enterprise licenses—<strong>$0 in incremental software spend</strong>.
-                      </li>
-                      <li>
-                        <strong>Phase 2 — Internal Designer Sandbox (1–2 Weeks):</strong> Stress-test all four Skills and governance rules across all six designers on sample screens, refine edge cases, and host an internal team demo.
-                      </li>
-                      <li>
-                        <strong>Phase 3 — Opportunity-Driven Live Deployment:</strong> Roll out critique, prototyping, and visual QA immediately into active DBT streams, while keeping discovery and scoping co-pilots on standby for upcoming client workshops and war rooms.
-                      </li>
-                    </ul>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Phase 1 — Build and govern (roughly 90–120 minutes per workflow):</strong> Package all four workflows, design system rules, and ways-of-working charters inside our shared AI workspace using existing enterprise licences—at zero additional software spend
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Phase 2 — Internal designer sandbox (1–2 weeks):</strong> Stress-test all four workflows and operating rules across all six designers on sample screens, refine edge cases, and host an internal team demo
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Phase 3 — Opportunity-driven live rollout:</strong> Bring critique, interactive building, and visual quality checks into active delivery streams right away, while keeping scoping and discovery helpers ready for upcoming client workshops and estimation sessions
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
-                      KEY TAKEAWAY FOR DESIGNERS
-                    </div>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
-                      Closing an AI innovation gap doesn’t require chasing every new model release or buying another seat-based SaaS tool. When you treat <strong className="text-white">AI workflows like design system components</strong>—aligned to commercial milestones, governed by clear rules, and tied to measurable delivery bottlenecks—adoption stops being a mandate from leadership and becomes the fastest way for designers to do their best work.
+                  {/* Key Takeaway — Dark Navy */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2">
+                    <h2 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway
+                    </h2>
+                    <p>
+                      Closing an AI adoption gap doesn&apos;t require chasing every new model release or buying another seat-based tool. When you treat AI workflows like design system components—aligned to commercial milestones, governed by clear rules, and tied to measurable delivery bottlenecks—adoption stops being a mandate from leadership and becomes the fastest way for designers to do their best work.
                     </p>
                   </div>
 
                   <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                      <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">CONTINUE EXPLORING</span>
-                      <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Browse more field notes on the Blog or view all selected work.</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href="/case-studies/"
-                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        View All Selected Work
-                      </a>
-                      <a
-                        href="/blog/"
-                        onClick={(e) => handleRouteClick(e, '/blog/')}
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        Back to Writing &amp; Notes
-                      </a>
-                    </div>
+                    <a
+                      href="/blog/"
+                      onClick={(e) => handleRouteClick(e, '/blog/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to Blog
+                    </a>
+                    <a
+                      href="/case-studies/"
+                      onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      View All Selected Work
+                    </a>
                   </div>
                 </article>
               )}
