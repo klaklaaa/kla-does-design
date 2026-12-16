@@ -3792,24 +3792,59 @@
                         <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Stack:</strong> Next.js, TypeScript, Supabase, Playwright</span>
                       </div>
                     </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                      <div className="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/35 border border-sky-200 dark:border-sky-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-sky-900 dark:text-sky-300">12 hrs</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">AUTOMATED SYNC CADENCE</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">0 BRD</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">STARTED ON A WHIM</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">2</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">FINAL REDIRECT ACTIONS</div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">1</div>
+                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">COUNCIL ADAPTER UP NEXT</div>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Intro */}
-                  <p>
-                    I didn&apos;t start PurrSync Sydney with a BRD or a master plan. It started on a whim—a straightforward idea to gather publicly available rescue cat listings into one place so people didn&apos;t have to bounce between separate sites. Somewhere between fixing bugs and watching the catalogue come together, it stopped feeling like a throwaway experiment and started feeling like something I genuinely want to invest more into.
-                  </p>
-
-                  {/* Card 1 */}
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                      Collating Public Listings Without Overcomplicating Day One
-                    </h2>
+                  <div className="space-y-4">
                     <p>
-                      The heart of the site is simple: gather as much publicly available rescue cat data as possible into one website, show when the last sync happened with a freshness checker, and run one final check on the cat&apos;s availability before leading users to the rescue&apos;s website. The matchmaker and saved shortlist weren&apos;t core problem-solvers, just added features that felt right and were non-negotiable on day one.
+                      I didn&apos;t start PurrSync Sydney with a BRD or a master plan. It started on a whim—a straightforward idea to gather publicly available rescue cat listings into one place so people didn&apos;t have to bounce between separate sites. Somewhere between fixing bugs and watching the catalogue come together, it stopped feeling like a throwaway experiment and started feeling like something I genuinely want to invest more into.
+                    </p>
+                    <p>
+                      My eureka moment wasn&apos;t a flashy feature launch; it was realising how much reliability you can lose—or win—in the quiet corners of a product. Working alongside Gemini and Antigravity let me move fast on code and edge cases, while I stayed anchored on product direction, user flow, manual QA, and real-world edge cases.
                     </p>
                   </div>
 
-                  {/* Card 2 */}
+                  {/* Blue Card: Systems / Workflow */}
+                  <div className="p-6 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
+                      Collating Public Listings Without Overcomplicating Day One
+                    </h2>
+                    <p>
+                      The heart of the site is simple: gather as much publicly available rescue cat data as possible into one website, show when the last sync happened with a freshness checker, and run one final check on the cat&apos;s availability before leading users to the rescue&apos;s website.
+                    </p>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li>
+                        <strong>One unified starting point:</strong> Pulling publicly available rescue cat details together lets adopters browse without jumping across separate shelter and council sites first.
+                      </li>
+                      <li>
+                        <strong>Honest sync visibility:</strong> A freshness badge shows when the last sync ran so adopters know how recent the catalogue is.
+                      </li>
+                      <li>
+                        <strong>Day-one features that felt right:</strong> The matchmaker and saved shortlist weren&apos;t core problem-solvers, just added features that felt right and were non-negotiable on day one.
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Amber Card: Friction / Testing Catches */}
                   <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-3">
                     <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
                       What Happens When You Actually Look Closely
@@ -3817,32 +3852,60 @@
                     <p>
                       Most subtle bugs don&apos;t announce themselves with a red banner. They hide in plain sight—a <code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">rest/v1</code> suffix on a Supabase URL making data seem stale, extra card links that aren&apos;t needed when the whole card clicks, a live check timing out or erroring out, or &ldquo;What this cat needs at home&rdquo; inventing common answers when a listing has no home notes and should say &ldquo;No available data&rdquo;.
                     </p>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li>
+                        <strong>Quiet data traps:</strong> A small URL slip (<code className="font-mono-jb text-xs bg-white dark:bg-[#1E293B] px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-700 text-[#0F172A] dark:text-[#F8FAFC]">rest/v1</code>) or an overly eager trait guess can make a catalogue look outdated or misleading even when the app loads.
+                      </li>
+                      <li>
+                        <strong>Visual &amp; interaction clutter:</strong> Extra card footers add noise when the card itself already handles navigation cleanly.
+                      </li>
+                    </ul>
                   </div>
 
-                  {/* Card 3 */}
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                  {/* Green Card: Solutions / Guardrails */}
+                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                       Designing Honest Fallbacks and Protecting the Catalogue
                     </h2>
                     <p>
                       When a live availability check can&apos;t confirm status in time or hits a connection error, users don&apos;t need technical details—they just need to know it isn&apos;t working right now. Showing &ldquo;Couldn’t check live status&rdquo;, reassuring them that their saved shortlist stays safe, and giving just two clear options—&ldquo;Back to browsing&rdquo; and &ldquo;Open rescue listing&rdquo;—keeps things calm and honest. Just as importantly, sync errors must never leave users staring at a blank page.
                     </p>
+                    <ul className="list-disc pl-5 space-y-2">
+                      <li>
+                        <strong>Calm live-check handoff:</strong> A single plain-English fallback state keeps adopters oriented and protects their saved shortlist when a live check times out or fails.
+                      </li>
+                      <li>
+                        <strong>Resilient catalogue loading:</strong> Decoupling sync logs from stored cat records and keeping safe fallbacks ensures a failed sync never wipes out what users can browse.
+                      </li>
+                    </ul>
                   </div>
 
-                  {/* Card 4 */}
-                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                  {/* Green Card: Next Steps */}
+                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-4">
                     <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                       What Comes Next
                     </h2>
                     <p>
                       Now that the project is growing from a whim into a serious passion project, I&apos;m focusing on hardening sync-failure resilience so users always see a populated catalogue rather than a blank page, adding local council shelter adapters (starting with BARC), and continuing hands-on QA as more sources come online.
                     </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Council expansion:</strong> Building a first council adapter for BARC so more publicly available local listings join the catalogue safely.
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-emerald-200/80 dark:border-emerald-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Ongoing QA discipline:</strong> Keeping hands-on edge-case checks front and centre as each new source is added.
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Key Takeaway for Designers */}
                   <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
                     <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
-                      Key Takeaway for Designers
+                      KEY TAKEAWAY FOR DESIGNERS
                     </div>
                     <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
                       No product will ever be perfect on day one. But this passion project highlighted that processes that are already tried and tested—like making sure we iron out requirements, catch validation errors by really tearing apart the functional requirements, mapping out the user journey, and testing out early-stage designs or prototypes with users (or AI skills if you want to)—can help make sure what is shipped out is as close to flawless as possible.
@@ -3858,20 +3921,29 @@
                       P.S.
                     </div>
                     <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                      Here&apos;s to every rescue cat waiting for a home in Greater Sydney, and every late-night edge case caught before a real adopter ever hits it.
+                      Here&apos;s to every rescue cat waiting for a purr-ever home in Greater Sydney.
                     </p>
                   </aside>
 
                   <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href="/blog/"
+                        onClick={(e) => handleRouteClick(e, '/blog/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        ← Back to Blog
+                      </a>
+                      <a
+                        href="/case-studies/"
+                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                      >
+                        View All Selected Work
+                      </a>
+                    </div>
                     <a
-                      href="/blog/"
-                      onClick={(e) => handleRouteClick(e, '/blog/')}
-                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                    >
-                      ← Back to Blog
-                    </a>
-                    <a
-                      href="https://purrsync-sydney.vercel.app"
+                      href="https://purrsync-sydney.vercel.app/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs inline-flex items-center ${SHELL_FOCUS}`}
