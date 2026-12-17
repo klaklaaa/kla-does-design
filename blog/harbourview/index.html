@@ -993,6 +993,97 @@
       const HARBOURVIEW_PROTOTYPE_URL = '/prototypes/harbourview/';
       const [activeArticle, setActiveArticle] = useState(initialRoute.article);
       const [ringoImgError, setRingoImgError] = useState(false);
+      const [blogCategory, setBlogCategory] = useState('All');
+
+      const BLOG_CATEGORIES = [
+        'All',
+        'AI & DesignOps',
+        'Case Study Companion',
+        'Weekend AI Lab',
+        'Field Notes & Workflows'
+      ];
+
+      const BLOG_POSTS = [
+        {
+          slug: 'harbourview',
+          category: 'Case Study Companion',
+          title: 'How I Designed an Enterprise Healthcare Portal Under NDA—Using “Coffee-Break Sprints” and a Custom AI Clinical SME',
+          summary: 'Building the Harbourview pre-admission and triage workflow in 15-minute sprints with a clinical subject-matter critic.'
+        },
+        {
+          slug: 'orchestrating-ai-portfolio',
+          category: 'Field Notes & Workflows',
+          title: 'Shipping My Portfolio Without Being a Developer: How I Orchestrated Gemini, Claude & Antigravity',
+          summary: 'What happens when a Head of Design with minimal coding background pairs AI tools with UX rigor—from handling Git and custom domains to fixing Bento clutter and WCAG accessibility.'
+        },
+        {
+          slug: 'ai-design-operating-model',
+          category: 'AI & DesignOps',
+          title: 'How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)',
+          summary: 'Turning AI adoption from scattered experiments into a governed, four-part workflow across early scoping and delivery.'
+        },
+        {
+          slug: 'cat-chaos-arcade',
+          category: 'Weekend AI Lab',
+          title: 'How I Built and Shipped a 6-Game 3D Claymorphic Web Arcade With My 9-Year-Old (Using AI-Assisted Workflows)',
+          summary: 'Turning a weekend project for my daughter and our Siamese cat Ringo into six tactile mini-games with plain-UX polish and kid testing.'
+        },
+        {
+          slug: 'brd-wireframes-workshop',
+          category: 'Field Notes & Workflows',
+          title: 'Why "Just Add Wireframes to the BRD" Failed—And the 3-Part Workshop That Fixed Our Handoff',
+          summary: 'Aligning four disciplines on what "wireframes" actually mean, who owns them, and when they belong in solution planning.'
+        },
+        {
+          slug: 'sydney-rail-shift',
+          category: 'Weekend AI Lab',
+          title: 'Co-Designing a 3D Sydney Train Simulator With a 9-Year-Old Rail Expert',
+          summary: 'Turning a weekend project for my daughter into a playable Sydney rail simulator shaped by real commuter habits and honest playtesting.'
+        },
+        {
+          slug: 'nexus-rlm',
+          category: 'Case Study Companion',
+          title: 'Dusting Off a Year-Old Figma File to Solve “Shared Operational Trauma”: Designing Nexus RLM',
+          summary: 'Rebuilding a student accommodation workspace around handoffs, edge cases, and live testing with my sister.'
+        },
+        {
+          slug: 'sticker-pop-studio',
+          category: 'Weekend AI Lab',
+          title: 'Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old Without Writing a Single Line of Code',
+          summary: 'Turning 1990s paper-doll nostalgia into a die-cut vinyl sticker dress-up studio with Gemini Canvas—complete with 12 animal stickers, 4 preset stages, and zero lines of code written.'
+        },
+        {
+          slug: 'synthetic-focus-groups',
+          category: 'AI & DesignOps',
+          title: 'From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research',
+          summary: 'Moving stakeholder friction upstream—from solo SME validation skills to a facilitated Synthetic Focus Group UI with animated chibi personas.'
+        },
+        {
+          slug: 'purrsync-sydney',
+          category: 'Weekend AI Lab',
+          title: 'Why Relentless Manual QA Matters When a Whim Turns Into a Real Project',
+          summary: 'Collating public rescue cat listings into one place, catching subtle Supabase and fallback edge cases through hands-on QA, and designing calm, honest error states.'
+        },
+        {
+          slug: 'ai-blog-workflow-split',
+          category: 'Field Notes & Workflows',
+          title: 'How I Fixed Voice Drift and Wasted Credits in My AI Blog Workflow by Splitting Drafting from Packaging',
+          summary: 'Turning a single over-extended prompt into two focused steps—plain-UX drafting in chat first, then locked-copy packaging for Antigravity.'
+        }
+      ];
+
+      const getWeekOfYear = (date = new Date()) => {
+        const start = new Date(date.getFullYear(), 0, 1);
+        const diffDays = Math.floor((date - start) / 86400000);
+        return Math.floor((diffDays + start.getDay()) / 7) + 1;
+      };
+      const currentWeekNumber = getWeekOfYear();
+      const spotlightPost = BLOG_POSTS[currentWeekNumber % BLOG_POSTS.length];
+      const filteredBlogPosts = BLOG_POSTS.filter((post) => {
+        if (post.slug === spotlightPost.slug) return false;
+        if (blogCategory === 'All') return true;
+        return post.category === blogCategory;
+      });
 
       const labCardRef = useRef(null);
       const leadCursorRef = useRef(null);
@@ -1686,11 +1777,11 @@
           )}
 
           {/* ================================================================= */}
-          {/* 4. VIEW 3: BLOG INDEX (MINIMAL CLICKABLE CARDS TAGGED "BLOG")     */}
+          {/* 4. VIEW 3: BLOG INDEX (WEEKLY SPOTLIGHT + CATEGORY FILTERS)       */}
           {/* ================================================================= */}
           {activeView === 'blog' && (
-            <section className="view-panel max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20" aria-labelledby="blog-heading">
-              <div className="mb-8">
+            <section className="view-panel max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 sm:py-12 flex-1 relative z-20 space-y-8" aria-labelledby="blog-heading">
+              <div>
                 <div className="font-mono-jb text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] mb-1.5">
                   BLOG // WRITING &amp; FIELD NOTES
                 </div>
@@ -1702,246 +1793,105 @@
                 </p>
               </div>
 
+              {/* Weekly Rotating Spotlight (Hero Card) */}
+              <a
+                href={`/blog/${spotlightPost.slug}/`}
+                onClick={(e) => handleRouteClick(e, `/blog/${spotlightPost.slug}/`)}
+                className={`bento-card block p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-amber-50/70 via-white to-teal-50/40 dark:from-[#111827] dark:via-[#0F172A] dark:to-[#090D16] border border-amber-200/80 dark:border-amber-500/30 hover:border-amber-600/80 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 cursor-pointer group ${SHELL_FOCUS}`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white font-mono-jb text-[11px] font-bold uppercase tracking-wider">
+                      Spotlight of the Week
+                    </span>
+                    <span className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                      {spotlightPost.category}
+                    </span>
+                  </div>
+                  <span className="font-mono-jb text-[11px] text-slate-500 dark:text-slate-400">
+                    Week {currentWeekNumber} Pick
+                  </span>
+                </div>
+                <h2 className="font-jakarta text-2xl sm:text-3xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors max-w-4xl">
+                  {spotlightPost.title}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl mb-5">
+                  {spotlightPost.summary}
+                </p>
+                <div className="inline-flex items-center gap-1.5 font-mono-jb text-xs font-bold text-[#0F4C5C] dark:text-[#2DD4BF] group-hover:translate-x-0.5 transition-transform">
+                  <span>Read Spotlight Article</span>
+                  <span aria-hidden="true">→</span>
+                </div>
+              </a>
+
+              {/* Five Category Filter Controls */}
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Filter blog posts by category">
+                    {BLOG_CATEGORIES.map((category) => {
+                      const isActive = blogCategory === category;
+                      return (
+                        <button
+                          key={category}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => setBlogCategory(category)}
+                          className={`min-h-[44px] px-4 py-2 rounded-xl font-mono-jb text-xs font-semibold transition cursor-pointer ${SHELL_FOCUS} ${
+                            isActive
+                              ? 'bg-[#0F4C5C] dark:bg-[#2DD4BF] text-white dark:text-[#090D16] shadow-2xs'
+                              : 'bg-white dark:bg-[#090D16] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] hover:bg-slate-50 dark:hover:bg-[#1E293B]'
+                          }`}
+                        >
+                          {category}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="flex items-center gap-3 font-mono-jb text-xs text-slate-600 dark:text-slate-400">
+                    <span>
+                      Showing {filteredBlogPosts.length} {filteredBlogPosts.length === 1 ? 'post' : 'posts'}
+                      {blogCategory !== 'All' ? ` in ${blogCategory}` : ''}
+                    </span>
+                    {blogCategory !== 'All' && (
+                      <button
+                        type="button"
+                        onClick={() => setBlogCategory('All')}
+                        className={`underline underline-offset-4 font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] hover:text-[#0B3945] dark:hover:text-teal-300 cursor-pointer rounded ${SHELL_FOCUS}`}
+                      >
+                        Reset
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Bento Card Grid Below */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* BLOG CARD 1: HARBOURVIEW AI CLINICAL SME */}
-                <a
-                  href="/blog/harbourview/"
-                  onClick={(e) => handleRouteClick(e, '/blog/harbourview/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      How I Designed an Enterprise Healthcare Portal Under NDA—Using &ldquo;Coffee-Break Sprints&rdquo; and a Custom AI Clinical SME
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Building the Harbourview pre-admission and triage workflow in 15-minute sprints with a clinical subject-matter critic.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 2: SHIPPING MY PORTFOLIO WITHOUT BEING A DEVELOPER */}
-                <a
-                  href="/blog/orchestrating-ai-portfolio/"
-                  onClick={(e) => handleRouteClick(e, '/blog/orchestrating-ai-portfolio/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Shipping My Portfolio Without Being a Developer: How I Orchestrated Gemini, Claude &amp; Antigravity
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      What happens when a Head of Design with minimal coding background pairs AI tools with UX rigor—from handling Git and custom domains to fixing Bento clutter and WCAG accessibility.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 3: DUAL-STAGE AI DESIGN OPERATING MODEL */}
-                <a
-                  href="/blog/ai-design-operating-model/"
-                  onClick={(e) => handleRouteClick(e, '/blog/ai-design-operating-model/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Turning AI adoption from scattered experiments into a governed, four-part workflow across early scoping and delivery.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 3: CAT CHAOS ARCADE */}
-                <a
-                  href="/blog/cat-chaos-arcade/"
-                  onClick={(e) => handleRouteClick(e, '/blog/cat-chaos-arcade/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      How I Built and Shipped a 6-Game 3D Claymorphic Web Arcade With My 9-Year-Old (Using AI-Assisted Workflows)
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Turning a weekend project for my daughter and our Siamese cat Ringo into six tactile mini-games with plain-UX polish and kid testing.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 5: BRD WIREFRAMES WORKSHOP */}
-                <a
-                  href="/blog/brd-wireframes-workshop/"
-                  onClick={(e) => handleRouteClick(e, '/blog/brd-wireframes-workshop/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Why "Just Add Wireframes to the BRD" Failed—And the 3-Part Workshop That Fixed Our Handoff
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Aligning four disciplines on what "wireframes" actually mean, who owns them, and when they belong in solution planning.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 6: SYDNEY RAIL SHIFT (3D TRAIN SIMULATOR) */}
-                <a
-                  href="/blog/sydney-rail-shift/"
-                  onClick={(e) => handleRouteClick(e, '/blog/sydney-rail-shift/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Co-Designing a 3D Sydney Train Simulator With a 9-Year-Old Rail Expert
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Turning a weekend project for my daughter into a playable Sydney rail simulator shaped by real commuter habits and honest playtesting.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 7: NEXUS RLM */}
-                <a
-                  href="/blog/nexus-rlm/"
-                  onClick={(e) => handleRouteClick(e, '/blog/nexus-rlm/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Dusting Off a Year-Old Figma File to Solve &ldquo;Shared Operational Trauma&rdquo;: Designing Nexus RLM
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Rebuilding a student accommodation workspace around handoffs, edge cases, and live testing with my sister.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 8: STICKER POP STUDIO */}
-                <a
-                  href="/blog/sticker-pop-studio/"
-                  onClick={(e) => handleRouteClick(e, '/blog/sticker-pop-studio/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Scissors, Paper Tabs, and Pixels: Building a Toca Boca-Inspired Dress-Up Game for My 9-Year-Old Without Writing a Single Line of Code
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Turning 1990s paper-doll nostalgia into a die-cut vinyl sticker dress-up studio with Gemini Canvas—complete with 12 animal stickers, 4 preset stages, and zero lines of code written.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 9: SYNTHETIC FOCUS GROUPS */}
-                <a
-                  href="/blog/synthetic-focus-groups/"
-                  onClick={(e) => handleRouteClick(e, '/blog/synthetic-focus-groups/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
-                      BLOG / RESEARCH OPS &amp; AI WORKFLOWS · ESSAY
+                {filteredBlogPosts.map((post) => (
+                  <a
+                    key={post.slug}
+                    href={`/blog/${post.slug}/`}
+                    onClick={(e) => handleRouteClick(e, `/blog/${post.slug}/`)}
+                    className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
+                  >
+                    <div>
+                      <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
+                        {post.category}
+                      </div>
+                      <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
+                        {post.title}
+                      </h2>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {post.summary}
+                      </p>
                     </div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      From Post-Launch Tsunamis to Synthetic Focus Groups: Designing Human-in-the-Loop Research
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Moving stakeholder friction upstream—from solo SME validation skills to a facilitated Synthetic Focus Group UI with animated chibi personas.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 10: PURRSYNC SYDNEY */}
-                <a
-                  href="/blog/purrsync-sydney/"
-                  onClick={(e) => handleRouteClick(e, '/blog/purrsync-sydney/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
-                      BLOG / WEEKEND AI LAB · CASE STUDY
+                    <div className="flex justify-end">
+                      <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
+                        Blog
+                      </span>
                     </div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      Why Relentless Manual QA Matters When a Whim Turns Into a Real Project
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Collating public rescue cat listings into one place, catching subtle Supabase and fallback edge cases through hands-on QA, and designing calm, honest error states.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
-
-                {/* BLOG CARD 11: AI BLOG WORKFLOW SPLIT */}
-                <a
-                  href="/blog/ai-blog-workflow-split/"
-                  onClick={(e) => handleRouteClick(e, '/blog/ai-blog-workflow-split/')}
-                  className={`bento-card min-h-[44px] min-w-[44px] p-6 sm:p-8 flex flex-col justify-between gap-6 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600/70 hover:shadow-md cursor-pointer group ${SHELL_FOCUS}`}
-                >
-                  <div>
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF] mb-2">
-                      BLOG
-                    </div>
-                    <h2 className="font-jakarta text-xl sm:text-2xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] group-hover:text-[#B45309] dark:group-hover:text-[#FBBF24] leading-snug mb-3 transition-colors">
-                      How I Fixed Voice Drift and Wasted Credits in My AI Blog Workflow by Splitting Drafting from Packaging
-                    </h2>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Turning a single over-extended prompt into two focused steps—plain-UX drafting in chat first, then locked-copy packaging for Antigravity.
-                    </p>
-                  </div>
-                  <div className="flex justify-end">
-                    <span className="px-2.5 py-1 rounded-md bg-amber-700 text-white dark:border dark:border-amber-400/30 font-mono-jb text-[10px] font-semibold tracking-wide">
-                      Blog
-                    </span>
-                  </div>
-                </a>
+                  </a>
+                ))}
               </div>
             </section>
           )}
