@@ -1748,7 +1748,7 @@
                       Why "Just Add Wireframes to the BRD" Failed—And the 3-Part Workshop That Fixed Our Handoff
                     </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      How a blind 3-tier fidelity experiment exposed misaligned expectations across Engineering, QA, DevOps, BAs, and Design—and replaced rigid handoff rules with a pragmatic "Depends On" wireframe model and clear war-room UX ownership.
+                      Aligning four disciplines on what "wireframes" actually mean, who owns them, and when they belong in solution planning.
                     </p>
                   </div>
                   <div className="flex justify-end">
@@ -2625,203 +2625,137 @@
               {activeArticle === 'brd-wireframes-workshop' && (
                 <article className="bento-card p-6 sm:p-10 lg:p-12 space-y-6 text-slate-700 dark:text-slate-200 text-sm sm:text-[15px] leading-relaxed">
                   <div className="border-b border-slate-200 dark:border-[#1E293B] pb-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono-jb text-[11px] text-[#0F4C5C] dark:text-[#2DD4BF] font-bold">
-                      <span>WRITING &amp; NOTES / DESIGN OPS · CASE STUDY</span>
-                    </div>
-
                     <h1 className="font-jakarta text-2xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] leading-tight">
-                      Why "Just Add Wireframes to the BRD" Failed—And the 3-Part Workshop That Fixed Our Handoff
+                      Why &ldquo;Just Add Wireframes to the BRD&rdquo; Failed—And the 3-Part Workshop That Fixed Our Handoff
                     </h1>
-
-                    <div className="space-y-1 font-mono-jb text-[11px] text-slate-600 dark:text-slate-400">
-                      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-3 gap-y-1">
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Role:</strong> Product Designer &amp; Workshop Facilitator</span>
-                        <span className="hidden sm:inline" aria-hidden="true">·</span>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Status:</strong> Workflow Ratified · Pilot Pending</span>
-                      </div>
-                      <div>
-                        <span><strong className="text-[#0F172A] dark:text-[#F8FAFC]">Collaborators:</strong> Engineering, QA, DevOps, Business Analysts &amp; Product Design</span>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                      <div className="p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B]">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">3-Part</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 uppercase">Cross-Functional Workshop</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-[#0F4C5C] dark:text-[#2DD4BF]">3 Tiers</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Wireframe Fidelity Scale</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-emerald-800 dark:text-emerald-300">4 Disciplines</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">Eng, QA, DevOps &amp; BA Aligned</div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800/70">
-                        <div className="font-jakarta text-base sm:text-lg font-extrabold text-amber-900 dark:text-[#FBBF24]">100%</div>
-                        <div className="font-mono-jb text-[10px] text-slate-600 dark:text-slate-300 mt-0.5 uppercase">UX Ownership Clarity</div>
-                      </div>
-                    </div>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300">
+                      Aligning four disciplines on what &ldquo;wireframes&rdquo; actually mean, who owns them, and when they belong in solution planning.
+                    </p>
                   </div>
 
-                  <p>
-                    For a long time, our handoff into the solution planning phase relied on a single artefact: a text-heavy <strong>Business Requirements Document (BRD)</strong> written on Confluence. Engineering, QA, DevOps, and Design were all expected to read the same wall of written requirements and produce accurate delivery estimates—which predictably led to wide estimation gaps, hidden assumptions, and late surprises once build began.
-                  </p>
+                  <div className="space-y-4">
+                    <p>
+                      For a long time, our handoff into the solution planning phase relied on a single document: a text-heavy business requirements document. Engineering, quality assurance, infrastructure, and design were all expected to read the same wall of written requirements and produce accurate delivery estimates—which predictably led to wide estimation gaps, hidden assumptions, and late surprises once building began.
+                    </p>
+                    <p>
+                      The real turning point came when an engineer spoke up candidly about the root problem: they simply did not have enough context to estimate accurately from a written requirements page alone—they needed wireframes alongside the document to see how screens, states, and interactions actually connected.
+                    </p>
+                    <p>
+                      It sounded like an easy fix. We added a rule to include wireframes in the requirements document straight into our workflow—and almost immediately, the handoff fell into disarray. Nobody agreed on what a wireframe should look like, how polished it needed to be, or who was even supposed to make it. That breakdown sparked my Eureka moment: we hadn&apos;t failed at wireframing—we had failed at shared definition and aligned expectations. To fix it properly, I designed and facilitated a three-part cross-functional workshop across engineering, quality assurance, infrastructure, business analysts, and product design, combining my workshop facilitation, UX architecture, and systems thinking with AI partners for coding and deployment.
+                    </p>
+                  </div>
 
-                  <p>
-                    The real turning point came when an engineer spoke up candidly about the root problem: <em>they simply didn&apos;t have enough imagination to estimate accurately from a Confluence page alone</em>—they needed wireframes paired alongside the BRD to see how screens, states, and interactions actually connected.
-                  </p>
-
-                  <p>
-                    It sounded like an easy fix. We added &ldquo;include wireframes in the BRD&rdquo; straight into our workflow—and almost immediately, the handoff fell into shambles. Nobody agreed on what a wireframe should look like, how polished it needed to be, or who was even supposed to make it. That breakdown sparked the <strong>Eureka moment</strong>: we hadn&apos;t failed at wireframing—we had failed at shared definition and aligned expectations. To fix it properly, I designed and facilitated a <strong>3-part cross-functional workshop</strong> across Engineering, QA, DevOps, Business Analysts, and Product Design.
-                  </p>
-
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-4">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
+                  {/* Shift 1 — Amber (Friction & Vocabulary Gap) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-4">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
                       Shift 1: The Blind Fidelity Experiment (Uncovering the Vocabulary Gap)
                     </h2>
                     <p>
-                      Before debating process diagrams, we needed to prove why everyone was talking past each other. In Session 1, I ran a blind voting experiment showing three unlabeled screen examples and asked every participant—engineers, QA, DevOps, BAs, and designers alike—to vote on what they pictured when someone said <em>&ldquo;BRD wireframe.&rdquo;</em>
+                      Before debating process diagrams, we needed to prove why everyone was talking past each other. In Session 1, I ran a blind voting exercise showing three unlabelled screen examples and asked every participant—engineers, quality assurance, infrastructure specialists, business analysts, and designers alike—to vote on what they pictured when someone said &ldquo;requirements wireframe&rdquo;.
                     </p>
-                    <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827]">
-                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                        <thead>
-                          <tr className="bg-slate-50 dark:bg-[#090D16] border-b border-slate-200 dark:border-[#1E293B] font-mono-jb text-[11px] uppercase text-[#0F172A] dark:text-[#F8FAFC]">
-                            <th className="py-3 px-4 font-bold w-1/5">Option</th>
-                            <th className="py-3 px-4 font-bold w-1/4">Fidelity Level</th>
-                            <th className="py-3 px-4 font-bold">Visual Treatment &amp; Content</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-200 dark:divide-[#1E293B]">
-                          <tr>
-                            <td className="py-3 px-4 align-top font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                              Option 1
-                            </td>
-                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                              Low-Fidelity
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Grayscale structural boxes, lines, and squiggles focused purely on rough layout and flow.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                              Option 2
-                            </td>
-                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                              Mid-Fidelity
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Grayscale layout with clearly defined UI elements (buttons, inputs, tables) and <em>Lorem ipsum</em> placeholder text.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td className="py-3 px-4 align-top font-mono-jb text-xs font-bold text-[#0F172A] dark:text-[#F8FAFC]">
-                              Option 3
-                            </td>
-                            <td className="py-3 px-4 align-top font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
-                              High-Fidelity
-                            </td>
-                            <td className="py-3 px-4 align-top">
-                              Full brand colours, polished styling, and realistic stand-in microcopy.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
+                    <p>
+                      The three options tested different levels of polish:
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-amber-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Option 1 (low fidelity):</strong> Simple structural boxes, lines, and rough sketches focused purely on layout and flow
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-amber-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Option 2 (mid fidelity):</strong> Clear structural layouts with defined interface elements (buttons, inputs, tables) and placeholder text
+                        </p>
+                      </div>
+                      <div className="p-4 rounded-xl bg-white dark:bg-[#111827] border border-amber-200/80 dark:border-amber-800/60">
+                        <p className="text-xs sm:text-[13px] leading-relaxed">
+                          <strong>Option 3 (high fidelity):</strong> Full brand colours, polished styling, and realistic copy
+                        </p>
+                      </div>
                     </div>
                     <p>
-                      <strong>The Eye-Opening Result:</strong> Votes scattered across the board—and most tellingly, <strong>even the designers voted differently</strong> on what a &ldquo;BRD wireframe&rdquo; meant. If the design team itself didn&apos;t share one definition, it was no wonder our cross-functional handoff had broken down.
+                      Votes scattered across the board—and most tellingly, even the designers voted differently on what a requirements wireframe meant. If the design team itself didn&apos;t share one definition, it was no wonder our cross-functional handoff had broken down.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/70 space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+                  {/* Shift 2 — Blue (Structured Fidelity Model) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-sky-800 dark:text-sky-300">
                       Shift 2: Replacing Rigid Rules With a &ldquo;Depends On&rdquo; Fidelity Model
                     </h2>
                     <p>
-                      Rather than forcing one rigid artefact for every project size, Session 2 focused on reaching a pragmatic consensus that balanced estimation clarity against real delivery timelines:
+                      Rather than forcing one rigid format for every project size, Session 2 focused on reaching a practical agreement that balanced estimation clarity against real delivery timelines.
+                    </p>
+                    <p>
+                      We landed on three clear tiers:
                     </p>
                     <ul className="list-disc pl-5 space-y-2.5">
                       <li>
-                        <strong>Default Standard (Option 2 — Mid-Fidelity Grayscale):</strong> Used whenever time and resources allow, giving Engineering and QA unmistakable component structure and interaction cues without burning days on visual polish.
+                        <strong>Default standard (mid fidelity):</strong> Used whenever time and resources allow, giving engineering and quality assurance clear structural cues without spending days on visual polish
                       </li>
                       <li>
-                        <strong>Time-Constrained Fallback (Option 1 — Low-Fidelity Boxes):</strong> Explicitly agreed upon as acceptable when BRD and estimation turnarounds are tight or when the functional scope is straightforward.
+                        <strong>Time-constrained fallback (low fidelity):</strong> Agreed upon as acceptable when estimation turnarounds are tight or the scope is straightforward
                       </li>
                       <li>
-                        <strong>Out of Scope for BRD (Option 3 — High-Fidelity):</strong> Formally decoupled from early BRD estimation so teams stop mistaking early scoping visuals for final UI sign-off.
+                        <strong>Out of scope for early requirements (high fidelity):</strong> Kept separate from early estimation so teams don&apos;t mistake early scoping visuals for final design sign-off
                       </li>
                     </ul>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#090D16] border border-[#CBD5E1] dark:border-[#1E293B] space-y-3">
-                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#0F4C5C] dark:text-[#2DD4BF]">
-                      Shift 3: Fixing Broken Ownership (From Default BA Assumption to War-Room UX)
+                  {/* Shift 3 — Green (Agreed Ownership Solution) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                    <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+                      Shift 3: Fixing Broken Ownership (From Default Assumption to Joint Discovery)
                     </h2>
                     <p>
-                      When &ldquo;wireframes in the BRD&rdquo; was first introduced, ownership silently defaulted to the Business Analyst simply because the BA wrote the BRD. Yet during our very first estimation cycle under that rule, UX ended up stepping in mid-way to take ownership anyway—partly because UX already had existing ideation on hand, and partly because UX actually had Figma.
+                      When wireframes in the requirements document were first introduced, ownership quietly defaulted to the business analyst simply because they wrote the requirements document. Yet during our very first estimation cycle under that rule, design ended up stepping in mid-way to take ownership anyway—partly because design already had early ideas on hand, and partly because design owned the design tooling.
                     </p>
                     <p>
-                      When we put ownership on the table in the workshop, the BA candidly validated what everyone had just experienced: <em>&ldquo;I actually don&apos;t have the skills for this.&rdquo;</em>
+                      When we put ownership on the table in the workshop, the business analyst candidly validated what everyone had just experienced: &ldquo;I actually don&apos;t have the skills for this.&rdquo;
                     </p>
                     <p>
-                      That single moment of honesty unlocked our ratified ownership model: <strong>UX formally owns BRD wireframes</strong>, joins initial discovery and &ldquo;war-room&rdquo; discussions directly alongside the BA to gather context first-hand, and pairs those wireframes with the BRD as one unified estimation package for the solution planning phase.
+                      That single moment of honesty unlocked our agreed ownership model: product design formally owns the wireframes, joins early discovery and focused scoping discussions directly alongside the business analyst to gather context first-hand, and pairs those wireframes with the requirements document as one shared package for solution planning.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
+                  {/* What's Next — Green (Next Steps) */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/70 space-y-3">
                     <h2 className="font-mono-jb text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
                       What&apos;s Next: Putting the Process Flow to the Test
                     </h2>
                     <p>
-                      Our culminating workshop activity was walking stakeholders through a custom end-to-end process flow tailored to our company&apos;s needs, goals, and real resource constraints—and gathering final feedback before ratifying it.
+                      Our final workshop step was walking stakeholders through a custom end-to-end process flow tailored to our organisation&apos;s needs, goals, and real resource constraints—and gathering final feedback before locking it in.
                     </p>
                     <p>
-                      The workflow is now ratified and awaiting its first live pilot project. Check back for future updates once a project runs all the way through this new handoff so we can measure whether our solution planning estimates tighten in practice.
-                    </p>
-                    <p>
-                      To see how we plan to accelerate this exact war-room wireframing step with AI without adding tool spend, read{' '}
-                      <a
-                        href="/blog/ai-design-operating-model/"
-                        onClick={(e) => handleRouteClick(e, '/blog/ai-design-operating-model/')}
-                        className={`font-semibold text-[#0F4C5C] dark:text-[#2DD4BF] underline underline-offset-4 hover:text-[#0B3945] dark:hover:text-teal-300 cursor-pointer transition rounded ${SHELL_FOCUS}`}
-                      >
-                        How I Architected a Dual-Stage AI Operating Model for a 6-Person Product Design Team (With Zero New Spend)
-                      </a>
-                      .
+                      The workflow is now agreed and awaiting its first live pilot project. Check back for future updates once a project runs all the way through this new handoff so we can measure whether our solution planning estimates tighten in practice.
                     </p>
                   </div>
 
-                  <div className="p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2.5">
-                    <div className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
-                      KEY TAKEAWAY FOR CROSS-FUNCTIONAL TEAMS
-                    </div>
-                    <p className="text-sm sm:text-[15px] leading-relaxed text-slate-100">
-                      We should never shy away from calling out pain points, challenging the norm, and raising our hands to improve broken processes. But anyone can say &lsquo;adding this will help us&rsquo;—true operational maturity comes from covering all your bases before rolling it out. Before introducing a new step or artefact into a workflow, align on four things so it succeeds from day one: <strong className="text-white">how it actually helps the decision at hand, the minimum fidelity required for it to be useful, where it sits in the sequence, and who is genuinely equipped to own it.</strong>
+                  {/* Key Takeaway — Dark Navy */}
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#0F172A] dark:bg-[#090D16] dark:border dark:border-[#1E293B] text-slate-100 space-y-2">
+                    <h2 className="font-mono-jb text-[11px] font-bold uppercase tracking-wider text-amber-300 dark:text-[#FBBF24]">
+                      Key Takeaway
+                    </h2>
+                    <p>
+                      We should never shy away from calling out pain points, challenging the norm, and raising our hands to improve broken processes. Anyone can say &ldquo;adding this will help us&rdquo;—true operational maturity comes from covering all your bases before rolling it out. Before introducing a new step or document into a workflow, align on four things so it succeeds from day one: how it actually helps the decision at hand, the minimum polish required for it to be useful, where it sits in the sequence, and who is genuinely equipped to own it.
                     </p>
                   </div>
 
                   <div className="pt-6 border-t border-slate-200 dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                      <span className="font-mono-jb text-xs text-slate-600 dark:text-slate-400 block">CONTINUE EXPLORING</span>
-                      <span className="font-jakarta text-base font-bold text-[#0F172A] dark:text-[#F8FAFC]">Browse more field notes on the Blog or view all selected work.</span>
-                    </div>
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href="/case-studies/"
-                        onClick={(e) => handleRouteClick(e, '/case-studies/')}
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        View All Selected Work
-                      </a>
-                      <a
-                        href="/blog/"
-                        onClick={(e) => handleRouteClick(e, '/blog/')}
-                        className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
-                      >
-                        Back to All Blog Posts
-                      </a>
-                    </div>
+                    <a
+                      href="/blog/"
+                      onClick={(e) => handleRouteClick(e, '/blog/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#090D16] hover:bg-slate-50 dark:hover:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold transition cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      ← Back to Blog
+                    </a>
+                    <a
+                      href="/case-studies/"
+                      onClick={(e) => handleRouteClick(e, '/case-studies/')}
+                      className={`min-h-[44px] px-4 py-2.5 rounded-xl bg-[#0F4C5C] dark:bg-[#2DD4BF] hover:bg-[#0B3945] dark:hover:bg-teal-300 text-white dark:text-[#090D16] text-xs font-semibold transition shadow-2xs cursor-pointer inline-flex items-center ${SHELL_FOCUS}`}
+                    >
+                      View All Selected Work
+                    </a>
                   </div>
                 </article>
               )}
